@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BHAVYA GROVER // Cyberdeck Biolink</title>
+
+  <!-- ========================================================================= -->
+  <!-- OPEN GRAPH & SOCIAL PREVIEW META TAGS (For WhatsApp, iMessage, LinkedIn)   -->
+  <!-- ========================================================================= -->
+  <meta property="og:title" content="BHAVYA GROVER // Fashion, Graphic Design & Photography" />
+  <meta property="og:description" content="Fashion Portfolio, Graphic Design, Photography & CV — Bhavya Grover." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://placehold.co/1200x630/070707/FFFFFF?text=BHAVYA+GROVER" />
+  <meta name="theme-color" content="#070707" />
+  <meta name="description" content="Bhavya Grover — Fashion Portfolio, Graphic Design, Photography & CV." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            mono: {
+              bg: '#070707',
+              card: '#111111',
+              border: '#262626',
+              white: '#FFFFFF',
+              muted: '#777777',
+              darkMuted: '#161616',
+            }
+          },
+          fontFamily: {
+            heading: ['Jost', 'Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Jost & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Jost:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* CSS Chamfered Cyberdeck Geometry */
+    .clip-chamfer {
+      clip-path: polygon(
+        14px 0,
+        100% 0,
+        100% calc(100% - 14px),
+        calc(100% - 14px) 100%,
+        0 100%,
+        0 14px
+      );
+    }
+
+    .clip-chamfer-sm {
+      clip-path: polygon(
+        8px 0,
+        100% 0,
+        100% calc(100% - 8px),
+        calc(100% - 8px) 100%,
+        0 100%,
+        0 8px
+      );
+    }
+
+    .clip-btn {
+      clip-path: polygon(
+        10px 0,
+        100% 0,
+        100% calc(100% - 10px),
+        calc(100% - 10px) 100%,
+        0 100%,
+        0 10px
+      );
+    }
+
+    /* Subtle Technical Grid & Radial HUD Backdrop */
+    .mono-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .scanlines-subtle {
+      background: linear-gradient(
+        rgba(18, 18, 18, 0) 50%, 
+        rgba(0, 0, 0, 0.35) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #070707; }
+    ::-webkit-scrollbar-thumb { background: #333333; }
+    ::-webkit-scrollbar-thumb:hover { background: #777777; }
+  </style>
+</head>
+<body class="bg-mono-bg text-mono-white font-mono min-h-screen flex flex-col justify-between items-center relative overflow-x-hidden selection:bg-white selection:text-black">
+
+  <!-- Technical Background Grid -->
+  <div class="fixed inset-0 mono-grid pointer-events-none z-0"></div>
+  <div class="fixed inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(7,7,7,0.96)_100%)] pointer-events-none z-0"></div>
+  <div class="fixed inset-0 scanlines-subtle pointer-events-none z-0 opacity-30"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-72 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-mono-card border border-white text-white px-4 py-2.5 font-mono text-xs flex items-center gap-2 clip-chamfer-sm shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+      <span class="w-1.5 h-1.5 bg-white rounded-full animate-ping"></span>
+      <span id="toastMsg" class="tracking-widest">DATA COPIED TO CLIPBOARD</span>
+    </div>
+  </div>
+
+  <!-- MAIN WRAPPER (Mobile-First 460px Max Width) -->
+  <div class="w-full max-w-[460px] mx-auto px-4 py-6 relative z-10 flex flex-col gap-4">
+
+    <!-- ==================== TOP HUD BAR ==================== -->
+    <header class="flex justify-between items-center text-[10px] font-mono text-mono-muted px-1 border-b border-mono-border pb-2 tracking-widest">
+      <div class="flex items-center gap-2 text-white">
+        <span class="text-mono-muted">[</span>
+        <span class="font-bold">SYS // CYBERDECK_V3</span>
+        <span class="text-mono-muted">]</span>
+      </div>
+      
+      <!-- Audio Toggle Button -->
+      <button id="audioToggleBtn" onclick="toggleAudio()" class="flex items-center gap-1.5 text-[9px] tracking-widest text-white border border-mono-border px-2.5 py-1 hover:border-white transition-colors clip-chamfer-sm">
+        <span id="audioIndicator" class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+        <span id="audioStatusText">AUDIO: ON</span>
+      </button>
+    </header>
+
+    <!-- ==================== HERO / PROFILE HEADER ==================== -->
+    <section class="bg-mono-card border border-mono-border p-6 clip-chamfer relative text-center shadow-[0_4px_25px_rgba(0,0,0,0.7)]">
+      
+      <!-- Main Title -->
+      <h1 id="cfgNameTitle" class="font-heading font-black text-2xl sm:text-3xl tracking-widest text-white uppercase mb-1">
+        BHAVYA GROVER
+      </h1>
+
+      <!-- Micro Discipline Tagline -->
+      <p id="cfgSubtitle" class="font-mono text-[9.5px] text-mono-white tracking-wider uppercase mb-4 opacity-90 border-t border-b border-mono-border/50 py-1.5 mt-2">
+        FASHION DESIGN • GRAPHIC DESIGN • PHOTOGRAPHY
+      </p>
+
+      <!-- Monochromatic Barcode Graphic -->
+      <div class="h-4 w-44 mx-auto opacity-70 mb-2">
+        <svg class="w-full h-full fill-white" viewBox="0 0 160 20">
+          <rect x="0" y="0" width="3" height="20"/><rect x="5" y="0" width="1" height="20"/><rect x="8" y="0" width="4" height="20"/><rect x="15" y="0" width="2" height="20"/><rect x="19" y="0" width="6" height="20"/><rect x="27" y="0" width="2" height="20"/><rect x="31" y="0" width="5" height="20"/><rect x="38" y="0" width="1" height="20"/><rect x="41" y="0" width="3" height="20"/><rect x="46" y="0" width="7" height="20"/><rect x="55" y="0" width="2" height="20"/><rect x="59" y="0" width="4" height="20"/><rect x="65" y="0" width="2" height="20"/><rect x="69" y="0" width="8" height="20"/><rect x="79" y="0" width="3" height="20"/><rect x="84" y="0" width="1" height="20"/><rect x="87" y="0" width="5" height="20"/><rect x="94" y="0" width="2" height="20"/><rect x="98" y="0" width="6" height="20"/><rect x="106" y="0" width="2" height="20"/><rect x="110" y="0" width="4" height="20"/><rect x="116" y="0" width="1" height="20"/><rect x="119" y="0" width="7" height="20"/><rect x="128" y="0" width="3" height="20"/><rect x="133" y="0" width="2" height="20"/><rect x="137" y="0" width="5" height="20"/><rect x="144" y="0" width="2" height="20"/><rect x="148" y="0" width="4" height="20"/><rect x="154" y="0" width="3" height="20"/>
+        </svg>
+      </div>
+      <p class="font-mono text-[9px] text-mono-muted tracking-widest">
+        ARCHIVE_ID // 00-BG-2026
+      </p>
+    </section>
+
+    <!-- ==================== MAIN BIOLINK BUTTON STACK ==================== -->
+    <main class="flex flex-col gap-2.5 my-1">
+
+      <!-- 01 // FASHION PORTFOLIO -->
+      <button onclick="handleLinkClick(PROFILE_CONFIG.links.fashionPortfolio)" onmouseenter="playHoverSound()" class="group relative w-full bg-mono-card border border-mono-border hover:border-white p-4 clip-btn text-left transition-all duration-200 hover:bg-white hover:text-black shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-mono-muted group-hover:text-black transition-colors font-bold">01</span>
+            <div>
+              <div class="font-heading font-bold text-base tracking-wider text-white group-hover:text-black transition-colors">
+                FASHION PORTFOLIO
+              </div>
+              <div class="font-mono text-[10px] text-mono-muted group-hover:text-black/70 transition-colors">
+                BEHANCE // APPAREL & BESPOKE COUTURE
+              </div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-mono-muted group-hover:text-black group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </div>
+      </button>
+
+      <!-- 02 // GRAPHIC PORTFOLIO -->
+      <button onclick="handleLinkClick(PROFILE_CONFIG.links.graphicPortfolio)" onmouseenter="playHoverSound()" class="group relative w-full bg-mono-card border border-mono-border hover:border-white p-4 clip-btn text-left transition-all duration-200 hover:bg-white hover:text-black shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-mono-muted group-hover:text-black transition-colors font-bold">02</span>
+            <div>
+              <div class="font-heading font-bold text-base tracking-wider text-white group-hover:text-black transition-colors">
+                GRAPHIC PORTFOLIO
+              </div>
+              <div class="font-mono text-[10px] text-mono-muted group-hover:text-black/70 transition-colors">
+                BEHANCE // BRAND IDENTITY & UI DESIGN
+              </div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-mono-muted group-hover:text-black group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </div>
+      </button>
+
+      <!-- 03 // PHOTOGRAPHS -->
+      <button onclick="handleLinkClick(PROFILE_CONFIG.links.photographs)" onmouseenter="playHoverSound()" class="group relative w-full bg-mono-card border border-mono-border hover:border-white p-4 clip-btn text-left transition-all duration-200 hover:bg-white hover:text-black shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-mono-muted group-hover:text-black transition-colors font-bold">03</span>
+            <div>
+              <div class="font-heading font-bold text-base tracking-wider text-white group-hover:text-black transition-colors">
+                PHOTOGRAPHS
+              </div>
+              <div class="font-mono text-[10px] text-mono-muted group-hover:text-black/70 transition-colors">
+                CANVA ARCHIVE // EDITORIAL & VISUAL ARTS
+              </div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-mono-muted group-hover:text-black group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </div>
+      </button>
+
+      <!-- 04 // CURRICULUM VITAE (Direct Link) -->
+      <button onclick="handleLinkClick(PROFILE_CONFIG.links.cv)" onmouseenter="playHoverSound()" class="group relative w-full bg-mono-card border border-mono-border hover:border-white p-4 clip-btn text-left transition-all duration-200 hover:bg-white hover:text-black shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-mono-muted group-hover:text-black transition-colors font-bold">04</span>
+            <div>
+              <div class="font-heading font-bold text-base tracking-wider text-white group-hover:text-black transition-colors flex items-center gap-2">
+                CURRICULUM VITAE
+                <span class="text-[9px] bg-white text-black px-1.5 py-0.2 clip-chamfer-sm font-mono font-bold group-hover:bg-black group-hover:text-white transition-colors">PDF</span>
+              </div>
+              <div class="font-mono text-[10px] text-mono-muted group-hover:text-black/70 transition-colors">
+                CANVA // OFFICIAL DESIGN RESUME
+              </div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-mono-muted group-hover:text-black group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </div>
+      </button>
+
+      <!-- 05 // ABOUT ME (Modal Open) -->
+      <button onclick="openModal('aboutModal')" onmouseenter="playHoverSound()" class="group relative w-full bg-mono-card border border-mono-border hover:border-white p-4 clip-btn text-left transition-all duration-200 hover:bg-white hover:text-black shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-mono-muted group-hover:text-black transition-colors font-bold">05</span>
+            <div>
+              <div class="font-heading font-bold text-base tracking-wider text-white group-hover:text-black transition-colors">
+                ABOUT ME
+              </div>
+              <div class="font-mono text-[10px] text-mono-muted group-hover:text-black/70 transition-colors">
+                DOSSIER // BIO & CORE DISCIPLINES
+              </div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-mono-muted group-hover:text-black font-bold">[ VIEW ]</span>
+        </div>
+      </button>
+
+      <!-- 06 // MY CONTACT (Modal Open) -->
+      <button onclick="openModal('contactModal')" onmouseenter="playHoverSound()" class="group relative w-full bg-mono-card border border-mono-border hover:border-white p-4 clip-btn text-left transition-all duration-200 hover:bg-white hover:text-black shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-mono-muted group-hover:text-black transition-colors font-bold">06</span>
+            <div>
+              <div class="font-heading font-bold text-base tracking-wider text-white group-hover:text-black transition-colors">
+                MY CONTACT
+              </div>
+              <div class="font-mono text-[10px] text-mono-muted group-hover:text-black/70 transition-colors">
+                COMM // WHATSAPP, EMAIL & SOCIAL CHANNELS
+              </div>
+            </div>
+          </div>
+          <span class="font-mono text-xs text-mono-muted group-hover:text-black font-bold">[ COMM ]</span>
+        </div>
+      </button>
+
+    </main>
+
+    <!-- ==================== FOOTER WITH LIVE IST TIME ==================== -->
+    <footer class="text-center font-mono text-[10px] text-mono-muted pt-4 border-t border-mono-border/60 flex flex-col gap-1">
+      <div class="flex justify-between items-center text-[9px] text-mono-muted">
+        <span>LOC // INDIA</span>
+        <span id="liveIstClock">IST // --:--:--</span>
+      </div>
+      <div class="text-mono-white font-medium">
+        BHAVYA GROVER // © 2026
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: ABOUT ME (CREATOR DOSSIER)                                       -->
+  <!-- ========================================================================= -->
+  <div id="aboutModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
+    <div class="absolute inset-0" onclick="closeModal('aboutModal')"></div>
+    <div class="bg-mono-card border border-white w-full max-w-md clip-chamfer p-6 relative z-10 shadow-[0_0_50px_rgba(255,255,255,0.12)] max-h-[90vh] overflow-y-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center border-b border-mono-border pb-3 mb-4 font-mono text-xs">
+        <span class="text-white font-bold tracking-widest">[ 05 // CREATOR DOSSIER ]</span>
+        <button onclick="closeModal('aboutModal')" class="text-mono-muted hover:text-white font-mono font-bold text-xs px-2 py-0.5 border border-mono-border hover:border-white transition-colors">
+          ✕ CLOSE
+        </button>
+      </div>
+
+      <div class="mb-4">
+        <h2 id="modalBioName" class="font-heading font-extrabold text-xl text-white tracking-wider">BHAVYA GROVER</h2>
+        <p class="font-mono text-xs text-mono-muted">MULTIDISCIPLINARY DESIGNER & VISUAL ARTIST</p>
+      </div>
+
+      <!-- Bio Text -->
+      <p id="modalBioText" class="font-mono text-xs text-mono-white leading-relaxed bg-mono-bg p-4 border-l-2 border-white mb-5">
+        <!-- Injected via JavaScript -->
+      </p>
+
+      <!-- Core Disciplines -->
+      <div class="mb-6">
+        <span class="font-mono text-[10px] text-mono-muted uppercase tracking-widest block mb-2.5">// CORE DISCIPLINES</span>
+        <div id="modalDisciplines" class="flex flex-wrap gap-2">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+
+      <!-- MODAL FOOTER: CV BUTTON NEXT TO CLOSE DOSSIER -->
+      <div class="grid grid-cols-2 gap-3 pt-4 border-t border-mono-border">
+        <button onclick="handleLinkClick(PROFILE_CONFIG.links.cv)" onmouseenter="playHoverSound()" class="bg-white text-black border border-white font-heading font-bold px-4 py-2.5 hover:bg-transparent hover:text-white transition-all clip-chamfer-sm text-xs tracking-wider flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+          <span>VIEW CV</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg>
+        </button>
+        
+        <button onclick="closeModal('aboutModal')" class="bg-mono-bg text-mono-muted border border-mono-border font-heading font-bold px-4 py-2.5 hover:border-white hover:text-white transition-colors clip-chamfer-sm text-xs tracking-wider">
+          CLOSE DOSSIER
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: MY CONTACT (COMM SYSTEM - 5 SECTIONS)                           -->
+  <!-- ========================================================================= -->
+  <div id="contactModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
+    <div class="absolute inset-0" onclick="closeModal('contactModal')"></div>
+    <div class="bg-mono-card border border-white w-full max-w-md clip-chamfer p-6 relative z-10 shadow-[0_0_50px_rgba(255,255,255,0.12)] max-h-[90vh] overflow-y-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center border-b border-mono-border pb-3 mb-4 font-mono text-xs">
+        <span class="text-white font-bold tracking-widest">[ 06 // COMM SYSTEM ]</span>
+        <button onclick="closeModal('contactModal')" class="text-mono-muted hover:text-white font-mono font-bold text-xs px-2 py-0.5 border border-mono-border hover:border-white transition-colors">
+          ✕ CLOSE
+        </button>
+      </div>
+
+      <p class="font-mono text-xs text-mono-muted mb-4">DIRECT CHANNELS & TRANSMISSION LINKS:</p>
+
+      <div class="space-y-3 font-mono text-xs mb-6">
+        
+        <!-- 1. WHATSAPP / PHONE -->
+        <div class="bg-mono-bg border border-mono-border p-3.5 clip-chamfer-sm flex items-center justify-between gap-2">
+          <div class="overflow-hidden">
+            <div class="text-[9px] text-mono-muted uppercase tracking-wider">01 // WHATSAPP / PHONE</div>
+            <a id="contactPhoneLink" href="#" target="_blank" rel="noopener noreferrer" class="text-white font-bold text-xs truncate hover:underline block mt-0.5">
+              <span id="contactPhone">+91 70095 03506</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button onclick="handleLinkClick(PROFILE_CONFIG.contact.whatsappLink)" class="bg-white text-black border border-white px-2.5 py-1 hover:bg-transparent hover:text-white transition-all clip-chamfer-sm text-[9.5px] font-bold">
+              CHAT ↗
+            </button>
+            <button onclick="copyPhone()" class="bg-mono-card border border-mono-border text-white px-2.5 py-1 hover:border-white transition-colors clip-chamfer-sm text-[9.5px] font-bold">
+              COPY
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. INSTAGRAM -->
+        <button onclick="handleLinkClick(PROFILE_CONFIG.contact.instagram)" class="w-full bg-mono-bg border border-mono-border hover:border-white p-3.5 clip-chamfer-sm flex items-center justify-between gap-2 text-white hover:bg-white hover:text-black transition-all group text-left">
+          <div>
+            <div class="text-[9px] text-mono-muted group-hover:text-black/70 uppercase tracking-wider">02 // INSTAGRAM ARCHIVE</div>
+            <div id="contactInstaHandle" class="font-bold text-xs mt-0.5">@BAVERA.archive</div>
+          </div>
+          <span class="text-[10px] font-bold">[ VISIT ↗ ]</span>
+        </button>
+
+        <!-- 3. BEHANCE -->
+        <button onclick="handleLinkClick(PROFILE_CONFIG.contact.behance)" class="w-full bg-mono-bg border border-mono-border hover:border-white p-3.5 clip-chamfer-sm flex items-center justify-between gap-2 text-white hover:bg-white hover:text-black transition-all group text-left">
+          <div>
+            <div class="text-[9px] text-mono-muted group-hover:text-black/70 uppercase tracking-wider">03 // BEHANCE PROFILE</div>
+            <div class="font-bold text-xs mt-0.5">behance.net/bvgr4</div>
+          </div>
+          <span class="text-[10px] font-bold">[ VISIT ↗ ]</span>
+        </button>
+
+        <!-- 4. LINKEDIN -->
+        <button onclick="handleLinkClick(PROFILE_CONFIG.contact.linkedin)" class="w-full bg-mono-bg border border-mono-border hover:border-white p-3.5 clip-chamfer-sm flex items-center justify-between gap-2 text-white hover:bg-white hover:text-black transition-all group text-left">
+          <div>
+            <div class="text-[9px] text-mono-muted group-hover:text-black/70 uppercase tracking-wider">04 // LINKEDIN NETWORK</div>
+            <div class="font-bold text-xs mt-0.5">linkedin.com/in/bgvr4</div>
+          </div>
+          <span class="text-[10px] font-bold">[ VISIT ↗ ]</span>
+        </button>
+
+        <!-- 5. EMAIL -->
+        <div class="bg-mono-bg border border-mono-border p-3.5 clip-chamfer-sm flex items-center justify-between gap-2">
+          <div class="overflow-hidden">
+            <div class="text-[9px] text-mono-muted uppercase tracking-wider">05 // EMAIL TRANSMISSION</div>
+            <a id="contactEmailLink" href="#" class="text-white font-bold text-xs truncate hover:underline block mt-0.5">
+              <span id="contactEmail">bhavyagrov4u@yahoo.com</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <a id="contactEmailBtn" href="#" class="bg-white text-black border border-white px-2.5 py-1 hover:bg-transparent hover:text-white transition-all clip-chamfer-sm text-[9.5px] font-bold">
+              MAIL ↗
+            </a>
+            <button onclick="copyEmail()" class="bg-mono-card border border-mono-border text-white px-2.5 py-1 hover:border-white transition-colors clip-chamfer-sm text-[9.5px] font-bold">
+              COPY
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex justify-end pt-3 border-t border-mono-border">
+        <button onclick="closeModal('contactModal')" class="bg-white text-black font-heading font-bold px-5 py-2 hover:bg-transparent hover:text-white border border-white transition-all clip-chamfer-sm text-xs tracking-wider">
+          DISMISS COMM
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT, SYNTH AUDIO ENGINE & USER CONFIGURATION                        -->
+  <!-- ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     *  BHAVYA GROVER - ALL USER LINKS & BIO CONFIGURATION
+     * =========================================================================
+     */
+    const PROFILE_CONFIG = {
+      name: "BHAVYA GROVER",
+      title: "BHAVYA GROVER",
+      subtitle: "FASHION DESIGN • GRAPHIC DESIGN • PHOTOGRAPHY",
+      
+      // Bio & Core Disciplines for About Me Modal
+      bio: "Fashion and Graphic Designer based in India, exploring menswear, bespoke tailoring, brand identity systems, UI/UX design, and visual storytelling through editorial photography. Focused on modern minimalism, precise silhouettes, and tactical visual language.",
+      disciplines: [
+        "MENSWEAR & BESPOKE TAILORING",
+        "FASHION ILLUSTRATION & TECH PACKS",
+        "BRAND IDENTITY & GRAPHIC DESIGN",
+        "UI/UX & INTERACTIVE DESIGN",
+        "EDITORIAL & STREET PHOTOGRAPHY"
+      ],
+
+      // Direct Links for Buttons 01 - 04
+      links: {
+        fashionPortfolio: "https://www.behance.net/gallery/258646985/Fashion-Portfolio",
+        graphicPortfolio: "https://www.behance.net/bvgr4",
+        photographs: "https://canva.link/jlk6yh2beaekvdo",
+        cv: "https://canva.link/c3rvrtgjmzyql6q"
+      },
+
+      // Contact Details for Button 06 (My Contact Modal)
+      contact: {
+        phoneDisplay: "+91 70095 03506",
+        phoneRaw: "+917009503506",
+        whatsappLink: "https://wa.me/917009503506",
+        instagram: "https://www.instagram.com/bavera.archive/",
+        instagramHandle: "@BAVERA.archive",
+        behance: "https://www.behance.net/bvgr4",
+        linkedin: "https://www.linkedin.com/in/bgvr4",
+        email: "bhavyagrov4u@yahoo.com"
+      }
+    };
+
+    // Audio Engine State & Presets
+    let audioCtx = null;
+    let audioEnabled = true;
+
+    // Analog Synthesizer Chord Frequencies (Fred again.. / Tame Impala inspired detuned chords)
+    const CHORD_PROGRESSION = [
+      [261.63, 329.63, 392.00, 493.88], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 349.23]  // G7
+    ];
+    let chordIndex = 0;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const statusText = document.getElementById("audioStatusText");
+      const indicator = document.getElementById("audioIndicator");
+
+      if (audioEnabled) {
+        statusText.innerText = "AUDIO: ON";
+        indicator.className = "w-1.5 h-1.5 bg-white rounded-full animate-pulse";
+        playSynthChord();
+      } else {
+        statusText.innerText = "AUDIO: OFF";
+        indicator.className = "w-1.5 h-1.5 bg-mono-muted rounded-full";
+      }
+    }
+
+    // Soft Hover Tick
+    function playHoverSound() {
+      if (!audioEnabled) return;
+      initAudioContext();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(440, now);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(600, now);
+
+      gain.gain.setValueAtTime(0.015, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.05);
+    }
+
+    // Main Tap Synth Chord
+    function playSynthChord() {
+      if (!audioEnabled) return;
+      initAudioContext();
+
+      const now = audioCtx.currentTime;
+      const chord = CHORD_PROGRESSION[chordIndex];
+      chordIndex = (chordIndex + 1) % CHORD_PROGRESSION.length;
+
+      // Filter sweep for warm analog feel
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1500, now);
+      filter.frequency.exponentialRampToValueAtTime(320, now + 0.65);
+
+      // Tame Impala Stereo Delay
+      const delay = audioCtx.createDelay();
+      delay.delayTime.value = 0.22;
+      const feedback = audioCtx.createGain();
+      feedback.gain.value = 0.22;
+      delay.connect(feedback);
+      feedback.connect(delay);
+
+      const chordGain = audioCtx.createGain();
+      chordGain.gain.setValueAtTime(0.07, now);
+      chordGain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+
+      filter.connect(chordGain);
+      filter.connect(delay);
+      delay.connect(chordGain);
+      chordGain.connect(audioCtx.destination);
+
+      chord.forEach((freq, idx) => {
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        
+        osc1.type = "triangle";
+        osc2.type = "sawtooth";
+
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 1.003, now);
+
+        const noteGain = audioCtx.createGain();
+        noteGain.gain.setValueAtTime(0.28, now + idx * 0.012);
+
+        osc1.connect(noteGain);
+        osc2.connect(noteGain);
+        noteGain.connect(filter);
+
+        osc1.start(now + idx * 0.012);
+        osc2.start(now + idx * 0.012);
+        osc1.stop(now + 0.85);
+        osc2.stop(now + 0.85);
+      });
+    }
+
+    // Modal Shimmer Sound
+    function playModalSound(ascending = true) {
+      if (!audioEnabled) return;
+      initAudioContext();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = "sine";
+      const startFreq = ascending ? 261.63 : 523.25;
+      const endFreq = ascending ? 523.25 : 261.63;
+
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.2);
+
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.2);
+    }
+
+    // Copy Harmonic Chime
+    function playCopySound() {
+      if (!audioEnabled) return;
+      initAudioContext();
+      const now = audioCtx.currentTime;
+      
+      [523.25, 783.99].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+
+        gain.gain.setValueAtTime(0.06, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.3);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.3);
+      });
+    }
+
+    /**
+     * Direct Link Execution
+     */
+    function handleLinkClick(url) {
+      playSynthChord();
+      setTimeout(() => {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }, 160);
+    }
+
+    /**
+     * DOM Load Initialization
+     */
+    document.addEventListener("DOMContentLoaded", function() {
+      document.getElementById("cfgNameTitle").innerText = PROFILE_CONFIG.title;
+      document.getElementById("cfgSubtitle").innerText = PROFILE_CONFIG.subtitle;
+
+      document.getElementById("modalBioName").innerText = PROFILE_CONFIG.name;
+      document.getElementById("modalBioText").innerText = PROFILE_CONFIG.bio;
+
+      const disciplinesContainer = document.getElementById("modalDisciplines");
+      disciplinesContainer.innerHTML = "";
+      PROFILE_CONFIG.disciplines.forEach(discipline => {
+        const tag = document.createElement("span");
+        tag.className = "bg-mono-bg border border-mono-border text-mono-white text-[9.5px] font-mono px-2.5 py-1 clip-chamfer-sm";
+        tag.innerText = discipline;
+        disciplinesContainer.appendChild(tag);
+      });
+
+      // Contact Populate
+      document.getElementById("contactPhone").innerText = PROFILE_CONFIG.contact.phoneDisplay;
+      document.getElementById("contactPhoneLink").href = PROFILE_CONFIG.contact.whatsappLink;
+      document.getElementById("contactInstaHandle").innerText = PROFILE_CONFIG.contact.instagramHandle;
+      document.getElementById("contactEmail").innerText = PROFILE_CONFIG.contact.email;
+      document.getElementById("contactEmailLink").href = `mailto:${PROFILE_CONFIG.contact.email}`;
+      document.getElementById("contactEmailBtn").href = `mailto:${PROFILE_CONFIG.contact.email}`;
+
+      // Live IST Clock
+      updateISTClock();
+      setInterval(updateISTClock, 1000);
+    });
+
+    function updateISTClock() {
+      const now = new Date();
+      const options = { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      const istString = now.toLocaleTimeString('en-GB', options);
+      document.getElementById("liveIstClock").innerText = `IST // ${istString}`;
+    }
+
+    /**
+     * Modal Navigation
+     */
+    function openModal(modalId) {
+      playModalSound(true);
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove("opacity-0", "pointer-events-none");
+        modal.classList.add("opacity-100");
+      }
+    }
+
+    function closeModal(modalId) {
+      playModalSound(false);
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove("opacity-100");
+        modal.classList.add("opacity-0", "pointer-events-none");
+      }
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        closeModal("aboutModal");
+        closeModal("contactModal");
+      }
+    });
+
+    /**
+     * Copy Functions
+     */
+    function copyTextToClipboard(text, message) {
+      playCopySound();
+      const tempInput = document.createElement("input");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast(message);
+    }
+
+    function copyPhone() {
+      copyTextToClipboard(PROFILE_CONFIG.contact.phoneDisplay, "PHONE NUMBER COPIED TO CLIPBOARD");
+    }
+
+    function copyEmail() {
+      copyTextToClipboard(PROFILE_CONFIG.contact.email, "EMAIL COPIED TO CLIPBOARD");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMsg");
+      toastMsg.innerText = msg;
+
+      toast.classList.remove("translate-x-72", "opacity-0", "pointer-events-none");
+      toast.classList.add("translate-x-0", "opacity-100");
+
+      setTimeout(() => {
+        toast.classList.remove("translate-x-0", "opacity-100");
+        toast.classList.add("translate-x-72", "opacity-0", "pointer-events-none");
+      }, 2500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,939 @@
+/* ==========================================================================
+   BHAVYA GROVER // CREATIVE ARCHIVE — UNIFIED CYBERDECK DESIGN SYSTEM
+   Strict monochrome editorial + architectural grid + chamfered geometry
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-primary: #070707;
+  --bg-surface: #0d0d0d;
+  --bg-card: #111111;
+  --bg-card-hover: #161616;
+  --bg-elevated: #141414;
+
+  /* Text Hierarchy */
+  --text-primary: #ffffff;
+  --text-secondary: #b5b5b5;
+  --text-muted: #767676;
+  --text-inverse: #070707;
+
+  /* Borders & Hairlines */
+  --border-subtle: #1e1e1e;
+  --border-default: #2d2d2d;
+  --border-highlight: #ffffff;
+
+  /* Customizable Restraint Accent (used strictly for active telemetry dots / highlights) */
+  --accent-color: #ffffff;
+  --status-active: #34d399;
+  --status-draft: #f59e0b;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --fs-hero: clamp(3rem, 7.2vw, 6.25rem);
+  --fs-h2: clamp(1.875rem, 3.8vw, 3rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.65rem);
+  --fs-body: 0.96875rem;
+  --fs-sm: 0.8125rem;
+  --fs-mono: 0.75rem;
+  --fs-micro: 0.6875rem;
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --gutter-x: clamp(1rem, 3vw, 2.5rem);
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+  --card-pad: clamp(1.25rem, 2.4vw, 1.75rem);
+  --grid-gap: clamp(1rem, 2vw, 1.75rem);
+
+  /* Chamfer Geometry */
+  --chamfer-sm: 6px;
+  --chamfer-md: 11px;
+  --chamfer-lg: 16px;
+  --border-w: 1px;
+
+  /* Transitions */
+  --ease-cyber: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-slow: 550ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--text-primary);
+  color: var(--text-inverse);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #252525;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* ==========================================================================
+   INTERACTIVE ARCHITECTURAL GRID BACKGROUND
+   ========================================================================== */
+
+#cyber-grid-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cyber-grid-base {
+  position: absolute;
+  inset: 0;
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+}
+
+.cyber-grid-glow {
+  position: absolute;
+  inset: 0;
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  -webkit-mask-image: radial-gradient(
+    290px circle at var(--gx, -500px) var(--gy, -500px),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.45) 40%,
+    rgba(0, 0, 0, 0) 75%
+  );
+  mask-image: radial-gradient(
+    290px circle at var(--gx, -500px) var(--gy, -500px),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.45) 40%,
+    rgba(0, 0, 0, 0) 75%
+  );
+}
+
+.cyber-grid-glow.is-active {
+  opacity: 1;
+}
+
+/* Subtle static ambient falloff for touchscreens & reduced motion */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cyber-grid-glow {
+    opacity: 0.28;
+    -webkit-mask-image: radial-gradient(70% 55% at 50% 18%, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+    mask-image: radial-gradient(70% 55% at 50% 18%, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  }
+}
+
+.site-content-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & CONTAINER SYSTEM
+   ========================================================================== */
+
+.cyber-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter-x);
+}
+
+.cyber-section {
+  padding-block: var(--section-py);
+  border-top: var(--border-w) solid var(--border-subtle);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.text-hero-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.text-section-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.text-card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.tech-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tech-micro {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   CHAMFERED COMPONENTS, BUTTONS, CARDS & INPUTS
+   ========================================================================== */
+
+.clip-chamfer-sm {
+  clip-path: polygon(
+    0 var(--chamfer-sm),
+    var(--chamfer-sm) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-sm)),
+    calc(100% - var(--chamfer-sm)) 100%,
+    0 100%
+  );
+}
+
+.clip-chamfer {
+  clip-path: polygon(
+    0 var(--chamfer-md),
+    var(--chamfer-md) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-md)),
+    calc(100% - var(--chamfer-md)) 100%,
+    0 100%
+  );
+}
+
+.clip-chamfer-lg {
+  clip-path: polygon(
+    0 var(--chamfer-lg),
+    var(--chamfer-lg) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-lg)),
+    calc(100% - var(--chamfer-lg)) 100%,
+    0 100%
+  );
+}
+
+.cyber-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: var(--border-w) solid var(--border-subtle);
+  clip-path: polygon(
+    0 var(--chamfer-md),
+    var(--chamfer-md) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-md)),
+    calc(100% - var(--chamfer-md)) 100%,
+    0 100%
+  );
+  transition: border-color var(--dur-fast) var(--ease-cyber),
+              background-color var(--dur-fast) var(--ease-cyber),
+              transform var(--dur-med) var(--ease-cyber);
+}
+
+.cyber-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid transparent;
+  transition: border-color var(--dur-med) var(--ease-cyber);
+}
+
+.cyber-card-interactive:hover {
+  border-color: var(--border-highlight);
+  background-color: var(--bg-card-hover);
+}
+
+.cyber-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.72rem 1.25rem;
+  border: var(--border-w) solid var(--border-default);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-decoration: none;
+  clip-path: polygon(
+    0 var(--chamfer-sm),
+    var(--chamfer-sm) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-sm)),
+    calc(100% - var(--chamfer-sm)) 100%,
+    0 100%
+  );
+  transition: background-color var(--dur-fast) var(--ease-cyber),
+              color var(--dur-fast) var(--ease-cyber),
+              border-color var(--dur-fast) var(--ease-cyber);
+}
+
+.cyber-btn:hover {
+  background-color: var(--accent-color);
+  color: var(--text-inverse);
+  border-color: var(--accent-color);
+}
+
+.cyber-btn-primary {
+  background-color: var(--accent-color);
+  color: var(--text-inverse);
+  border-color: var(--accent-color);
+}
+
+.cyber-btn-primary:hover {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--accent-color);
+}
+
+.cyber-btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: var(--fs-micro);
+}
+
+.cyber-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border: var(--border-w) solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  clip-path: polygon(
+    0 4px, 4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%
+  );
+}
+
+.cyber-input {
+  width: 100%;
+  background-color: var(--bg-primary);
+  border: var(--border-w) solid var(--border-default);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  padding: 0.65rem 0.85rem;
+  outline: none;
+  clip-path: polygon(
+    0 5px, 5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%
+  );
+  transition: border-color var(--dur-fast) var(--ease-cyber);
+}
+
+.cyber-input:focus {
+  border-color: var(--accent-color);
+}
+
+/* Corner Frame Reticles */
+.reticle-frame {
+  position: relative;
+}
+.reticle-tl, .reticle-tr, .reticle-bl, .reticle-br {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  z-index: 2;
+  transition: all var(--dur-fast) var(--ease-cyber);
+}
+.reticle-tl { top: 8px; left: 8px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.reticle-tr { top: 8px; right: 8px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.reticle-bl { bottom: 8px; left: 8px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.reticle-br { bottom: 8px; right: 8px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+.group:hover .reticle-tl { top: 4px; left: 4px; border-color: var(--accent-color); }
+.group:hover .reticle-tr { top: 4px; right: 4px; border-color: var(--accent-color); }
+.group:hover .reticle-bl { bottom: 4px; left: 4px; border-color: var(--accent-color); }
+.group:hover .reticle-br { bottom: 4px; right: 4px; border-color: var(--accent-color); }
+
+/* Image Reveal & Hover Zoom */
+.img-zoom {
+  transition: transform 650ms var(--ease-cyber), filter 450ms ease;
+}
+.group:hover .img-zoom {
+  transform: scale(1.035);
+}
+
+/* ==========================================================================
+   SELECTED WORK — ASYMMETRIC BENTO COMPOSITION
+   ========================================================================== */
+
+.work-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.work-slot-hero {
+  grid-column: span 12;
+}
+.work-slot-wide {
+  grid-column: span 12;
+}
+.work-slot-half {
+  grid-column: span 12;
+}
+.work-slot-third {
+  grid-column: span 12;
+}
+
+@media (min-width: 768px) {
+  .work-slot-hero { grid-column: span 12; }
+  .work-slot-wide { grid-column: span 7; }
+  .work-slot-half { grid-column: span 6; }
+  .work-slot-third { grid-column: span 5; }
+}
+
+@media (min-width: 1024px) {
+  .work-slot-hero { grid-column: span 8; }
+  .work-slot-side { grid-column: span 4; }
+  .work-slot-wide { grid-column: span 7; }
+  .work-slot-third { grid-column: span 5; }
+  .work-slot-half { grid-column: span 6; }
+}
+
+/* ==========================================================================
+   PHOTOGRAPHY ARCHIVE — PINTEREST-INSPIRED MASONRY & FEATURED BENTO
+   ========================================================================== */
+
+.masonry-columns {
+  column-count: 2;
+  column-gap: clamp(0.75rem, 1.8vw, 1.35rem);
+}
+
+@media (max-width: 420px) {
+  .masonry-columns.is-single-mobile {
+    column-count: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .masonry-columns {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1200px) {
+  .masonry-columns {
+    column-count: 4;
+  }
+}
+
+@media (min-width: 1520px) {
+  .masonry-columns {
+    column-count: 5;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: clamp(0.75rem, 1.8vw, 1.35rem);
+}
+
+.featured-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.8vw, 1.35rem);
+}
+
+/* ==========================================================================
+   INTERACTIVE VINYL RECORD PLAYER
+   ========================================================================== */
+
+.vinyl-dock {
+  position: fixed;
+  bottom: 1.5rem;
+  right: var(--gutter-x);
+  z-index: 60;
+  width: min(390px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+  background: rgba(10, 10, 10, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-default);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.92);
+  clip-path: polygon(
+    0 var(--chamfer-md),
+    var(--chamfer-md) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-md)),
+    calc(100% - var(--chamfer-md)) 100%,
+    0 100%
+  );
+  transition: opacity 220ms var(--ease-cyber), transform 260ms var(--ease-cyber);
+}
+
+.vinyl-dock.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.97);
+}
+
+/* Scroll-Adaptive Compact Turning CD Bar */
+.vinyl-mini-cd {
+  position: fixed;
+  bottom: 1.5rem;
+  right: var(--gutter-x);
+  z-index: 58;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  background: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-default);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.88);
+  clip-path: polygon(
+    0 var(--chamfer-sm),
+    var(--chamfer-sm) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-sm)),
+    calc(100% - var(--chamfer-sm)) 100%,
+    0 100%
+  );
+  transition: opacity 220ms var(--ease-cyber), transform 240ms var(--ease-cyber), border-color 180ms ease;
+}
+
+.vinyl-mini-cd:hover {
+  border-color: var(--border-highlight);
+}
+
+.vinyl-mini-cd.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.95);
+}
+
+.vinyl-mini-disc-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms var(--ease-cyber);
+}
+
+.vinyl-mini-disc-btn:hover {
+  transform: scale(1.07);
+}
+
+.vinyl-mini-disc {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      #101010 0px,
+      #101010 1.5px,
+      #1d1d1d 2px,
+      #0c0c0c 3px
+    );
+  border: 1px solid #383838;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+  animation: vinylSpin 7.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-mini-disc.is-spinning {
+  animation-play-state: running;
+}
+
+.vinyl-mini-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid #090909;
+  background: #1a1a1a;
+}
+
+.vinyl-mini-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vinyl-mini-spindle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #070707;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.vinyl-stage {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-platter {
+  position: relative;
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, transparent 28%, rgba(255,255,255,0.03) 29%, transparent 30%),
+    repeating-radial-gradient(
+      circle at center,
+      #101010 0px,
+      #101010 2px,
+      #191919 2.5px,
+      #0c0c0c 3.5px
+    );
+  border: 1px solid #2c2c2c;
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 0.9),
+    0 14px 30px rgba(0, 0, 0, 0.85),
+    0 0 0 3px #0a0a0a;
+  animation: vinylSpin 9s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-platter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    rgba(255, 255, 255, 0.08) 0deg,
+    transparent 35deg,
+    transparent 165deg,
+    rgba(255, 255, 255, 0.07) 205deg,
+    transparent 245deg,
+    rgba(255, 255, 255, 0.04) 340deg
+  );
+  pointer-events: none;
+}
+
+.vinyl-platter.is-spinning {
+  animation-play-state: running;
+}
+
+.vinyl-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 66px;
+  height: 66px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #090909;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  background: #181818;
+}
+
+.vinyl-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vinyl-spindle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #050505;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  z-index: 3;
+}
+
+.vinyl-tonearm {
+  position: absolute;
+  top: 6px;
+  right: -4px;
+  width: 68px;
+  height: 120px;
+  transform-origin: 50px 14px;
+  transform: rotate(-28deg);
+  transition: transform 550ms var(--ease-cyber);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.vinyl-tonearm.is-playing {
+  transform: rotate(-4deg);
+}
+
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Range Inputs inside Vinyl Player */
+.cyber-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #242424;
+  outline: none;
+  cursor: pointer;
+}
+.cyber-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  background: var(--accent-color);
+  border: 1px solid #070707;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   COVER FLOW 3D PHOTOGRAPHY CAROUSEL (IPOD-INSPIRED + MONOCHROME ARCHIVE)
+   ========================================================================== */
+
+.coverflow-shell {
+  position: relative;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.72) 0%, rgba(7, 7, 7, 0.96) 100%);
+  border: 1px solid var(--border-subtle);
+  clip-path: polygon(
+    0 var(--chamfer-md),
+    var(--chamfer-md) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-md)),
+    calc(100% - var(--chamfer-md)) 100%,
+    0 100%
+  );
+  overflow: hidden;
+  user-select: none;
+}
+
+.coverflow-stage {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  perspective: 1150px;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.coverflow-stage.is-dragging {
+  cursor: grabbing;
+}
+
+@media (min-width: 640px) {
+  .coverflow-stage {
+    height: 350px;
+  }
+}
+
+/* Subtle glossy floor line behind reflected cards */
+.coverflow-stage::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 74px;
+  background: radial-gradient(55% 85% at 50% 0%, rgba(255, 255, 255, 0.055) 0%, transparent 78%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.coverflow-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(210px, 56vw);
+  height: min(210px, 56vw);
+  margin-left: calc(min(210px, 56vw) / -2);
+  margin-top: calc((min(210px, 56vw) / -2) - 10px);
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+  border: 1px solid #2b2b2b;
+  background: #0a0a0a;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.85);
+  overflow: visible;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .coverflow-card {
+    width: 245px;
+    height: 245px;
+    margin-left: -122.5px;
+    margin-top: -134px;
+  }
+}
+
+.coverflow-card.is-center {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.96), 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.coverflow-card-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080808;
+  position: relative;
+}
+
+.coverflow-card-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+/* Soft subtle floor mirror reflection matching iPod Cover Flow */
+.coverflow-reflection {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  width: 100%;
+  height: 44%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.24;
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 90%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 90%);
+}
+
+.coverflow-reflection img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Fullscreen Edge-to-Edge Picture Mode */
+.coverflow-shell.is-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  border: none;
+  clip-path: none;
+}
+
+.coverflow-shell.is-fullscreen .coverflow-stage {
+  width: 100vw;
+  height: 100vh;
+  perspective: 1450px;
+}
+
+.coverflow-shell.is-fullscreen .coverflow-stage::after {
+  height: 120px;
+}
+
+.coverflow-shell.is-fullscreen .coverflow-card {
+  width: min(76vw, 74vh);
+  height: min(76vw, 74vh);
+  margin-left: calc(min(76vw, 74vh) / -2);
+  margin-top: calc(min(76vw, 74vh) / -2);
+}
+
+.coverflow-shell.is-fullscreen .coverflow-meta-bar {
+  display: none;
+}
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

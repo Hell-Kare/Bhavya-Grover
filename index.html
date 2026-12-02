@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BHAVYA GROVER // Creative Archive</title>
+  <meta name="description" content="Portfolio and visual archive of Bhavya Grover — Fashion Design, Graphic Design, and Photography." />
+  <meta property="og:title" content="BHAVYA GROVER // Creative Archive" />
+  <meta property="og:description" content="Fashion Design • Graphic Design • Photography — Multidisciplinary Portfolio & Visual Archive" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/design-system.css" />
+</head>
+<body>
+  <div class="site-content-shell">
+    <!-- SECTION 00 // STICKY NAVIGATION -->
+    <div id="shared-nav-mount"></div>
+
+    <!-- MAIN EDITORIAL FLOW (Reordered dynamically via Owner Mode settings) -->
+    <main id="homepage-sections-mount" class="cyber-container"></main>
+
+    <!-- IN-PAGE PHOTOGRAPHY ARCHIVE VIEW (Compact Section + iPod Cover Flow Carousel) -->
+    <section id="photography-archive-view" class="hidden cyber-container py-8 sm:py-12">
+      <div class="max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#1e1e1e]">
+          <div>
+            <div class="tech-label">// PERSONAL NOTES</div>
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight mt-0.5">Photography (Just a hobby)</h1>
+          </div>
+          <div class="flex items-center gap-2 font-mono-tech text-xs">
+            <button id="photo-back-home-btn" type="button" class="cyber-btn cyber-btn-sm">← BACK</button>
+            <span id="photo-count-badge" class="cyber-badge">00 FRAMES</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="photo-filter-bar" class="flex flex-wrap gap-1.5"></div>
+          <span class="font-mono-tech text-[10px] text-[#767676]">SCROLL OR SWIPE ACROSS PICTURES</span>
+        </div>
+
+        <div id="photo-coverflow-mount"></div>
+        <div id="photo-empty-state" class="hidden cyber-card p-10 text-center tech-label">
+          NO VISIBLE PHOTOGRAPHS IN THIS CATEGORY.
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-[#1e1e1e] bg-[#0a0a0a] py-8 mt-12">
+      <div class="cyber-container flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-tech text-xs text-[#767676]">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[var(--accent-color)]"></span>
+          <span id="footer-copy-text">BHAVYA GROVER // CREATIVE ARCHIVE — PUNJAB, INDIA</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <span id="footer-ist-clock">00:00:00 IST</span>
+          <a href="#" class="hover:text-white transition-colors no-underline">RETURN TO TOP ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- EDITORIAL PROJECT PRESENTATION MODAL (FULL MULTI-IMAGE CAROUSEL + DOSSIER) -->
+  <div id="project-viewer-modal" class="fixed inset-0 z-[80] bg-black/92 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+    <div class="w-full max-w-5xl max-h-[94vh] overflow-y-auto border border-[#3a3a3a] bg-[#0b0b0b] clip-chamfer-lg shadow-2xl">
+      <!-- Top Bar -->
+      <div class="sticky top-0 z-20 flex items-center justify-between border-b border-[#1e1e1e] bg-[#0b0b0b]/95 backdrop-blur px-5 py-3.5 font-mono-tech text-xs">
+        <div class="flex items-center gap-2.5 truncate">
+          <span id="pv-code" class="text-white font-bold">01</span>
+          <span class="text-[#555]">//</span>
+          <span id="pv-meta-top" class="text-[#a0a0a0] truncate">FASHION DESIGN • 2026</span>
+        </div>
+        <button id="pv-close-btn" type="button" class="cyber-btn cyber-btn-sm">CLOSE [ESC] ✕</button>
+      </div>
+
+      <!-- Full-Width Image Carousel -->
+      <div class="border-b border-[#1e1e1e] bg-[#050505]">
+        <div id="pv-stage" class="relative w-full aspect-[16/10] max-h-[58vh] flex items-center justify-center overflow-hidden">
+          <img id="pv-img" src="" alt="" class="w-full h-full object-contain transition-opacity duration-300" />
+          <button id="pv-prev-btn" type="button" aria-label="Previous Image" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 border border-[#3a3a3a] bg-black/80 hover:border-white text-white flex items-center justify-center clip-chamfer-sm font-mono-tech text-sm">←</button>
+          <button id="pv-next-btn" type="button" aria-label="Next Image" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 border border-[#3a3a3a] bg-black/80 hover:border-white text-white flex items-center justify-center clip-chamfer-sm font-mono-tech text-sm">→</button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#171717] font-mono-tech text-[11px] text-[#999]">
+          <span id="pv-caption" class="truncate">Image caption</span>
+          <span id="pv-counter" class="text-white flex-shrink-0">01 / 01</span>
+        </div>
+      </div>
+
+      <!-- Structured Editorial Case Study -->
+      <div class="p-5 sm:p-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1e1e1e] pb-6">
+          <div class="space-y-1.5">
+            <div id="pv-type-badge" class="cyber-badge">CONTEMPORARY COUTURE</div>
+            <h2 id="pv-title" class="text-section-title text-white pt-1">PROJECT TITLE</h2>
+          </div>
+          <a id="pv-external-link" href="#" target="_blank" rel="noopener" class="cyber-btn cyber-btn-primary hidden flex-shrink-0">
+            <span>OPEN EXTERNAL ARCHIVE</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <p id="pv-description" class="text-base sm:text-lg text-[#d4d4d4] leading-relaxed max-w-4xl"></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans text-sm text-[#b5b5b5]">
+          <div class="cyber-card p-5 space-y-2">
+            <div class="tech-label text-white">// RESEARCH &amp; INSPIRATION</div>
+            <p id="pv-research" class="leading-relaxed"></p>
+          </div>
+          <div class="cyber-card p-5 space-y-2">
+            <div class="tech-label text-white">// DESIGN DEVELOPMENT</div>
+            <p id="pv-development" class="leading-relaxed"></p>
+          </div>
+          <div class="cyber-card p-5 space-y-2">
+            <div class="tech-label text-white">// TECHNICAL DETAILS</div>
+            <p id="pv-technical" class="leading-relaxed"></p>
+          </div>
+          <div class="cyber-card p-5 space-y-2">
+            <div class="tech-label text-white">// FINAL OUTCOMES &amp; CREDITS</div>
+            <p id="pv-outcomes" class="leading-relaxed"></p>
+            <p id="pv-credits" class="font-mono-tech text-[11px] text-[#767676] pt-2 border-t border-[#1e1e1e]"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN CONTINUOUS PHOTOGRAPHY COVER FLOW VIEWER (PURE SCREEN-FILLING PICTURES) -->
+  <div id="gallery-carousel" class="fixed inset-0 z-[85] bg-black/98 backdrop-blur-md hidden overflow-hidden" role="dialog" aria-modal="true" aria-label="Fullscreen Photography Cover Flow">
+    <button id="car-close-btn" type="button" aria-label="Close Fullscreen Viewer" class="fixed top-4 right-4 z-[90] w-10 h-10 border border-[#3a3a3a] bg-black/75 hover:border-white text-white flex items-center justify-center clip-chamfer-sm font-mono-tech text-sm">✕</button>
+    <div id="car-coverflow-mount" class="w-screen h-screen"></div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      let activeState = null;
+      let currentWorkFilter = 'ALL';
+      let currentProject = null;
+      let currentSlideIndex = 0;
+
+      // Photography Cover Flow state
+      let photoActiveCategory = 'ALL';
+      let photoVisibleList = [];
+      let photoCoverFlow = null;
+      let fullscreenCoverFlow = null;
+      let photoViewRendered = false;
+
+      async function resolveSrc(ref, fallback = '') {
+        const resolved = await ArchiveStore.resolveMediaUrl(ref);
+        return resolved || fallback;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* --------------------------------------------------------------------
+         SECTION 01 // EDITORIAL TWO-COLUMN HERO
+         -------------------------------------------------------------------- */
+      async function buildHeroSection(state) {
+        const h = state.hero;
+        const heroImgUrl = await resolveSrc(h.heroImageSrc);
+        const cvHref = await resolveSrc(h.secondaryCtaHref || state.contact.cvUrl);
+        const isLocalHref = (u) => u && !u.startsWith('http') && !u.startsWith('blob:') && !u.startsWith('data:');
+
+        const section = document.createElement('section');
+        section.id = 'hero';
+        section.className = 'pt-8 pb-16 sm:pt-14 sm:pb-24 space-y-12';
+
+        const infoStrip = (h.infoLabels || [])
+          .map((lbl) => `<span class="flex items-center gap-2"><span class="w-1 h-1 bg-[var(--accent-color)] rounded-full"></span><span>${escapeHtml(lbl)}</span></span>`)
+          .join('<span class="hidden sm:inline text-[#333]">/</span>');
+
+        section.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- LEFT: Editorial Typography -->
+            <div class="lg:col-span-7 space-y-7">
+              <div class="space-y-3">
+                <div class="tech-label flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full ${state.contact.availabilityActive ? 'bg-emerald-400 animate-pulse' : 'bg-[#767676]'}"></span>
+                  <span>PORTFOLIO ARCHIVE // 2026</span>
+                </div>
+                <h1 class="text-hero-title text-white">
+                  <span class="block">${escapeHtml(h.headingLine1)}</span>
+                  <span class="block">${escapeHtml(h.headingLine2)}</span>
+                </h1>
+              </div>
+
+              <div class="font-mono-tech text-xs sm:text-sm tracking-[0.14em] uppercase text-[#c8c8c8] border-l-2 border-[var(--accent-color)] pl-4">
+                ${escapeHtml(h.designation)}
+              </div>
+
+              <p class="max-w-xl text-base sm:text-lg text-[#a8a8a8] leading-relaxed">
+                ${escapeHtml(h.intro)}
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <a href="${escapeHtml(h.primaryCtaHref || '#work')}" class="cyber-btn cyber-btn-primary">
+                  <span>${escapeHtml(h.primaryCtaText || 'EXPLORE SELECTED WORK')}</span>
+                  <span>↓</span>
+                </a>
+                <button id="hero-cv-btn" type="button" class="cyber-btn">
+                  <span>${escapeHtml(h.secondaryCtaText || 'DOWNLOAD CV')}</span>
+                  <span>↗</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT: Large Editorial Photograph -->
+            <div class="lg:col-span-5">
+              <div class="group cyber-card reticle-frame overflow-hidden aspect-[4/5] bg-[#0c0c0c]">
+                <img src="${heroImgUrl}" alt="${escapeHtml(h.heroImageAlt || 'Editorial Hero')}" class="w-full h-full object-cover img-zoom" style="object-position: ${escapeHtml(h.heroImageCrop || 'center center')};" />
+                <div class="reticle-tl"></div><div class="reticle-tr"></div><div class="reticle-bl"></div><div class="reticle-br"></div>
+                ${h.heroImageIsPlaceholder ? `
+                  <div class="absolute bottom-3 left-3 bg-black/85 border border-[#333] px-2.5 py-1 font-mono-tech text-[10px] text-[#bbb]">
+                    PLACEHOLDER IMAGE — REPLACE IN OWNER MODE
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimal Meta Strip Below Hero -->
+          <div class="border-y border-[#1e1e1e] py-4 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] tracking-[0.1em] text-[#999]">
+            ${infoStrip}
+          </div>
+        `;
+
+        const heroCvBtn = section.querySelector('#hero-cv-btn');
+        if (heroCvBtn) {
+          heroCvBtn.addEventListener('click', () => {
+            CyberUI.openCvViewer(state, h.secondaryCtaHref || state.contact.cvUrl);
+          });
+        }
+
+        return section;
+      }
+
+      /* --------------------------------------------------------------------
+         SECTION 02 // SELECTED WORK (ASYMMETRIC IMAGE-LED BENTO)
+         -------------------------------------------------------------------- */
+      async function buildWorkSection(state) {
+        const section = document.createElement('section');
+        section.id = 'work';
+        section.className = 'cyber-section space-y-10';
+
+        const publishedProjects = (state.projects || [])
+          .filter((p) => p.status === 'published')
+          .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.order || 99) - (b.order || 99));
+
+        const usedCategories = Array.from(new Set([
+          ...(state.categories || []),
+          ...publishedProjects.map((p) => p.category)
+        ])).filter(Boolean);
+
+        const filterPills = ['ALL', ...usedCategories]
+          .map((cat) => {
+            const active = currentWorkFilter === cat;
+            return `<button type="button" data-work-filter="${escapeHtml(cat)}" class="cyber-btn cyber-btn-sm ${active ? 'cyber-btn-primary' : ''}">${escapeHtml(cat)}</button>`;
+          })
+          .join('');
+
+        section.innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="space-y-2">
+              <div class="tech-label">// SECTION 02 — CURATED INDEX</div>
+              <h2 class="text-section-title text-white">SELECTED WORK</h2>
+            </div>
+            <div id="work-filter-bar" class="flex flex-wrap gap-2">${filterPills}</div>
+          </div>
+          <div id="work-bento-mount" class="work-bento-grid"></div>
+        `;
+
+        section.querySelectorAll('[data-work-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentWorkFilter = btn.getAttribute('data-work-filter');
+            renderWorkCards(section, state, publishedProjects);
+            section.querySelectorAll('[data-work-filter]').forEach((b) => {
+              b.classList.toggle('cyber-btn-primary', b.getAttribute('data-work-filter') === currentWorkFilter);
+            });
+          });
+        });
+
+        await renderWorkCards(section, state, publishedProjects);
+
+        return section;
+      }
+
+      function getBentoSlotClass(index, project, layoutVariant) {
+        if (layoutVariant === 'editorial-wide') {
+          return project.featured ? 'work-slot-hero' : 'work-slot-half';
+        }
+        if (index === 0 && project.featured) return 'work-slot-hero';
+        if (index === 1) return 'work-slot-side';
+        const mod = (index - 2) % 4;
+        if (mod === 0) return 'work-slot-wide';
+        if (mod === 1) return 'work-slot-third';
+        return 'work-slot-half';
+      }
+
+      async function renderWorkCards(section, state, publishedProjects) {
+        const mount = section.querySelector('#work-bento-mount');
+        if (!mount) return;
+        mount.innerHTML = '';
+
+        const filtered = currentWorkFilter === 'ALL'
+          ? publishedProjects
+          : publishedProjects.filter((p) => p.category === currentWorkFilter);
+
+        if (!filtered.length) {
+          mount.innerHTML = '<div class="col-span-12 cyber-card p-10 text-center tech-label">NO PUBLISHED PROJECTS IN THIS CATEGORY YET.</div>';
+          return;
+        }
+
+        const layoutVariant = (state.settings && state.settings.layoutVariation) || 'asymmetric';
+
+        for (let i = 0; i < filtered.length; i++) {
+          const p = filtered[i];
+          const coverUrl = await resolveSrc(p.coverSrc);
+          const slotClass = getBentoSlotClass(i, p, layoutVariant);
+          const isLarge = slotClass === 'work-slot-hero' || slotClass === 'work-slot-wide';
+
+          const card = document.createElement('article');
+          card.className = `${slotClass} group cyber-card cyber-card-interactive flex flex-col justify-between overflow-hidden cursor-pointer`;
+          card.setAttribute('tabindex', '0');
+
+          card.innerHTML = `
+            <div class="relative ${isLarge ? 'aspect-[16/10]' : 'aspect-[4/3]'} bg-[#080808] overflow-hidden border-b border-[#1e1e1e]">
+              <img src="${coverUrl}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover img-zoom" style="object-position: ${escapeHtml(p.coverCrop || 'center center')};" />
+              <div class="reticle-tl"></div><div class="reticle-tr"></div><div class="reticle-bl"></div><div class="reticle-br"></div>
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                <span class="bg-black/85 border border-[#2d2d2d] px-2.5 py-0.5 font-mono-tech text-[10px] text-white">${escapeHtml(p.code || String(i + 1).padStart(2, '0'))}</span>
+                ${p.featured ? '<span class="bg-white text-black px-2 py-0.5 font-mono-tech text-[10px] font-bold">FEATURED</span>' : ''}
+              </div>
+              <div class="absolute top-3 right-3 bg-black/85 border border-[#2d2d2d] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#bbb]">
+                ${escapeHtml(p.year)}
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px] text-[#888]">
+                  <span class="text-white">${escapeHtml(p.category)}</span>
+                  <span>${escapeHtml(p.projectType)}</span>
+                </div>
+                <h3 class="text-card-title text-white pt-1">${escapeHtml(p.title)}</h3>
+                <p class="text-sm text-[#9e9e9e] leading-relaxed">${escapeHtml(p.shortDesc)}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-[#1e1e1e]">
+                <span class="font-mono-tech text-[10px] text-[#767676]">
+                  ${(p.images && p.images.length) || 1} FRAME${((p.images && p.images.length) || 1) > 1 ? 'S' : ''}
+                  ${p.isPlaceholder ? ' • PLACEHOLDER' : ''}
+                </span>
+                <span class="font-mono-tech text-xs font-semibold text-white group-hover:translate-x-1 transition-transform">EXPLORE PROJECT ↗</span>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openProjectViewer(p));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openProjectViewer(p);
+            }
+          });
+          mount.appendChild(card);
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         SECTION 06 // DISCIPLINES (3 VISUAL PREVIEW CARDS)
+         -------------------------------------------------------------------- */
+      async function buildDisciplinesSection(state) {
+        const section = document.createElement('section');
+        section.id = 'disciplines';
+        section.className = 'cyber-section space-y-10';
+
+        const cardsHtml = [];
+        for (const d of (state.disciplines || [])) {
+          const previewUrl = await resolveSrc(d.previewSrc);
+          const tags = (d.tags || []).map((t) => `<span class="cyber-badge">${escapeHtml(t)}</span>`).join('');
+          cardsHtml.push(`
+            <article class="group cyber-card cyber-card-interactive flex flex-col justify-between overflow-hidden">
+              <div class="relative aspect-[4/3] bg-[#080808] overflow-hidden border-b border-[#1e1e1e]">
+                <img src="${previewUrl}" alt="${escapeHtml(d.title)}" loading="lazy" class="w-full h-full object-cover img-zoom" />
+                <div class="reticle-tl"></div><div class="reticle-tr"></div><div class="reticle-bl"></div><div class="reticle-br"></div>
+                <span class="absolute top-3 left-3 bg-black/85 border border-[#2d2d2d] px-2.5 py-0.5 font-mono-tech text-[10px] text-white">${escapeHtml(d.code)}</span>
+              </div>
+              <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <h3 class="text-card-title text-white">${escapeHtml(d.code)} — ${escapeHtml(d.title)}</h3>
+                  <div class="flex flex-wrap gap-1.5">${tags}</div>
+                  <p class="text-sm text-[#9e9e9e] leading-relaxed">${escapeHtml(d.summary)}</p>
+                </div>
+                <div class="pt-3 border-t border-[#1e1e1e]">
+                  <button type="button" data-disc-type="${escapeHtml(d.targetType)}" data-disc-val="${escapeHtml(d.targetValue)}" class="cyber-btn w-full">
+                    ${escapeHtml(d.ctaText || 'EXPLORE ↗')}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `);
+        }
+
+        section.innerHTML = `
+          <div class="space-y-2">
+            <div class="tech-label">// SECTION 03 — CREATIVE PRACTICE</div>
+            <h2 class="text-section-title text-white">DISCIPLINES</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">${cardsHtml.join('')}</div>
+        `;
+
+        section.querySelectorAll('[data-disc-type]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const type = btn.getAttribute('data-disc-type');
+            const val = btn.getAttribute('data-disc-val');
+            if (type === 'page') {
+              if (val === 'gallery.html') {
+                navigateSection('photography');
+              } else {
+                const previewQuery = ArchiveStore.isPreviewMode() ? '?preview=draft' : '';
+                window.location.href = val + previewQuery;
+              }
+            } else if (type === 'work-filter') {
+              currentWorkFilter = val;
+              const workSec = document.getElementById('work');
+              if (workSec) {
+                const filterBtn = workSec.querySelector(`[data-work-filter="${CSS.escape(val)}"]`);
+                if (filterBtn) filterBtn.click();
+                workSec.scrollIntoView({ behavior: 'smooth' });
+              }
+            }
+          });
+        });
+
+        return section;
+      }
+
+      /* --------------------------------------------------------------------
+         SECTION 07 // EDITORIAL ABOUT SECTION
+         -------------------------------------------------------------------- */
+      async function buildAboutSection(state) {
+        const a = state.about;
+        const portraitUrl = await resolveSrc(a.portraitSrc);
+
+        const section = document.createElement('section');
+        section.id = 'about';
+        section.className = 'cyber-section space-y-10';
+
+        const skillsHtml = (a.skills || []).map((s) => `<span class="cyber-badge">${escapeHtml(s)}</span>`).join('');
+        const expHtml = (a.experience || []).map((ex) => `
+          <div class="border-b border-[#1e1e1e] pb-3 last:border-0 last:pb-0">
+            <div class="flex flex-wrap justify-between gap-2 text-sm font-semibold text-white">
+              <span>${escapeHtml(ex.role)}</span>
+              <span class="font-mono-tech text-xs text-[#767676]">${escapeHtml(ex.period)}</span>
+            </div>
+            <div class="font-mono-tech text-[11px] text-[#999] mt-0.5">${escapeHtml(ex.place)}</div>
+            ${ex.notes ? `<p class="text-xs text-[#888] mt-1">${escapeHtml(ex.notes)}</p>` : ''}
+          </div>
+        `).join('');
+
+        const customBlocksHtml = (a.customBlocks || []).map((blk) => `
+          <div class="cyber-card p-5 space-y-1.5">
+            <div class="tech-label text-white">// ${escapeHtml(blk.heading)}</div>
+            <p class="text-sm text-[#b5b5b5] leading-relaxed">${escapeHtml(blk.body)}</p>
+          </div>
+        `).join('');
+
+        section.innerHTML = `
+          <div class="space-y-2">
+            <div class="tech-label">// SECTION 04 — PERSONAL PRACTICE</div>
+            <h2 class="text-section-title text-white">ABOUT</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="lg:col-span-4">
+              <div class="group cyber-card reticle-frame aspect-[3/4] overflow-hidden bg-[#0a0a0a]">
+                <img src="${portraitUrl}" alt="Bhavya Grover Portrait" loading="lazy" class="w-full h-full object-cover img-zoom" />
+                <div class="reticle-tl"></div><div class="reticle-tr"></div><div class="reticle-bl"></div><div class="reticle-br"></div>
+                ${a.portraitIsPlaceholder ? `
+                  <div class="absolute bottom-3 left-3 bg-black/85 border border-[#333] px-2.5 py-1 font-mono-tech text-[10px] text-[#bbb]">
+                    PORTRAIT PLACEHOLDER
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-6">
+              <div class="space-y-4 text-base text-[#d4d4d4] leading-relaxed">
+                <p class="text-lg sm:text-xl text-white font-medium">${escapeHtml(a.intro)}</p>
+                <p class="text-[#a8a8a8]">${escapeHtml(a.philosophy)}</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="cyber-card p-5 space-y-2">
+                  <div class="tech-label text-white">// EDUCATION</div>
+                  <p class="text-sm text-[#b5b5b5] leading-relaxed">${escapeHtml(a.education)}</p>
+                </div>
+                <div class="cyber-card p-5 space-y-2">
+                  <div class="tech-label text-white">// CURRENT DIRECTION</div>
+                  <p class="text-sm text-[#b5b5b5] leading-relaxed">${escapeHtml(a.direction)}</p>
+                </div>
+              </div>
+
+              <div class="cyber-card p-5 space-y-3">
+                <div class="tech-label text-white">// AREAS OF INTEREST &amp; CAPABILITIES</div>
+                <p class="text-sm text-[#a8a8a8]">${escapeHtml(a.interests)}</p>
+                <div class="flex flex-wrap gap-2 pt-1">${skillsHtml}</div>
+              </div>
+
+              ${expHtml ? `
+                <div class="cyber-card p-5 space-y-3">
+                  <div class="tech-label text-white">// EXPERIENCE</div>
+                  <div class="space-y-3">${expHtml}</div>
+                </div>
+              ` : ''}
+
+              ${customBlocksHtml}
+            </div>
+          </div>
+        `;
+
+        return section;
+      }
+
+      /* --------------------------------------------------------------------
+         SECTION 08 // CLEAN CONTACT SECTION
+         -------------------------------------------------------------------- */
+      async function buildContactSection(state) {
+        const c = state.contact;
+        const cvHref = await resolveSrc(c.cvUrl);
+        const section = document.createElement('section');
+        section.id = 'contact';
+        section.className = 'cyber-section space-y-10';
+
+        const channels = [
+          { code: '01', label: 'EMAIL', display: c.email, href: `mailto:${c.email}`, copy: c.email, btn: 'SEND EMAIL ↗' },
+          { code: '02', label: 'WHATSAPP', display: c.whatsappDisplay, href: c.whatsappUrl, copy: c.whatsappDisplay, btn: 'CHAT ↗' },
+          { code: '03', label: 'INSTAGRAM', display: c.instagramHandle, href: c.instagramUrl, copy: c.instagramUrl, btn: 'OPEN ↗' },
+          { code: '04', label: 'BEHANCE', display: c.behanceHandle, href: c.behanceUrl, copy: c.behanceUrl, btn: 'OPEN ↗' },
+          { code: '05', label: 'LINKEDIN', display: c.linkedinHandle, href: c.linkedinUrl, copy: c.linkedinUrl, btn: 'CONNECT ↗' },
+          { code: '06', label: 'CURRICULUM VITAE', display: c.cvLabel || 'PDF DOCUMENT', href: cvHref || '#', copy: cvHref || '', btn: 'DOWNLOAD CV ↗' }
+        ];
+
+        const cardsHtml = channels.map((ch) => `
+          <div class="cyber-card cyber-card-interactive p-5 flex flex-col justify-between gap-5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between font-mono-tech text-[10px] text-[#767676] border-b border-[#1e1e1e] pb-2">
+                <span>CHANNEL // ${ch.code}</span>
+                <span>ACTIVE</span>
+              </div>
+              <div class="text-base font-bold text-white uppercase pt-1">${escapeHtml(ch.label)}</div>
+              <div class="font-mono-tech text-xs text-[#9e9e9e] truncate">${escapeHtml(ch.display)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${ch.code === '06'
+                ? `<button type="button" data-cv-trigger="true" class="cyber-btn cyber-btn-primary cyber-btn-sm flex-1">${ch.btn}</button>`
+                : `<a href="${escapeHtml(ch.href)}" target="_blank" rel="noopener" class="cyber-btn cyber-btn-primary cyber-btn-sm flex-1">${ch.btn}</a>`}
+              ${ch.copy ? `<button type="button" data-copy="${escapeHtml(ch.copy)}" class="cyber-btn cyber-btn-sm">COPY</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+
+        section.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div class="space-y-2">
+              <div class="tech-label">// SECTION 05 — DIRECT CHANNELS</div>
+              <h2 class="text-section-title text-white">CONTACT</h2>
+            </div>
+            <div class="cyber-badge ${c.availabilityActive ? 'border-emerald-500/40 text-emerald-300' : ''}">
+              <span class="w-2 h-2 rounded-full ${c.availabilityActive ? 'bg-emerald-400 animate-pulse' : 'bg-[#767676]'}"></span>
+              <span>${escapeHtml(c.availabilityText || 'AVAILABLE FOR INTERNSHIPS')}</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${cardsHtml}</div>
+        `;
+
+        section.querySelectorAll('[data-copy]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-copy');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(val);
+            }
+            CyberUI.showToast(`COPIED TO CLIPBOARD: ${val}`);
+          });
+        });
+
+        const cvTrigger = section.querySelector('[data-cv-trigger]');
+        if (cvTrigger) {
+          cvTrigger.addEventListener('click', () => CyberUI.openCvViewer(state, c.cvUrl));
+        }
+
+        return section;
+      }
+
+      /* --------------------------------------------------------------------
+         PROJECT PRESENTATION MODAL + CAROUSEL
+         -------------------------------------------------------------------- */
+      async function openProjectViewer(project) {
+        currentProject = project;
+        currentSlideIndex = 0;
+
+        document.getElementById('pv-code').textContent = project.code || 'PRJ';
+        document.getElementById('pv-meta-top').textContent = `${project.category} • ${project.year}`.toUpperCase();
+        document.getElementById('pv-type-badge').textContent = project.projectType || project.category;
+        document.getElementById('pv-title').textContent = project.title;
+        document.getElementById('pv-description').textContent = project.description || project.shortDesc || '';
+        document.getElementById('pv-research').textContent = project.research || 'Add research & inspiration notes in Owner Mode.';
+        document.getElementById('pv-development').textContent = project.development || 'Add design development notes in Owner Mode.';
+        document.getElementById('pv-technical').textContent = project.technicalDetails || 'Add technical specifications in Owner Mode.';
+        document.getElementById('pv-outcomes').textContent = project.outcomes || 'Add final outcomes in Owner Mode.';
+        document.getElementById('pv-credits').textContent = project.credits || '';
+
+        const extLink = document.getElementById('pv-external-link');
+        if (project.externalUrl) {
+          extLink.href = project.externalUrl;
+          extLink.classList.remove('hidden');
+        } else {
+          extLink.classList.add('hidden');
+        }
+
+        await renderProjectSlide();
+        document.getElementById('project-viewer-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      async function renderProjectSlide() {
+        if (!currentProject) return;
+        const images = (currentProject.images && currentProject.images.length)
+          ? currentProject.images
+          : [{ src: currentProject.coverSrc, caption: currentProject.shortDesc }];
+
+        currentSlideIndex = ((currentSlideIndex % images.length) + images.length) % images.length;
+        const slide = images[currentSlideIndex];
+        const imgUrl = await resolveSrc(slide.src);
+
+        const imgEl = document.getElementById('pv-img');
+        imgEl.style.opacity = '0.2';
+        imgEl.src = imgUrl;
+        imgEl.alt = slide.caption || currentProject.title;
+        requestAnimationFrame(() => { imgEl.style.opacity = '1'; });
+
+        document.getElementById('pv-caption').textContent = slide.caption || currentProject.title;
+        document.getElementById('pv-counter').textContent = `${String(currentSlideIndex + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
+
+        const showArrows = images.length > 1;
+        document.getElementById('pv-prev-btn').classList.toggle('hidden', !showArrows);
+        document.getElementById('pv-next-btn').classList.toggle('hidden', !showArrows);
+      }
+
+      function closeProjectViewer() {
+        document.getElementById('project-viewer-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+        currentProject = null;
+      }
+
+      function bindProjectViewerControls() {
+        const modal = document.getElementById('project-viewer-modal');
+        document.getElementById('pv-close-btn').addEventListener('click', closeProjectViewer);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeProjectViewer();
+        });
+        document.getElementById('pv-prev-btn').addEventListener('click', () => {
+          currentSlideIndex -= 1;
+          renderProjectSlide();
+        });
+        document.getElementById('pv-next-btn').addEventListener('click', () => {
+          currentSlideIndex += 1;
+          renderProjectSlide();
+        });
+
+        let touchStartX = 0;
+        const stage = document.getElementById('pv-stage');
+        stage.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        stage.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            currentSlideIndex += dx < 0 ? 1 : -1;
+            renderProjectSlide();
+          }
+        }, { passive: true });
+
+        document.addEventListener('keydown', (e) => {
+          if (!currentProject) return;
+          if (e.key === 'Escape') closeProjectViewer();
+          else if (e.key === 'ArrowLeft') { currentSlideIndex -= 1; renderProjectSlide(); }
+          else if (e.key === 'ArrowRight') { currentSlideIndex += 1; renderProjectSlide(); }
+        });
+      }
+
+      function updateClock() {
+        const el = document.getElementById('footer-ist-clock');
+        if (!el) return;
+        const str = new Date().toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour12: false,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        el.textContent = `${str} IST`;
+      }
+
+      /* --------------------------------------------------------------------
+         IN-PAGE PHOTOGRAPHY SECTION — COMPACT IPOD COVER FLOW CAROUSEL
+         -------------------------------------------------------------------- */
+      function renderPhotoFilterBar() {
+        const bar = document.getElementById('photo-filter-bar');
+        const allVisible = (activeState.gallery || []).filter((p) => p.visible !== false);
+        const allCats = Array.from(new Set([
+          ...(activeState.galleryCategories || []),
+          ...allVisible.map((p) => p.category)
+        ])).filter(Boolean);
+
+        bar.innerHTML = ['ALL', ...allCats].map((cat) => {
+          const count = cat === 'ALL' ? allVisible.length : allVisible.filter((p) => p.category === cat).length;
+          const active = photoActiveCategory === cat;
+          return `
+            <button type="button" data-pview-cat="${escapeHtml(cat)}" class="cyber-btn cyber-btn-sm ${active ? 'cyber-btn-primary' : ''}">
+              <span>${escapeHtml(cat)}</span>
+              <span class="opacity-65">[${String(count).padStart(2, '0')}]</span>
+            </button>
+          `;
+        }).join('');
+
+        bar.querySelectorAll('[data-pview-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            photoActiveCategory = btn.getAttribute('data-pview-cat');
+            renderPhotoFilterBar();
+            renderPhotoArchive();
+          });
+        });
+      }
+
+      async function renderPhotoArchive() {
+        const allVisible = (activeState.gallery || [])
+          .filter((p) => p.visible !== false)
+          .sort((a, b) => (a.order || 999) - (b.order || 999));
+
+        const filtered = photoActiveCategory === 'ALL'
+          ? allVisible
+          : allVisible.filter((p) => p.category === photoActiveCategory);
+
+        photoVisibleList = [];
+        for (const p of filtered) {
+          photoVisibleList.push({
+            ...p,
+            _resolvedSrc: await resolveSrc(p.src)
+          });
+        }
+
+        document.getElementById('photo-count-badge').textContent = `${String(photoVisibleList.length).padStart(2, '0')} FRAMES`;
+
+        const empty = document.getElementById('photo-empty-state');
+        const cfMount = document.getElementById('photo-coverflow-mount');
+
+        if (!photoVisibleList.length) {
+          cfMount.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        cfMount.classList.remove('hidden');
+
+        if (!photoCoverFlow) {
+          photoCoverFlow = CyberUI.createCoverFlow(cfMount, photoVisibleList, {
+            onExpand: (_item, idx) => openFullscreenCoverFlow(idx)
+          });
+        } else {
+          photoCoverFlow.setItems(photoVisibleList);
+        }
+      }
+
+      function openFullscreenCoverFlow(startIndex = 0) {
+        const modal = document.getElementById('gallery-carousel');
+        const mount = document.getElementById('car-coverflow-mount');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        if (!fullscreenCoverFlow) {
+          fullscreenCoverFlow = CyberUI.createCoverFlow(mount, photoVisibleList, {
+            fullscreen: true,
+            onExpand: closePhotoCarousel
+          });
+        } else {
+          fullscreenCoverFlow.setItems(photoVisibleList);
+        }
+        fullscreenCoverFlow.goTo(startIndex);
+        setTimeout(() => {
+          const st = mount.querySelector('.coverflow-stage');
+          if (st) st.focus({ preventScroll: true });
+        }, 30);
+      }
+
+      function closePhotoCarousel() {
+        document.getElementById('gallery-carousel').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function bindPhotoCarouselControls() {
+        const modal = document.getElementById('gallery-carousel');
+        document.getElementById('car-close-btn').addEventListener('click', closePhotoCarousel);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closePhotoCarousel();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (modal.classList.contains('hidden')) return;
+          if (e.key === 'Escape') closePhotoCarousel();
+        });
+      }
+
+      async function navigateSection(key) {
+        const homeMount = document.getElementById('homepage-sections-mount');
+        const photoView = document.getElementById('photography-archive-view');
+        CyberUI.setActiveNavSection(key);
+
+        if (key === 'photography') {
+          homeMount.classList.add('hidden');
+          photoView.classList.remove('hidden');
+          if (!photoViewRendered) {
+            photoViewRendered = true;
+            renderPhotoFilterBar();
+            await renderPhotoArchive();
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', '#photography');
+          return;
+        }
+
+        // Return to Home editorial flow seamlessly (never stopping audio)
+        photoView.classList.add('hidden');
+        homeMount.classList.remove('hidden');
+
+        if (key === 'fashion' || key === 'graphic') {
+          const catName = key === 'fashion' ? 'Fashion Design' : 'Graphic Design';
+          const workSec = document.getElementById('work');
+          if (workSec) {
+            const btn = workSec.querySelector(`[data-work-filter="${CSS.escape(catName)}"]`);
+            if (btn) btn.click();
+            workSec.scrollIntoView({ behavior: 'smooth' });
+          }
+          history.replaceState(null, '', `#${key}`);
+        } else if (key === 'about' || key === 'contact') {
+          const target = document.getElementById(key);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+          history.replaceState(null, '', `#${key}`);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+
+      async function bootHomepage() {
+        CyberUI.initInteractiveGrid();
+        CyberUI.initDiscreetOwnerAccess();
+
+        activeState = await ArchiveStore.getActiveState();
+        CyberUI.applyDesignSettings(activeState);
+        await CyberUI.renderSharedNavigation(activeState, 'home', navigateSection);
+        await CyberUI.VinylPlayer.init(activeState);
+
+        document.getElementById('footer-copy-text').textContent = (activeState.settings && activeState.settings.footerText) || 'BHAVYA GROVER // CREATIVE ARCHIVE';
+
+        const builders = {
+          hero: buildHeroSection,
+          work: buildWorkSection,
+          disciplines: buildDisciplinesSection,
+          about: buildAboutSection,
+          contact: buildContactSection
+        };
+
+        const order = (activeState.settings && activeState.settings.sectionOrder) || ['hero', 'work', 'disciplines', 'about', 'contact'];
+        const enabled = (activeState.settings && activeState.settings.enabledSections) || {};
+        const mount = document.getElementById('homepage-sections-mount');
+        mount.innerHTML = '';
+
+        for (const key of order) {
+          if (enabled[key] === false || !builders[key]) continue;
+          const node = await builders[key](activeState);
+          mount.appendChild(node);
+        }
+
+        document.getElementById('photo-back-home-btn').addEventListener('click', () => navigateSection('home'));
+
+        bindProjectViewerControls();
+        bindPhotoCarouselControls();
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        const initialHash = (window.location.hash || '').replace('#', '').toLowerCase();
+        if (['fashion', 'graphic', 'photography', 'about', 'contact'].includes(initialHash)) {
+          await navigateSection(initialHash);
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', bootHomepage);
+    })();
+  </script>
+</body>
+</html>

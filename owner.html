@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OWNER CONSOLE // Bhavya Grover Archive</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/design-system.css" />
+</head>
+<body>
+  <div class="site-content-shell">
+    <!-- Sticky Owner Control Header -->
+    <header class="sticky top-0 z-50 border-b border-[#252525] bg-[#070707]/95 backdrop-blur-md">
+      <div class="cyber-container py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="cyber-btn cyber-btn-sm">← PUBLIC SITE</a>
+          <div>
+            <div class="font-mono-tech text-xs font-bold text-white tracking-widest">OWNER MANAGEMENT SYSTEM</div>
+            <div id="draft-status-pill" class="font-mono-tech text-[10px] text-[#767676]">CHECKING STATE...</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="index.html?preview=draft" target="_blank" rel="noopener" class="cyber-btn cyber-btn-sm">PREVIEW HOME ↗</a>
+          <a href="gallery.html?preview=draft" target="_blank" rel="noopener" class="cyber-btn cyber-btn-sm">PREVIEW MASONRY ↗</a>
+          <button id="btn-cancel-draft" type="button" class="cyber-btn cyber-btn-sm">CANCEL UNSAVED</button>
+          <button id="btn-restore-prev" type="button" class="cyber-btn cyber-btn-sm">RESTORE PREVIOUS</button>
+          <button id="btn-publish-draft" type="button" class="cyber-btn cyber-btn-primary cyber-btn-sm">PUBLISH CHANGES ↑</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="border-t border-[#1a1a1a] bg-[#0a0a0a]">
+        <div class="cyber-container py-2 flex flex-wrap gap-1.5" id="owner-tabs-bar">
+          <button type="button" data-tab="hero" class="cyber-btn cyber-btn-sm cyber-btn-primary">01 // HERO</button>
+          <button type="button" data-tab="projects" class="cyber-btn cyber-btn-sm">02 // PROJECTS</button>
+          <button type="button" data-tab="gallery" class="cyber-btn cyber-btn-sm">03 // PHOTOGRAPHY</button>
+          <button type="button" data-tab="about" class="cyber-btn cyber-btn-sm">04 // DISCIPLINES &amp; ABOUT</button>
+          <button type="button" data-tab="contact" class="cyber-btn cyber-btn-sm">05 // CONTACT &amp; SEO</button>
+          <button type="button" data-tab="music" class="cyber-btn cyber-btn-sm">06 // MUSIC LIBRARY</button>
+          <button type="button" data-tab="appearance" class="cyber-btn cyber-btn-sm">07 // APPEARANCE &amp; BACKUP</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cyber-container py-8 space-y-6 pb-24">
+      <!-- Transparent Static Architecture & Auth Notice -->
+      <div class="cyber-card border-amber-500/30 bg-amber-950/10 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 font-mono-tech text-[11px] text-[#c4c4c4]">
+        <div>
+          <strong class="text-white">LOCAL STORAGE &amp; AUTHENTICATION NOTICE:</strong>
+          No fake hardcoded browser PIN is used here. On static hosting (e.g. GitHub Pages), edits &amp; binary files are saved locally in your browser's IndexedDB. Use Tab 07 to export backups or wire a backend/auth provider for multi-device public publishing.
+        </div>
+        <span class="cyber-badge flex-shrink-0">DISCREET ACCESS: CTRL+SHIFT+E</span>
+      </div>
+
+      <!-- Active Tab Workspace Mount -->
+      <section id="owner-workspace"></section>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui-core.js"></script>
+  <script src="js/owner-app.js"></script>
+</body>
+</html>

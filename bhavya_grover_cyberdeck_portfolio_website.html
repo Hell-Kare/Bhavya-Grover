@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- OpenGraph & Meta Tags for WhatsApp/LinkedIn/Social Sharing -->
+    <title>BHAVYA GROVER // Fashion, Graphic Design &amp; Photography</title>
+    <meta name="description" content="Portfolio of Bhavya Grover — Multidisciplinary Designer specializing in Bespoke Tailoring, Brand Identity, UI/UX, and Editorial Photography.">
+    <meta property="og:title" content="BHAVYA GROVER // Cyberdeck Portfolio">
+    <meta property="og:description" content="Fashion Design • Graphic Design • Photography — Interactive Archive & Dossier">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bhavyagrover.com">
+    <meta property="og:image" content="https://placehold.co/1200x630/070707/FFFFFF?text=BHAVYA+GROVER+//+ARCHIVE">
+
+    <!-- Fonts: Space Grotesk for Headings, JetBrains Mono for Code/Telemetry -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#070707',
+                            card: '#111111',
+                            border: '#1E1E1E',
+                            borderLight: '#333333',
+                            muted: '#777777',
+                            lightMuted: '#AAAAAA',
+                            highlight: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Cyberdeck Aesthetics & Polygons -->
+    <style>
+        /* CSS Architectural Grid Overlay */
+        .bg-cyber-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Cyberdeck Chamfered Polygon Corners */
+        .clip-chamfer {
+            clip-path: polygon(
+                0 10px, 
+                10px 0, 
+                100% 0, 
+                100% calc(100% - 10px), 
+                calc(100% - 10px) 100%, 
+                0 100%
+            );
+        }
+        
+        .clip-chamfer-sm {
+            clip-path: polygon(
+                0 6px, 
+                6px 0, 
+                100% 0, 
+                100% calc(100% - 6px), 
+                calc(100% - 6px) 100%, 
+                0 100%
+            );
+        }
+
+        .clip-chamfer-lg {
+            clip-path: polygon(
+                0 16px, 
+                16px 0, 
+                100% 0, 
+                100% calc(100% - 16px), 
+                calc(100% - 16px) 100%, 
+                0 100%
+            );
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070707;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222222;
+            border-radius: 0px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffffff;
+        }
+
+        /* Scanline Overlay Effect */
+        .scanline-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0, 0, 0, 0.25) 50%,
+                rgba(0, 0, 0, 0.25)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* Smooth UI Inversions */
+        .cyber-btn {
+            transition: all 0.15s ease-in-out;
+        }
+        .cyber-btn:hover {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            border-color: #ffffff !important;
+        }
+        .cyber-btn:hover * {
+            color: #000000 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-cyber-bg text-white font-sans antialiased selection:bg-white selection:text-black relative min-h-screen bg-cyber-grid">
+
+    <!-- Ambient Scanline Texture Layer -->
+    <div class="fixed inset-0 scanline-overlay z-40 opacity-40"></div>
+
+    <!-- Toast Notification Popup (Copy Feedback) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-white text-black font-mono text-xs px-4 py-3 border border-white clip-chamfer shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none flex items-center space-x-3">
+        <span class="w-2 h-2 bg-black rounded-full animate-ping"></span>
+        <span id="toast-msg">DATA COPIED TO CLIPBOARD</span>
+    </div>
+
+    <!-- STICKY HUD TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-cyber-bg/90 backdrop-blur-md border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            
+            <!-- Brand Wordmark with Live Status Dot -->
+            <a href="#" class="flex items-center space-x-3 group" onclick="audioEngine.playTick()">
+                <div class="w-2.5 h-2.5 bg-white rounded-full animate-pulse"></div>
+                <div class="font-bold tracking-widest text-sm sm:text-base font-mono">
+                    BHAVYA GROVER <span class="text-cyber-muted text-xs hidden sm:inline-block font-normal">// SYS_v3.0</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 font-mono text-xs tracking-wider">
+                <a href="#work" class="hover:text-white text-cyber-muted transition-colors" onclick="audioEngine.playTick()">01 // WORK</a>
+                <a href="#disciplines" class="hover:text-white text-cyber-muted transition-colors" onclick="audioEngine.playTick()">02 // DISCIPLINES</a>
+                <a href="#about" class="hover:text-white text-cyber-muted transition-colors" onclick="audioEngine.playTick()">03 // ABOUT</a>
+                <a href="#contact" class="hover:text-white text-cyber-muted transition-colors" onclick="audioEngine.playTick()">04 // CONTACT</a>
+            </nav>
+
+            <!-- Action Controls: Audio Toggle & CV Link -->
+            <div class="flex items-center space-x-3 font-mono text-xs">
+                <!-- Audio Synth Toggle -->
+                <button id="audio-toggle" onclick="toggleAudio()" class="border border-cyber-borderLight bg-cyber-card px-3 py-1.5 clip-chamfer-sm text-cyber-lightMuted hover:text-white hover:border-white transition-all flex items-center space-x-2">
+                    <span id="audio-indicator" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span id="audio-text">AUDIO: ON</span>
+                </button>
+
+                <!-- CV Direct Download Button -->
+                <a id="nav-cv-btn" target="_blank" rel="noopener" class="cyber-btn border border-white bg-white text-black font-bold px-3 py-1.5 clip-chamfer-sm hidden sm:inline-flex items-center space-x-1">
+                    <span>CV</span>
+                    <span>↗</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden border border-cyber-borderLight p-1.5 clip-chamfer-sm text-cyber-muted hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-cyber-border bg-cyber-card px-4 py-4 space-y-3 font-mono text-xs">
+            <a href="#work" onclick="toggleMobileMenu(); audioEngine.playTick()" class="block text-cyber-muted hover:text-white py-1">01 // WORK</a>
+            <a href="#disciplines" onclick="toggleMobileMenu(); audioEngine.playTick()" class="block text-cyber-muted hover:text-white py-1">02 // DISCIPLINES</a>
+            <a href="#about" onclick="toggleMobileMenu(); audioEngine.playTick()" class="block text-cyber-muted hover:text-white py-1">03 // ABOUT</a>
+            <a href="#contact" onclick="toggleMobileMenu(); audioEngine.playTick()" class="block text-cyber-muted hover:text-white py-1">04 // CONTACT</a>
+            <a id="mobile-cv-btn" target="_blank" rel="noopener" class="block text-center border border-white bg-white text-black font-bold py-2 clip-chamfer-sm mt-2">
+                VIEW CURRICULUM VITAE ↗
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 py-12">
+
+        <!-- HERO SECTION -->
+        <section class="space-y-8 pt-4">
+            
+            <!-- Telemetry & Live Status Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-cyber-muted border-b border-cyber-border pb-4">
+                <div class="flex items-center space-x-4">
+                    <span>SYS_STATUS // <span class="text-white font-bold">ONLINE</span></span>
+                    <span>•</span>
+                    <span>LOC // <span class="text-white">PUNJAB, INDIA</span></span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span>TIME // <span id="ist-clock" class="text-white">00:00:00 IST</span></span>
+                    <span>•</span>
+                    <span class="border border-white/20 px-2 py-0.5 text-emerald-400 bg-emerald-950/20 clip-chamfer-sm">OPEN FOR INTERNSHIPS</span>
+                </div>
+            </div>
+
+            <!-- Main Hero Branding Block -->
+            <div class="space-y-6">
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-white uppercase font-sans">
+                    BHAVYA GROVER
+                </h1>
+
+                <div class="font-mono text-sm sm:text-lg text-cyber-lightMuted tracking-wider flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>FASHION DESIGN</span>
+                    <span class="text-cyber-muted">•</span>
+                    <span>GRAPHIC DESIGN</span>
+                    <span class="text-cyber-muted">•</span>
+                    <span>PHOTOGRAPHY</span>
+                </div>
+
+                <p class="max-w-3xl text-base sm:text-lg text-cyber-muted leading-relaxed font-sans">
+                    Multidisciplinary designer exploring the intersection of bespoke tailoring, menswear construction, visual brand identities, and editorial photography. Bridging tactile craftsmanship with structured digital systems.
+                </p>
+            </div>
+
+            <!-- Primary CTAs -->
+            <div class="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs">
+                <a href="#work" onclick="audioEngine.playPluck()" class="cyber-btn bg-white text-black border border-white font-bold px-6 py-3 clip-chamfer flex items-center space-x-2">
+                    <span>EXPLORE ARCHIVE</span>
+                    <span>↓</span>
+                </a>
+                <a id="hero-cv-btn" target="_blank" rel="noopener" onclick="audioEngine.playPluck()" class="cyber-btn bg-cyber-card text-white border border-cyber-borderLight hover:border-white font-bold px-6 py-3 clip-chamfer flex items-center space-x-2">
+                    <span>VIEW CURRICULUM VITAE</span>
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <!-- Quick-Access Biolink Strip for Fast Recruiter Navigation -->
+            <div class="pt-8">
+                <div class="font-mono text-xs text-cyber-muted mb-3 tracking-widest">// QUICK RECRUITER ACCESS</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+                    <a id="quick-fashion" target="_blank" rel="noopener" onclick="audioEngine.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card p-3 clip-chamfer flex items-center justify-between">
+                        <span class="text-white">01 FASHION PORTFOLIO</span>
+                        <span class="text-cyber-muted">↗</span>
+                    </a>
+                    <a id="quick-graphic" target="_blank" rel="noopener" onclick="audioEngine.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card p-3 clip-chamfer flex items-center justify-between">
+                        <span class="text-white">02 GRAPHIC PORTFOLIO</span>
+                        <span class="text-cyber-muted">↗</span>
+                    </a>
+                    <a id="quick-photo" target="_blank" rel="noopener" onclick="audioEngine.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card p-3 clip-chamfer flex items-center justify-between">
+                        <span class="text-white">03 PHOTOGRAPHS</span>
+                        <span class="text-cyber-muted">↗</span>
+                    </a>
+                    <a id="quick-cv" target="_blank" rel="noopener" onclick="audioEngine.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card p-3 clip-chamfer flex items-center justify-between">
+                        <span class="text-white">04 CURRICULUM VITAE</span>
+                        <span class="text-cyber-muted">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 01 // SELECTED ARCHIVE (PORTFOLIO SHOWCASE) -->
+        <section id="work" class="space-y-8 border-t border-cyber-border pt-16">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="font-mono text-xs text-cyber-muted tracking-widest mb-1">// SECTION 01</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white uppercase">SELECTED ARCHIVE</h2>
+                </div>
+
+                <!-- Category Filter Bar -->
+                <div class="flex flex-wrap gap-2 font-mono text-xs">
+                    <button onclick="filterProjects('ALL')" class="filter-btn active border border-white bg-white text-black px-3 py-1.5 clip-chamfer-sm font-bold transition-all" data-category="ALL">ALL</button>
+                    <button onclick="filterProjects('FASHION')" class="filter-btn border border-cyber-borderLight bg-cyber-card text-cyber-muted hover:text-white px-3 py-1.5 clip-chamfer-sm transition-all" data-category="FASHION">FASHION</button>
+                    <button onclick="filterProjects('GRAPHIC')" class="filter-btn border border-cyber-borderLight bg-cyber-card text-cyber-muted hover:text-white px-3 py-1.5 clip-chamfer-sm transition-all" data-category="GRAPHIC">GRAPHIC &amp; UI/UX</button>
+                    <button onclick="filterProjects('PHOTOGRAPHY')" class="filter-btn border border-cyber-borderLight bg-cyber-card text-cyber-muted hover:text-white px-3 py-1.5 clip-chamfer-sm transition-all" data-category="PHOTOGRAPHY">PHOTOGRAPHY</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Injected via JavaScript from SITE_CONFIG -->
+            </div>
+        </section>
+
+        <!-- SECTION 02 // CORE DISCIPLINES & TOOLCHAIN -->
+        <section id="disciplines" class="space-y-8 border-t border-cyber-border pt-16">
+            <div>
+                <div class="font-mono text-xs text-cyber-muted tracking-widest mb-1">// SECTION 02</div>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white uppercase">CORE DISCIPLINES &amp; TOOLCHAIN</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- 01 // FASHION & TEXTILES -->
+                <div class="border border-cyber-border bg-cyber-card p-6 clip-chamfer space-y-6">
+                    <div class="flex justify-between items-start border-b border-cyber-border pb-4">
+                        <div>
+                            <div class="font-mono text-xs text-cyber-muted">INDEX // 01</div>
+                            <h3 class="font-bold text-xl text-white mt-1">FASHION &amp; TEXTILES</h3>
+                        </div>
+                        <span class="font-mono text-xs border border-cyber-borderLight px-2 py-0.5 text-cyber-muted clip-chamfer-sm">TAILORING</span>
+                    </div>
+
+                    <p class="text-xs text-cyber-muted font-sans leading-relaxed">
+                        Menswear architecture, bespoke garment assembly, pattern drafting, and tactile surface texturing combining traditional craft with modern silhouettes.
+                    </p>
+
+                    <div class="space-y-3 font-mono text-xs">
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Menswear &amp; Tailoring</span><span>95%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[95%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Pattern Drafting &amp; Draping</span><span>90%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[90%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Technical Flats &amp; Tech Packs</span><span>88%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[88%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Textile Manipulation (Pleating/Zardozi)</span><span>85%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[85%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02 // GRAPHIC & UI/UX -->
+                <div class="border border-cyber-border bg-cyber-card p-6 clip-chamfer space-y-6">
+                    <div class="flex justify-between items-start border-b border-cyber-border pb-4">
+                        <div>
+                            <div class="font-mono text-xs text-cyber-muted">INDEX // 02</div>
+                            <h3 class="font-bold text-xl text-white mt-1">GRAPHIC &amp; UI/UX</h3>
+                        </div>
+                        <span class="font-mono text-xs border border-cyber-borderLight px-2 py-0.5 text-cyber-muted clip-chamfer-sm">SYSTEMS</span>
+                    </div>
+
+                    <p class="text-xs text-cyber-muted font-sans leading-relaxed">
+                        Identity design systems, structural packaging dielines, modern typography, and research-backed interactive interface prototypes.
+                    </p>
+
+                    <div class="space-y-3 font-mono text-xs">
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Brand Identity &amp; Systems</span><span>92%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[92%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>UI/UX &amp; Interactive Prototyping</span><span>88%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[88%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Packaging Dielines &amp; Print</span><span>85%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[85%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Typography &amp; Layout</span><span>94%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[94%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03 // PHOTOGRAPHY & DIRECTION -->
+                <div class="border border-cyber-border bg-cyber-card p-6 clip-chamfer space-y-6">
+                    <div class="flex justify-between items-start border-b border-cyber-border pb-4">
+                        <div>
+                            <div class="font-mono text-xs text-cyber-muted">INDEX // 03</div>
+                            <h3 class="font-bold text-xl text-white mt-1">PHOTOGRAPHY &amp; ART DIRECTION</h3>
+                        </div>
+                        <span class="font-mono text-xs border border-cyber-borderLight px-2 py-0.5 text-cyber-muted clip-chamfer-sm">VISUALS</span>
+                    </div>
+
+                    <p class="text-xs text-cyber-muted font-sans leading-relaxed">
+                        Fashion editorial lookbooks, street culture photography, lighting composition, and post-production color grading.
+                    </p>
+
+                    <div class="space-y-3 font-mono text-xs">
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Editorial &amp; Fashion Photography</span><span>90%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[90%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Visual Curation &amp; Art Direction</span><span>88%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[88%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Lighting &amp; Composition</span><span>86%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[86%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-cyber-lightMuted mb-1"><span>Post-Production &amp; Grading</span><span>85%</span></div>
+                            <div class="w-full bg-cyber-border h-1"><div class="bg-white h-1 w-[85%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 03 // ABOUT & DOSSIER -->
+        <section id="about" class="space-y-8 border-t border-cyber-border pt-16">
+            <div>
+                <div class="font-mono text-xs text-cyber-muted tracking-widest mb-1">// SECTION 03</div>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white uppercase">ABOUT &amp; DOSSIER</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Column: Biography -->
+                <div class="lg:col-span-7 space-y-6 text-cyber-lightMuted text-base leading-relaxed font-sans">
+                    <p>
+                        I am <strong class="text-white">Bhavya Grover</strong>, a multidisciplinary designer based in India with a focus on fashion design, structural graphic identities, and visual storytelling. My practice sits at the intersection of traditional sartorial craftsmanship and sharp digital aesthetics.
+                    </p>
+                    <p>
+                        In fashion, I focus on menswear tailoring, functional silhouettes, and surface manipulations—ranging from traditional Indian embroidery like Zardozi and intricate pleating to industrial structural cuts. In graphic design and UI/UX, I apply modern Swiss grid systems, high-contrast typography, and user research to build clean, purposeful design identities.
+                    </p>
+                    <p>
+                        Whether executing a bespoke apparel collection, developing a brand dieline, or curating editorial photography, I bring a methodical, detail-oriented workflow to every project.
+                    </p>
+
+                    <div class="pt-4 flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="border border-cyber-borderLight bg-cyber-card px-3 py-1 clip-chamfer-sm text-cyber-muted">PUNJAB, INDIA</span>
+                        <span class="border border-cyber-borderLight bg-cyber-card px-3 py-1 clip-chamfer-sm text-cyber-muted">ENGLISH / HINDI</span>
+                        <span class="border border-cyber-borderLight bg-cyber-card px-3 py-1 clip-chamfer-sm text-cyber-muted">AVAILABLE FOR INTERNSHIPS</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Technical Metadata Card -->
+                <div class="lg:col-span-5 border border-cyber-border bg-cyber-card p-6 clip-chamfer space-y-4 font-mono text-xs">
+                    <div class="border-b border-cyber-border pb-3 flex justify-between items-center">
+                        <span class="text-white font-bold tracking-wider">// DESIGNER_DOSSIER</span>
+                        <span class="text-cyber-muted">CONFIDENTIAL</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">FULL NAME</span>
+                            <span class="text-white font-bold">BHAVYA GROVER</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">DISCIPLINE</span>
+                            <span class="text-white">MULTIDISCIPLINARY</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">LOCATION</span>
+                            <span class="text-white">PUNJAB, INDIA</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">PRIMARY FOCUS</span>
+                            <span class="text-white">MENSWEAR &amp; BRANDING</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">INSTAGRAM ARCHIVE</span>
+                            <a href="https://www.instagram.com/bavera.archive/" target="_blank" rel="noopener" class="text-white hover:underline">@BAVERA.archive ↗</a>
+                        </div>
+                        <div class="flex justify-between pb-2">
+                            <span class="text-cyber-muted">AVAILABILITY</span>
+                            <span class="text-emerald-400 font-bold">IMMEDIATE / 2026</span>
+                        </div>
+                    </div>
+
+                    <a id="dossier-cv-btn" target="_blank" rel="noopener" onclick="audioEngine.playPluck()" class="cyber-btn w-full block text-center border border-white bg-white text-black font-bold py-2.5 clip-chamfer mt-4">
+                        DOWNLOAD FULL RESUME [PDF] ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 04 // COMM SYSTEM (CONTACT) -->
+        <section id="contact" class="space-y-8 border-t border-cyber-border pt-16">
+            <div>
+                <div class="font-mono text-xs text-cyber-muted tracking-widest mb-1">// SECTION 04</div>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white uppercase">COMM SYSTEM &amp; DIRECT LINKS</h2>
+            </div>
+
+            <!-- Contact Grid with 1-Click Copy & Direct Links -->
+            <div id="contact-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
+                <!-- Injected via JavaScript from SITE_CONFIG -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-cyber-border bg-cyber-card py-8 mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-cyber-muted">
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-white rounded-full"></span>
+                <span>BHAVYA GROVER © 2026 // ALL RIGHTS RESERVED</span>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <span id="footer-ist-clock">00:00:00 IST</span>
+                <a href="#" onclick="audioEngine.playTick()" class="hover:text-white transition-colors">RETURN TO TOP ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT DOSSIER MODAL -->
+    <div id="modal-backdrop" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 transition-all duration-200">
+        <div class="border border-white bg-cyber-card w-full max-w-2xl clip-chamfer-lg p-6 sm:p-8 space-y-6 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            
+            <!-- Modal Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-cyber-muted hover:text-white border border-cyber-borderLight p-1.5 clip-chamfer-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Modal Telemetry Header -->
+            <div class="space-y-1">
+                <div id="modal-index" class="font-mono text-xs text-cyber-muted tracking-widest">// DOSSIER INSPECTION</div>
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-white uppercase">PROJECT TITLE</h3>
+                <div id="modal-meta" class="font-mono text-xs text-cyber-lightMuted flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <!-- Modal Body Description -->
+            <div class="space-y-4 text-cyber-lightMuted font-sans text-sm sm:text-base leading-relaxed border-t border-b border-cyber-border py-4">
+                <p id="modal-description"></p>
+                <div class="space-y-2">
+                    <h4 class="font-mono text-xs text-white font-bold">// KEY DELIVERABLES &amp; TECHNIQUES</h4>
+                    <div id="modal-deliverables" class="font-mono text-xs text-cyber-muted space-y-1"></div>
+                </div>
+            </div>
+
+            <!-- Modal Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-xs pt-2">
+                <button onclick="closeModal()" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-5 py-2.5 clip-chamfer">
+                    CLOSE DOSSIER
+                </button>
+                <a id="modal-link" target="_blank" rel="noopener" onclick="audioEngine.playPluck()" class="cyber-btn bg-white text-black border border-white font-bold px-6 py-2.5 clip-chamfer flex items-center space-x-2">
+                    <span>LAUNCH FULL PROJECT</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CENTRAL CONFIG & WEB AUDIO ENGINE SCRIPT -->
+    <script>
+        /* 
+           ===================================================================
+           SITE_CONFIG: Central Data Object
+           Easily update your external links, emails, and projects here.
+           ===================================================================
+        */
+        const SITE_CONFIG = {
+            designerName: "BHAVYA GROVER",
+            location: "Punjab, India",
+            links: {
+                fashionBehance: "https://www.behance.net/gallery/258646985/Fashion-Portfolio",
+                graphicBehance: "https://www.behance.net/bvgr4",
+                photographsCanva: "https://canva.link/jlk6yh2beaekvdo",
+                cvCanva: "https://canva.link/c3rvrtgjmzyql6q",
+                whatsapp: "https://wa.me/917009503506",
+                instagram: "https://www.instagram.com/bavera.archive/",
+                behanceProfile: "https://www.behance.net/bvgr4",
+                linkedin: "https://www.linkedin.com/in/bgvr4",
+                email: "bhavyagrov4u@yahoo.com",
+                phoneDisplay: "+91 70095 03506"
+            },
+            projects: [
+                {
+                    id: "PRJ_01",
+                    category: "FASHION",
+                    year: "2026",
+                    title: "INNER BASTION",
+                    subtitle: "Contemporary Couture & Bespoke Menswear Collection",
+                    shortDesc: "A couture exploration of protection, discipline, and impermanence through bespoke menswear structure and tactile fabric manipulation.",
+                    fullDesc: "INNER BASTION is a conceptual fashion collection rooted in menswear tailoring, armor-inspired silhouettes, and philosophy. The collection translates structural defense into garments through multi-layered pleating, Zardozi embellishment, and heavy cotton-wool blending.",
+                    deliverables: ["• Bespoke Menswear Pattern Drafting", "• Fabric Surface Manipulation & Zardozi", "• 2D Technical Flats & Tech Packs", "• Editorial Lookbook & Styling"],
+                    externalUrl: "https://www.behance.net/gallery/258646985/Fashion-Portfolio"
+                },
+                {
+                    id: "PRJ_02",
+                    category: "GRAPHIC",
+                    year: "2026",
+                    title: "CHANDIGARH IN TRANSIT",
+                    subtitle: "Railway Station Wayfinding & Map PWA",
+                    shortDesc: "Indoor navigation platform and interactive vector mapping app designed for Chandigarh Railway Station passengers.",
+                    fullDesc: "Grounded in extensive on-site passenger research, CHANDIGARH IN TRANSIT solves station navigation friction. It features high-contrast monochrome wayfinding signage system dielines paired with a lightweight 2D Progressive Web Application.",
+                    deliverables: ["• Primary User Research & Journey Mapping", "• Vector Signage & Dieline Specifications", "• Interactive UI/UX Mobile Wireframes", "• Wayfinding Spatial Layout"],
+                    externalUrl: "https://www.behance.net/bvgr4"
+                },
+                {
+                    id: "PRJ_03",
+                    category: "GRAPHIC",
+                    year: "2025",
+                    title: "SHRVN BRAND IDENTITY",
+                    subtitle: "Streetwear Label Branding & Packaging System",
+                    shortDesc: "Complete brand visual system, packaging dielines, and launch visual identity for a contemporary Indian label.",
+                    fullDesc: "SHRVN combines modern streetwear culture with traditional Indian craftsmanship. The identity project includes custom logotype typography, garment care labels, custom tactile box dielines, and digital social lookbooks.",
+                    deliverables: ["• Visual Identity & Logo Guidelines", "• Custom Box Dielines & Hangtag System", "• Social Media Visual Templates", "• Garment Label Specifications"],
+                    externalUrl: "https://www.behance.net/bvgr4"
+                },
+                {
+                    id: "PRJ_04",
+                    category: "PHOTOGRAPHY",
+                    year: "2025",
+                    title: "VISUAL ARCHIVE",
+                    subtitle: "Editorial, Architectural & Street Photography",
+                    shortDesc: "Curated photography collection capturing modern Indian architecture, street culture, and fashion editorial subjects.",
+                    fullDesc: "A personal visual archive shot on DSLR focusing on dramatic natural shadows, high contrast monochrome geometry, urban landscapes, and candid editorial fashion portraiture.",
+                    deliverables: ["• DSLR Editorial Portraiture", "• Post-Production Color Grading", "• Composition & Lighting Direction", "• Visual Gallery Curation"],
+                    externalUrl: "https://canva.link/jlk6yh2beaekvdo"
+                }
+            ]
+        };
+
+        /* 
+           ===================================================================
+           WEB AUDIO SYNTH ENGINE (Fred again.. & Tame Impala Inspired)
+           ===================================================================
+        */
+        class CyberAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            // Soft Percussive Tick on Hover
+            playTick() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(200, this.ctx.currentTime + 0.03);
+
+                gain.gain.setValueAtTime(0.04, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.03);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.03);
+            }
+
+            // Warm Lush Detuned Synth Pluck (Fred again.. style)
+            playPluck() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+
+                // Frequencies for a warm A minor chord note pluck (A3, C4, E4)
+                const freqs = [220.00, 261.63, 329.63];
+
+                freqs.forEach(freq => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    // Sawtooth with slight detune for analog warmth
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc.detune.setValueAtTime((Math.random() - 0.5) * 15, now);
+
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                });
+            }
+
+            // Harmonic Chime for Data Copy
+            playChime() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const freqs = [523.25, 659.25, 783.99]; // C5, E5, G5
+
+                freqs.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, now + i * 0.04);
+
+                    gain.gain.setValueAtTime(0.06, now + i * 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.4);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now + i * 0.04);
+                    osc.stop(now + i * 0.04 + 0.4);
+                });
+            }
+        }
+
+        const audioEngine = new CyberAudioEngine();
+
+        // Audio Toggle Switch Handler
+        function toggleAudio() {
+            audioEngine.enabled = !audioEngine.enabled;
+            const text = document.getElementById('audio-text');
+            const ind = document.getElementById('audio-indicator');
+            if (audioEngine.enabled) {
+                text.textContent = 'AUDIO: ON';
+                ind.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+                audioEngine.playPluck();
+            } else {
+                text.textContent = 'AUDIO: OFF';
+                ind.className = 'w-1.5 h-1.5 rounded-full bg-cyber-muted';
+            }
+        }
+
+        /* 
+           ===================================================================
+           UI & PORTFOLIO ENGINE
+           ===================================================================
+        */
+
+        // Populate Links across DOM
+        function initLinks() {
+            document.getElementById('nav-cv-btn').href = SITE_CONFIG.links.cvCanva;
+            document.getElementById('mobile-cv-btn').href = SITE_CONFIG.links.cvCanva;
+            document.getElementById('hero-cv-btn').href = SITE_CONFIG.links.cvCanva;
+            document.getElementById('dossier-cv-btn').href = SITE_CONFIG.links.cvCanva;
+
+            document.getElementById('quick-fashion').href = SITE_CONFIG.links.fashionBehance;
+            document.getElementById('quick-graphic').href = SITE_CONFIG.links.graphicBehance;
+            document.getElementById('quick-photo').href = SITE_CONFIG.links.photographsCanva;
+            document.getElementById('quick-cv').href = SITE_CONFIG.links.cvCanva;
+        }
+
+        // Render Projects Grid
+        function renderProjects(filter = 'ALL') {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'ALL' 
+                ? SITE_CONFIG.projects 
+                : SITE_CONFIG.projects.filter(p => p.category === filter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "border border-cyber-border bg-cyber-card p-6 clip-chamfer flex flex-col justify-between space-y-6 group hover:border-white transition-all";
+                card.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-xs text-cyber-muted border-b border-cyber-border pb-3">
+                            <span>${p.id} // ${p.category}</span>
+                            <span>${p.year}</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white group-hover:text-white uppercase font-sans">${p.title}</h3>
+                            <div class="font-mono text-xs text-cyber-lightMuted mt-1">${p.subtitle}</div>
+                        </div>
+                        <p class="text-xs text-cyber-muted font-sans leading-relaxed">${p.shortDesc}</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 font-mono text-xs pt-2">
+                        <button onclick="openModal('${p.id}')" class="border border-cyber-borderLight text-cyber-muted hover:text-white hover:border-white px-3 py-1.5 clip-chamfer-sm transition-all">
+                            INSPECT DOSSIER
+                        </button>
+                        <a href="${p.externalUrl}" target="_blank" rel="noopener" onclick="audioEngine.playPluck()" class="cyber-btn bg-white text-black border border-white font-bold px-4 py-1.5 clip-chamfer-sm flex items-center space-x-1">
+                            <span>OPEN PROJECT</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Button Switcher
+        function filterProjects(cat) {
+            audioEngine.playPluck();
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === cat) {
+                    btn.className = "filter-btn active border border-white bg-white text-black px-3 py-1.5 clip-chamfer-sm font-bold transition-all";
+                } else {
+                    btn.className = "filter-btn border border-cyber-borderLight bg-cyber-card text-cyber-muted hover:text-white px-3 py-1.5 clip-chamfer-sm transition-all";
+                }
+            });
+            renderProjects(cat);
+        }
+
+        // Render Comm Channels (Contact Cards)
+        function renderContactCards() {
+            const container = document.getElementById('contact-grid');
+            const contacts = [
+                {
+                    num: "01",
+                    title: "WHATSAPP / PHONE",
+                    val: SITE_CONFIG.links.phoneDisplay,
+                    actionText: "CHAT ↗",
+                    actionUrl: SITE_CONFIG.links.whatsapp,
+                    copyVal: SITE_CONFIG.links.phoneDisplay
+                },
+                {
+                    num: "02",
+                    title: "DIRECT EMAIL",
+                    val: SITE_CONFIG.links.email,
+                    actionText: "MAIL ↗",
+                    actionUrl: `mailto:${SITE_CONFIG.links.email}`,
+                    copyVal: SITE_CONFIG.links.email
+                },
+                {
+                    num: "03",
+                    title: "INSTAGRAM ARCHIVE",
+                    val: "@BAVERA.archive",
+                    actionText: "OPEN ↗",
+                    actionUrl: SITE_CONFIG.links.instagram,
+                    copyVal: SITE_CONFIG.links.instagram
+                },
+                {
+                    num: "04",
+                    title: "BEHANCE PROFILE",
+                    val: "behance.net/bvgr4",
+                    actionText: "OPEN ↗",
+                    actionUrl: SITE_CONFIG.links.behanceProfile,
+                    copyVal: SITE_CONFIG.links.behanceProfile
+                },
+                {
+                    num: "05",
+                    title: "LINKEDIN NETWORK",
+                    val: "linkedin.com/in/bgvr4",
+                    actionText: "OPEN ↗",
+                    actionUrl: SITE_CONFIG.links.linkedin,
+                    copyVal: SITE_CONFIG.links.linkedin
+                }
+            ];
+
+            container.innerHTML = '';
+            contacts.forEach(c => {
+                const card = document.createElement('div');
+                card.className = "border border-cyber-border bg-cyber-card p-5 clip-chamfer space-y-4 flex flex-col justify-between hover:border-cyber-borderLight transition-all";
+                card.innerHTML = `
+                    <div>
+                        <div class="text-cyber-muted flex justify-between items-center pb-2 border-b border-cyber-border">
+                            <span>CHANNEL // ${c.num}</span>
+                            <span>ACTIVE</span>
+                        </div>
+                        <div class="font-bold text-white text-sm mt-3">${c.title}</div>
+                        <div class="text-cyber-lightMuted text-xs truncate mt-1">${c.val}</div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-2">
+                        <a href="${c.actionUrl}" target="_blank" rel="noopener" onclick="audioEngine.playPluck()" class="cyber-btn flex-1 text-center border border-white bg-white text-black font-bold py-1.5 clip-chamfer-sm">
+                            ${c.actionText}
+                        </a>
+                        <button onclick="copyToClipboard('${c.copyVal}')" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-3 py-1.5 clip-chamfer-sm">
+                            COPY
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Copy Helper with Toast Feedback & Sound
+        function copyToClipboard(text) {
+            audioEngine.playChime();
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = `COPIED: ${text}`;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Modal Controls
+        function openModal(projectId) {
+            audioEngine.playPluck();
+            const p = SITE_CONFIG.projects.find(item => item.id === projectId);
+            if (!p) return;
+
+            document.getElementById('modal-index').textContent = `// DOSSIER INSPECTION — ${p.id}`;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-meta').innerHTML = `
+                <span class="border border-cyber-borderLight px-2 py-0.5 clip-chamfer-sm">${p.category}</span>
+                <span class="border border-cyber-borderLight px-2 py-0.5 clip-chamfer-sm">YEAR: ${p.year}</span>
+            `;
+            document.getElementById('modal-description').textContent = p.fullDesc;
+            
+            const delivBox = document.getElementById('modal-deliverables');
+            delivBox.innerHTML = '';
+            p.deliverables.forEach(d => {
+                const item = document.createElement('div');
+                item.textContent = d;
+                delivBox.appendChild(item);
+            });
+
+            document.getElementById('modal-link').href = p.externalUrl;
+
+            const modal = document.getElementById('modal-backdrop');
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            audioEngine.playTick();
+            const modal = document.getElementById('modal-backdrop');
+            modal.classList.add('hidden');
+        }
+
+        // Mobile Nav Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // IST Clock Updater
+        function updateISTClock() {
+            const options = { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            const timeStr = new Date().toLocaleTimeString('en-US', options) + ' IST';
+            document.getElementById('ist-clock').textContent = timeStr;
+            document.getElementById('footer-ist-clock').textContent = timeStr;
+        }
+
+        // Initializer on Page Load
+        window.onload = function() {
+            initLinks();
+            renderProjects('ALL');
+            renderContactCards();
+            updateISTClock();
+            setInterval(updateISTClock, 1000);
+
+            // Unlock Web Audio Context on First Interaction
+            document.body.addEventListener('click', () => {
+                audioEngine.init();
+            }, { once: true });
+        };
+    </script>
+</body>
+</html>

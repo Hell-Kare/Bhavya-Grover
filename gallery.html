@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BHAVYA GROVER // Photography (Just a hobby)</title>
+  <meta name="description" content="Personal photography notebook by Bhavya Grover — Cover Flow archive." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/design-system.css" />
+</head>
+<body>
+  <div class="site-content-shell">
+    <!-- SECTION 00 // SHARED STICKY NAVIGATION -->
+    <div id="shared-nav-mount"></div>
+
+    <main class="cyber-container py-8 sm:py-12">
+      <section class="max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#1e1e1e]">
+          <div>
+            <div class="tech-label">// PERSONAL NOTES</div>
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight mt-0.5">Photography (Just a hobby)</h1>
+          </div>
+          <div class="flex items-center gap-2 font-mono-tech text-xs">
+            <a href="index.html" class="cyber-btn cyber-btn-sm">← BACK</a>
+            <span id="gallery-count-badge" class="cyber-badge">00 FRAMES</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="gallery-filter-bar" class="flex flex-wrap gap-1.5"></div>
+          <span class="font-mono-tech text-[10px] text-[#767676]">SCROLL OR SWIPE ACROSS PICTURES</span>
+        </div>
+
+        <div id="gallery-coverflow-mount"></div>
+        <div id="gallery-empty" class="hidden cyber-card p-10 text-center tech-label">
+          NO VISIBLE PHOTOGRAPHS IN THIS CATEGORY.
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[#1e1e1e] bg-[#0a0a0a] py-8 mt-12">
+      <div class="cyber-container flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-tech text-xs text-[#767676]">
+        <span id="footer-copy-text">BHAVYA GROVER // PHOTOGRAPHY (JUST A HOBBY)</span>
+        <div class="flex items-center gap-5">
+          <a href="index.html" class="hover:text-white transition-colors no-underline">← PORTFOLIO HOME</a>
+          <a href="#" class="hover:text-white transition-colors no-underline">TOP ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FULLSCREEN CONTINUOUS COVER FLOW VIEWER (PURE SCREEN-FILLING PICTURES) -->
+  <div id="gallery-carousel" class="fixed inset-0 z-[85] bg-black/98 backdrop-blur-md hidden overflow-hidden" role="dialog" aria-modal="true" aria-label="Fullscreen Photography Cover Flow">
+    <button id="car-close-btn" type="button" aria-label="Close Fullscreen Viewer" class="fixed top-4 right-4 z-[90] w-10 h-10 border border-[#3a3a3a] bg-black/75 hover:border-white text-white flex items-center justify-center clip-chamfer-sm font-mono-tech text-sm">✕</button>
+    <div id="car-coverflow-mount" class="w-screen h-screen"></div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      let activeState = null;
+      let activeCategory = 'ALL';
+      let visibleList = [];
+      let mainCoverFlow = null;
+      let fullscreenCoverFlow = null;
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      async function resolveSrc(ref) {
+        return await ArchiveStore.resolveMediaUrl(ref);
+      }
+
+      function renderFilterBar() {
+        const bar = document.getElementById('gallery-filter-bar');
+        const visibleTotal = (activeState.gallery || []).filter((p) => p.visible !== false);
+        const allCats = Array.from(new Set([
+          ...(activeState.galleryCategories || []),
+          ...visibleTotal.map((p) => p.category)
+        ])).filter(Boolean);
+
+        bar.innerHTML = ['ALL', ...allCats].map((cat) => {
+          const count = cat === 'ALL'
+            ? visibleTotal.length
+            : visibleTotal.filter((p) => p.category === cat).length;
+          const active = activeCategory === cat;
+          return `
+            <button type="button" data-gal-cat="${escapeHtml(cat)}" class="cyber-btn cyber-btn-sm ${active ? 'cyber-btn-primary' : ''}">
+              <span>${escapeHtml(cat)}</span>
+              <span class="opacity-65">[${String(count).padStart(2, '0')}]</span>
+            </button>
+          `;
+        }).join('');
+
+        bar.querySelectorAll('[data-gal-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-gal-cat');
+            renderFilterBar();
+            renderArchive();
+          });
+        });
+      }
+
+      async function renderArchive() {
+        const allVisible = (activeState.gallery || [])
+          .filter((p) => p.visible !== false)
+          .sort((a, b) => (a.order || 999) - (b.order || 999));
+
+        const filtered = activeCategory === 'ALL'
+          ? allVisible
+          : allVisible.filter((p) => p.category === activeCategory);
+
+        visibleList = [];
+        for (const p of filtered) {
+          visibleList.push({
+            ...p,
+            _resolvedSrc: await resolveSrc(p.src)
+          });
+        }
+
+        document.getElementById('gallery-count-badge').textContent = `${String(visibleList.length).padStart(2, '0')} FRAMES`;
+
+        const empty = document.getElementById('gallery-empty');
+        const cfMount = document.getElementById('gallery-coverflow-mount');
+
+        if (!visibleList.length) {
+          cfMount.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        cfMount.classList.remove('hidden');
+
+        if (!mainCoverFlow) {
+          mainCoverFlow = CyberUI.createCoverFlow(cfMount, visibleList, {
+            onExpand: (_item, idx) => openFullscreen(idx)
+          });
+        } else {
+          mainCoverFlow.setItems(visibleList);
+        }
+      }
+
+      function openFullscreen(idx = 0) {
+        const modal = document.getElementById('gallery-carousel');
+        const mount = document.getElementById('car-coverflow-mount');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        if (!fullscreenCoverFlow) {
+          fullscreenCoverFlow = CyberUI.createCoverFlow(mount, visibleList, {
+            fullscreen: true,
+            onExpand: closeCarousel
+          });
+        } else {
+          fullscreenCoverFlow.setItems(visibleList);
+        }
+        fullscreenCoverFlow.goTo(idx);
+        setTimeout(() => {
+          const st = mount.querySelector('.coverflow-stage');
+          if (st) st.focus({ preventScroll: true });
+        }, 30);
+      }
+
+      function closeCarousel() {
+        document.getElementById('gallery-carousel').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      async function bootGallery() {
+        CyberUI.initInteractiveGrid();
+        CyberUI.initDiscreetOwnerAccess();
+
+        activeState = await ArchiveStore.getActiveState();
+        CyberUI.applyDesignSettings(activeState);
+        await CyberUI.renderSharedNavigation(activeState, 'gallery');
+        await CyberUI.VinylPlayer.init(activeState);
+
+        document.getElementById('footer-copy-text').textContent = (activeState.settings && activeState.settings.footerText) || 'BHAVYA GROVER // PHOTOGRAPHY (JUST A HOBBY)';
+
+        const modal = document.getElementById('gallery-carousel');
+        document.getElementById('car-close-btn').addEventListener('click', closeCarousel);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeCarousel(); });
+        document.addEventListener('keydown', (e) => {
+          if (!modal.classList.contains('hidden') && e.key === 'Escape') closeCarousel();
+        });
+
+        renderFilterBar();
+        await renderArchive();
+      }
+
+      window.addEventListener('DOMContentLoaded', bootGallery);
+    })();
+  </script>
+</body>
+</html>

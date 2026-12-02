@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///D:/Digital%20Portfolio%20Website/index.html#work -->
+<html lang="en" class="scroll-smooth"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    
+    <!-- OpenGraph & Meta Tags for WhatsApp/LinkedIn/Social Sharing -->
+    <title>BHAVYA GROVER // Fashion Designer / Graphic Designer</title>
+    <meta name="description" content="Portfolio of Bhavya Grover — Fashion Designer &amp; Graphic Designer. Tailored menswear, brand identity systems, typography, and visual photography archive.">
+    <meta property="og:title" content="BHAVYA GROVER // Cyberdeck Portfolio Archive">
+    <meta property="og:description" content="Fashion Design • Graphic Design • Photography — Interactive Archive &amp; Dossier">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bhavyagrover.com">
+    <meta property="og:image" content="https://placehold.co/1200x630/070707/FFFFFF?text=BHAVYA+GROVER+//+ARCHIVE">
+
+    <!-- Fonts: Space Grotesk / Jost for Headings, JetBrains Mono for Cyberdeck Telemetry -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./BHAVYA GROVER __ Fashion Designer _ Graphic Designer_files/css2" rel="stylesheet">
+    
+    <!-- Tailwind CSS Engine -->
+    <script src="./BHAVYA GROVER __ Fashion Designer _ Graphic Designer_files/saved_resource"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#070707',
+                            surface: '#0d0d0d',
+                            card: '#111111',
+                            cardHover: '#161616',
+                            border: '#1f1f1f',
+                            borderLight: '#2c2c2c',
+                            borderHighlight: '#444444',
+                            muted: '#777777',
+                            lightMuted: '#aaaaaa',
+                            highlight: '#ffffff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'Jost', 'sans-serif'],
+                        heading: ['Space Grotesk', 'Jost', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Cyberdeck Aesthetics, Chamfers & Sci-Fi Audio Recorder -->
+    <style>
+        /* CSS Architectural Technical Grid Overlay */
+        .bg-cyber-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        /* Cyberdeck Chamfered Polygon Corners */
+        .clip-chamfer {
+            clip-path: polygon(
+                0 10px, 
+                10px 0, 
+                100% 0, 
+                100% calc(100% - 10px), 
+                calc(100% - 10px) 100%, 
+                0 100%
+            );
+        }
+        
+        .clip-chamfer-sm {
+            clip-path: polygon(
+                0 6px, 
+                6px 0, 
+                100% 0, 
+                100% calc(100% - 6px), 
+                calc(100% - 6px) 100%, 
+                0 100%
+            );
+        }
+
+        .clip-chamfer-lg {
+            clip-path: polygon(
+                0 16px, 
+                16px 0, 
+                100% 0, 
+                100% calc(100% - 16px), 
+                calc(100% - 16px) 100%, 
+                0 100%
+            );
+        }
+
+        /* Audio Recorder Outer Chamfer Frame (Matches Reference Image 2) */
+        .clip-recorder-frame {
+            clip-path: polygon(
+                12px 0, 
+                calc(100% - 12px) 0, 
+                100% 12px, 
+                100% calc(100% - 12px), 
+                calc(100% - 12px) 100%, 
+                12px 100%, 
+                0 calc(100% - 12px), 
+                0 12px
+            );
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070707;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222222;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffffff;
+        }
+
+        /* Scanline Overlay Effect */
+        .scanline-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0, 0, 0, 0.22) 50%,
+                rgba(0, 0, 0, 0.22)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* Interactive UI Inversions */
+        .cyber-btn {
+            transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cyber-btn:hover {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            border-color: #ffffff !important;
+        }
+        .cyber-btn:hover * {
+            color: #000000 !important;
+        }
+
+        /* -------------------------------------------------------------
+           CYBERDECK AUDIO RECORDER / PLAYER COMPONENT (MATCHES IMAGE 2)
+           ------------------------------------------------------------- */
+        .recorder-container {
+            transition: opacity 0.25s ease;
+            touch-action: none;
+        }
+        .recorder-drag-handle {
+            cursor: grab;
+        }
+        .recorder-dragging .recorder-drag-handle,
+        .recorder-dragging {
+            cursor: grabbing !important;
+            user-select: none;
+        }
+
+        /* Segmented Progress Scrubber */
+        .segmented-track {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            user-select: none;
+            padding: 4px 0;
+        }
+        .segment-tick {
+            flex: 1;
+            height: 9px;
+            background-color: #222222;
+            transition: background-color 0.05s linear;
+        }
+        .segment-tick.is-active {
+            background-color: #ffffff;
+        }
+
+        /* Segmented Volume Meter */
+        .vol-track {
+            display: flex;
+            align-items: center;
+            gap: 1.5px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .vol-tick {
+            width: 2.5px;
+            height: 9px;
+            background-color: #262626;
+            transition: background-color 0.05s linear;
+        }
+        .vol-tick.is-active {
+            background-color: #ffffff;
+        }
+
+        /* Corner Reticles for Square Album Art */
+        .reticle-tl { position: absolute; top: 0; left: 0; width: 8px; height: 8px; border-top: 1.5px solid #ffffff; border-left: 1.5px solid #ffffff; }
+        .reticle-tr { position: absolute; top: 0; right: 0; width: 8px; height: 8px; border-top: 1.5px solid #ffffff; border-right: 1.5px solid #ffffff; }
+        .reticle-bl { position: absolute; bottom: 0; left: 0; width: 8px; height: 8px; border-bottom: 1.5px solid #ffffff; border-left: 1.5px solid #ffffff; }
+        .reticle-br { position: absolute; bottom: 0; right: 0; width: 8px; height: 8px; border-bottom: 1.5px solid #ffffff; border-right: 1.5px solid #ffffff; }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Space Grotesk, Jost, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-6{left:1.5rem}.right-4{right:1rem}.right-6{right:1.5rem}.top-0{top:0px}.top-4{top:1rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.ml-0\.5{margin-left:0.125rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-24{margin-top:6rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-20{height:5rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-full{height:100%}.h-\[5px\]{height:5px}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2{width:0.5rem}.w-20{width:5rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-\[290px\]{width:290px}.w-\[350px\]{width:350px}.w-full{width:100%}.w-\[3px\]{width:3px}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[calc\(100vw-16px\)\]{max-width:calc(100vw - 16px)}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-\[1\.5px\]{gap:1.5px}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.375rem * var(--tw-space-x-reverse));margin-left:calc(0.375rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.625rem * var(--tw-space-x-reverse));margin-left:calc(0.625rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-6 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.5rem * var(--tw-space-x-reverse));margin-left:calc(1.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-7 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.75rem * var(--tw-space-x-reverse));margin-left:calc(1.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-24 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(6rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(6rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-\[14px\]{border-radius:14px}.rounded-\[16px\]{border-radius:16px}.rounded-full{border-radius:9999px}.rounded-sm{border-radius:0.125rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#1f1f1f\]{--tw-border-opacity:1;border-color:rgb(31 31 31 / var(--tw-border-opacity, 1))}.border-\[\#222\]{--tw-border-opacity:1;border-color:rgb(34 34 34 / var(--tw-border-opacity, 1))}.border-\[\#2c2c2c\]{--tw-border-opacity:1;border-color:rgb(44 44 44 / var(--tw-border-opacity, 1))}.border-cyber-border{--tw-border-opacity:1;border-color:rgb(31 31 31 / var(--tw-border-opacity, 1))}.border-cyber-border\/40{border-color:rgb(31 31 31 / 0.4)}.border-cyber-border\/50{border-color:rgb(31 31 31 / 0.5)}.border-cyber-border\/60{border-color:rgb(31 31 31 / 0.6)}.border-cyber-borderLight{--tw-border-opacity:1;border-color:rgb(44 44 44 / var(--tw-border-opacity, 1))}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-red-500\/40{border-color:rgb(239 68 68 / 0.4)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-\[\#080808\]\/95{background-color:rgb(8 8 8 / 0.95)}.bg-\[\#0d0d0d\]{--tw-bg-opacity:1;background-color:rgb(13 13 13 / var(--tw-bg-opacity, 1))}.bg-\[\#111\]{--tw-bg-opacity:1;background-color:rgb(17 17 17 / var(--tw-bg-opacity, 1))}.bg-\[\#eaeaea\]{--tw-bg-opacity:1;background-color:rgb(234 234 234 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-black\/65{background-color:rgb(0 0 0 / 0.65)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-black\/90{background-color:rgb(0 0 0 / 0.9)}.bg-cyber-bg{--tw-bg-opacity:1;background-color:rgb(7 7 7 / var(--tw-bg-opacity, 1))}.bg-cyber-bg\/50{background-color:rgb(7 7 7 / 0.5)}.bg-cyber-bg\/95{background-color:rgb(7 7 7 / 0.95)}.bg-cyber-card{--tw-bg-opacity:1;background-color:rgb(17 17 17 / var(--tw-bg-opacity, 1))}.bg-cyber-muted{--tw-bg-opacity:1;background-color:rgb(119 119 119 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/20{background-color:rgb(2 44 34 / 0.2)}.bg-red-950\/20{background-color:rgb(69 10 10 / 0.2)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-\[\#222\]{--tw-bg-opacity:1;background-color:rgb(34 34 34 / var(--tw-bg-opacity, 1))}.object-cover{object-fit:cover}.p-0\.5{padding:0.125rem}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pb-32{padding-bottom:8rem}.pb-4{padding-bottom:1rem}.pl-2{padding-left:0.5rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.pt-16{padding-top:4rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-heading{font-family:Space Grotesk, Jost, sans-serif}.font-mono{font-family:JetBrains Mono, monospace}.font-sans{font-family:Space Grotesk, Jost, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-6xl{font-size:3.75rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-tighter{letter-spacing:-0.05em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#555\]{--tw-text-opacity:1;color:rgb(85 85 85 / var(--tw-text-opacity, 1))}.text-\[\#666\]{--tw-text-opacity:1;color:rgb(102 102 102 / var(--tw-text-opacity, 1))}.text-\[\#777\]{--tw-text-opacity:1;color:rgb(119 119 119 / var(--tw-text-opacity, 1))}.text-\[\#888\]{--tw-text-opacity:1;color:rgb(136 136 136 / var(--tw-text-opacity, 1))}.text-\[\#aaa\]{--tw-text-opacity:1;color:rgb(170 170 170 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-cyber-borderLight{--tw-text-opacity:1;color:rgb(44 44 44 / var(--tw-text-opacity, 1))}.text-cyber-lightMuted{--tw-text-opacity:1;color:rgb(170 170 170 / var(--tw-text-opacity, 1))}.text-cyber-muted{--tw-text-opacity:1;color:rgb(119 119 119 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-40{opacity:0.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_16px_40px_rgba\(0\2c 0\2c 0\2c 0\.9\)\]{--tw-shadow:0 16px 40px rgba(0,0,0,0.9);--tw-shadow-colored:0 16px 40px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_25px_60px_rgba\(0\2c 0\2c 0\2c 0\.95\)\2c 0_0_0_1px_rgba\(255\2c 255\2c 255\2c 0\.08\)\]{--tw-shadow:0 25px 60px rgba(0,0,0,0.95),0 0 0 1px rgba(255,255,255,0.08);--tw-shadow-colored:0 25px 60px var(--tw-shadow-color), 0 0 0 1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-2xl{--tw-backdrop-blur:blur(40px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.selection\:bg-white *::selection{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.selection\:text-black *::selection{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.selection\:bg-white::selection{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.selection\:text-black::selection{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.hover\:border-\[\#444\]:hover{--tw-border-opacity:1;border-color:rgb(68 68 68 / var(--tw-border-opacity, 1))}.hover\:border-cyber-borderLight:hover{--tw-border-opacity:1;border-color:rgb(44 44 44 / var(--tw-border-opacity, 1))}.hover\:border-white:hover{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.hover\:bg-red-900\/40:hover{background-color:rgb(127 29 29 / 0.4)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-white:focus{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.group:hover .group-hover\:text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-black\/70{color:rgb(0 0 0 / 0.7)}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:right-8{right:2rem}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:h-2\.5{height:0.625rem}.sm\:h-24{height:6rem}.sm\:h-8{height:2rem}.sm\:w-16{width:4rem}.sm\:w-2\.5{width:0.625rem}.sm\:w-24{width:6rem}.sm\:w-8{width:2rem}.sm\:w-\[330px\]{width:330px}.sm\:w-\[540px\]{width:540px}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-4{gap:1rem}.sm\:gap-8{gap:2rem}.sm\:space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.sm\:space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.sm\:space-x-5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.25rem * var(--tw-space-x-reverse));margin-left:calc(1.25rem * calc(1 - var(--tw-space-x-reverse)))}.sm\:space-y-10 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.sm\:space-y-32 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(8rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(8rem * var(--tw-space-y-reverse))}.sm\:space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.sm\:p-3{padding:0.75rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:pb-24{padding-bottom:6rem}.sm\:pt-10{padding-top:2.5rem}.sm\:pt-20{padding-top:5rem}.sm\:pt-4{padding-top:1rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:space-x-9 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2.25rem * var(--tw-space-x-reverse));margin-left:calc(2.25rem * calc(1 - var(--tw-space-x-reverse)))}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-5xl{font-size:3rem;line-height:1}.lg\:text-8xl{font-size:6rem;line-height:1}.lg\:text-base{font-size:1rem;line-height:1.5rem}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style></head>
+
+<body class="bg-cyber-bg text-white font-sans antialiased selection:bg-white selection:text-black relative min-h-screen bg-cyber-grid overflow-x-hidden">
+
+    <!-- Ambient Scanline Texture Layer -->
+    <div class="fixed inset-0 scanline-overlay z-30 opacity-40"></div>
+
+    <!-- Hidden HTML5 Audio Element for Local & Uploaded Tracks -->
+    <audio id="audio-engine" preload="metadata" src="blob:null/f5efd2e2-454d-4291-99b8-7799ea3cb3b7"></audio>
+
+    <!-- Toast Notification Popup (Feedback) -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 bg-white text-black font-mono text-xs px-4 py-3 border border-white clip-chamfer shadow-2xl transition-all duration-300 transform flex items-center space-x-3 translate-y-20 opacity-0 pointer-events-none">
+        <span class="w-2 h-2 bg-black rounded-full animate-ping"></span>
+        <span id="toast-msg">SAVED TO FAVORITES</span>
+    </div>
+
+    <!-- =============================================================
+         STICKY HUD TOP NAVIGATION BAR (MATCHES REFERENCE IMAGE 1)
+         ============================================================= -->
+    <header class="sticky top-0 z-40 bg-cyber-bg/95 backdrop-blur-md border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            
+            <!-- Brand Wordmark with Live Status Dot -->
+            <a href="file:///D:/Digital%20Portfolio%20Website/index.html#" class="flex items-center space-x-2.5 sm:space-x-3 group" onclick="audioFeedback.playTick()">
+                <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-white rounded-full animate-pulse"></div>
+                <div class="font-bold tracking-widest text-xs sm:text-sm font-mono text-white flex items-center space-x-1.5">
+                    <span>BHAVYA GROVER</span>
+                    <span class="text-cyber-muted font-normal text-[11px] sm:text-xs">// SYS_v3.0</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-7 lg:space-x-9 font-mono text-xs tracking-wider">
+                <a href="file:///D:/Digital%20Portfolio%20Website/index.html#work" class="hover:text-white text-cyber-muted transition-colors py-1" onclick="audioFeedback.playTick()">01 // WORK</a>
+                <a href="file:///D:/Digital%20Portfolio%20Website/index.html#disciplines" class="hover:text-white text-cyber-muted transition-colors py-1" onclick="audioFeedback.playTick()">02 // DISCIPLINES</a>
+                <a href="file:///D:/Digital%20Portfolio%20Website/index.html#about" class="hover:text-white text-cyber-muted transition-colors py-1" onclick="audioFeedback.playTick()">03 // ABOUT</a>
+                <a href="file:///D:/Digital%20Portfolio%20Website/index.html#contact" class="hover:text-white text-cyber-muted transition-colors py-1" onclick="audioFeedback.playTick()">04 // CONTACT</a>
+                <a href="file:///D:/Digital%20Portfolio%20Website/gallery.html" class="hover:text-white text-cyber-muted transition-colors py-1" onclick="audioFeedback.playTick()">05 // GALLERY ↗</a>
+            </nav>
+
+            <!-- Action Controls: Audio Status Toggle + CV Button -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                
+                <!-- Audio Sync Toggle Button (Matches Figma Header in Image 1) -->
+                <button id="nav-audio-btn" onclick="togglePlayPause()" class="border border-cyber-borderLight bg-cyber-card px-3 py-1.5 clip-chamfer-sm text-cyber-lightMuted hover:text-white hover:border-white transition-all flex items-center space-x-2 font-mono text-[11px] sm:text-xs shadow-sm">
+                    <span id="nav-audio-indicator" class="w-1.5 h-1.5 rounded-full bg-cyber-muted"></span>
+                    <span id="nav-audio-text" class="tracking-widest uppercase">AUDIO: OFF</span>
+                </button>
+
+                <!-- CV Direct Download Button -->
+                <a id="nav-cv-btn" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn border border-white bg-white text-black font-bold px-3 py-1.5 clip-chamfer-sm hidden sm:inline-flex items-center space-x-1 font-mono text-xs shadow-sm" href="https://canva.link/c3rvrtgjmzyql6q">
+                    <span>CV</span>
+                    <span>↗</span>
+                </a>
+
+                <!-- Mobile Navigation Menu Toggle -->
+                <button onclick="toggleMobileMenu()" aria-label="Toggle mobile menu" class="md:hidden border border-cyber-borderLight bg-cyber-card p-2 clip-chamfer-sm text-cyber-lightMuted hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-cyber-border bg-cyber-card px-4 py-5 space-y-3 font-mono text-xs">
+            <a href="file:///D:/Digital%20Portfolio%20Website/index.html#work" onclick="toggleMobileMenu(); audioFeedback.playTick()" class="block text-cyber-lightMuted hover:text-white py-1.5 border-b border-cyber-border/40">01 // WORK</a>
+            <a href="file:///D:/Digital%20Portfolio%20Website/index.html#disciplines" onclick="toggleMobileMenu(); audioFeedback.playTick()" class="block text-cyber-lightMuted hover:text-white py-1.5 border-b border-cyber-border/40">02 // DISCIPLINES</a>
+            <a href="file:///D:/Digital%20Portfolio%20Website/index.html#about" onclick="toggleMobileMenu(); audioFeedback.playTick()" class="block text-cyber-lightMuted hover:text-white py-1.5 border-b border-cyber-border/40">03 // ABOUT</a>
+            <a href="file:///D:/Digital%20Portfolio%20Website/index.html#contact" onclick="toggleMobileMenu(); audioFeedback.playTick()" class="block text-cyber-lightMuted hover:text-white py-1.5 border-b border-cyber-border/40">04 // CONTACT</a>
+            <a href="file:///D:/Digital%20Portfolio%20Website/gallery.html" onclick="toggleMobileMenu(); audioFeedback.playTick()" class="block text-white hover:text-white py-1.5 border-b border-cyber-border/40">05 // PHOTOGRAPHY GALLERY ↗</a>
+            <a id="mobile-cv-btn" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="block text-center border border-white bg-white text-black font-bold py-2.5 clip-chamfer-sm mt-3" href="https://canva.link/c3rvrtgjmzyql6q">
+                VIEW CURRICULUM VITAE ↗
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 sm:space-y-32 py-8 sm:py-12">
+
+        <!-- =============================================================
+             HERO SECTION: EDITORIAL BRANDING & 6 QUICK RECRUITER CARDS
+             (EXACT MATCH TO REFERENCE IMAGE 1)
+             ============================================================= -->
+        <section class="space-y-8 sm:space-y-10 pt-2 sm:pt-4">
+            
+            <!-- Telemetry & Live Status Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] sm:text-xs text-cyber-muted border-b border-cyber-border pb-4">
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <span>SYS_STATUS // <span class="text-white font-bold">ONLINE</span></span>
+                    <span class="text-cyber-borderLight">•</span>
+                    <span>LOC // <span class="text-white">PUNJAB, INDIA</span></span>
+                </div>
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <span class="hidden sm:inline">TIME // <span id="ist-clock" class="text-white">14:33:31 IST</span></span>
+                    <span class="hidden sm:inline text-cyber-borderLight">•</span>
+                    <span class="border border-emerald-500/40 px-2.5 py-0.5 text-emerald-400 bg-emerald-950/20 clip-chamfer-sm text-[10px] sm:text-xs tracking-wider">
+                        OPEN FOR INTERNSHIPS
+                    </span>
+                </div>
+            </div>
+
+            <!-- Main Hero Branding Block -->
+            <div class="space-y-4 sm:space-y-6">
+                <!-- Large Bold Heading -->
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white uppercase font-heading">
+                    BHAVYA GROVER
+                </h1>
+
+                <!-- Subtitle Tagline -->
+                <div class="font-mono text-xs sm:text-sm lg:text-base text-cyber-lightMuted tracking-wider flex items-center space-x-2">
+                    <span>FASHION DESIGNER</span>
+                    <span class="text-cyber-muted">/</span>
+                    <span>GRAPHIC DESIGNER</span>
+                </div>
+
+                <!-- Narrative Summary Paragraph -->
+                <p class="max-w-3xl text-sm sm:text-base lg:text-lg text-cyber-muted leading-relaxed font-sans pt-1">
+                    Fashion designer with a complementary practice in graphic design. Driven by historical, cultural, and psychological research, storytelling, garment construction, and material experimentation—alongside brand identity and visual communication.
+                </p>
+            </div>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1 font-mono text-xs">
+                <a href="file:///D:/Digital%20Portfolio%20Website/index.html#work" onclick="audioFeedback.playPluck()" class="cyber-btn bg-white text-black border border-white font-bold px-6 py-3 clip-chamfer flex items-center justify-center space-x-2 text-center">
+                    <span>EXPLORE ARCHIVE</span>
+                    <span>↓</span>
+                </a>
+                <a id="hero-cv-btn" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn bg-cyber-card text-white border border-cyber-borderLight hover:border-white font-bold px-6 py-3 clip-chamfer flex items-center justify-center space-x-2 text-center" href="https://canva.link/c3rvrtgjmzyql6q">
+                    <span>VIEW CURRICULUM VITAE</span>
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <!-- 6 Quick-Access Biolink Cards Grid (Matches Image 1) -->
+            <div class="pt-6 sm:pt-10">
+                <div class="font-mono text-[11px] sm:text-xs text-cyber-muted mb-3 tracking-widest">// QUICK RECRUITER ACCESS</div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 font-mono text-xs">
+                    
+                    <!-- 01 FASHION DESIGN -->
+                    <a id="quick-01" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card hover:border-white p-4 clip-chamfer flex flex-col justify-between space-y-4 group transition-all" href="https://www.behance.net/gallery/258646985/Fashion-Portfolio">
+                        <div class="flex items-center justify-between text-cyber-muted group-hover:text-black">
+                            <span class="text-xs font-bold text-cyber-lightMuted group-hover:text-black">01 // FASHION DESIGN</span>
+                            <span class="text-xs">↗</span>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm tracking-wide group-hover:text-black uppercase">FASHION PORTFOLIO</div>
+                            <div class="text-[11px] text-cyber-muted group-hover:text-black/70 mt-0.5">SELECTED WORK // FASHION DESIGN</div>
+                        </div>
+                    </a>
+
+                    <!-- 02 GRAPHIC DESIGN -->
+                    <a id="quick-02" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card hover:border-white p-4 clip-chamfer flex flex-col justify-between space-y-4 group transition-all" href="https://www.behance.net/bvgr4">
+                        <div class="flex items-center justify-between text-cyber-muted group-hover:text-black">
+                            <span class="text-xs font-bold text-cyber-lightMuted group-hover:text-black">02 // GRAPHIC DESIGN</span>
+                            <span class="text-xs">↗</span>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm tracking-wide group-hover:text-black uppercase">OLIVER BOUND + HAVOK WORKS</div>
+                            <div class="text-[11px] text-cyber-muted group-hover:text-black/70 mt-0.5">BRAND IDENTITY &amp; VISUAL COMMUNICATION</div>
+                        </div>
+                    </a>
+
+                    <!-- 03 PHOTOGRAPHY -->
+                    <a id="quick-03" href="file:///D:/Digital%20Portfolio%20Website/gallery.html" onclick="audioFeedback.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card hover:border-white p-4 clip-chamfer flex flex-col justify-between space-y-4 group transition-all">
+                        <div class="flex items-center justify-between text-cyber-muted group-hover:text-black">
+                            <span class="text-xs font-bold text-cyber-lightMuted group-hover:text-black">03 // PHOTOGRAPHY</span>
+                            <span class="text-xs">↗</span>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm tracking-wide group-hover:text-black uppercase">PERSONAL PRACTICE</div>
+                            <div class="text-[11px] text-cyber-muted group-hover:text-black/70 mt-0.5">LIGHT, COMPOSITION &amp; VISUAL EXPLORATION</div>
+                        </div>
+                    </a>
+
+                    <!-- 04 CURRICULUM VITAE -->
+                    <a id="quick-04" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card hover:border-white p-4 clip-chamfer flex flex-col justify-between space-y-4 group transition-all" href="https://canva.link/c3rvrtgjmzyql6q">
+                        <div class="flex items-center justify-between text-cyber-muted group-hover:text-black">
+                            <span class="text-xs font-bold text-cyber-lightMuted group-hover:text-black">04 // CURRICULUM VITAE</span>
+                            <span class="text-xs">↗</span>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm tracking-wide group-hover:text-black uppercase">PDF</div>
+                            <div class="text-[11px] text-cyber-muted group-hover:text-black/70 mt-0.5">OFFICIAL DESIGN RESUME</div>
+                        </div>
+                    </a>
+
+                    <!-- 05 ABOUT ME -->
+                    <a href="file:///D:/Digital%20Portfolio%20Website/index.html#about" onclick="audioFeedback.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card hover:border-white p-4 clip-chamfer flex flex-col justify-between space-y-4 group transition-all">
+                        <div class="flex items-center justify-between text-cyber-muted group-hover:text-black">
+                            <span class="text-xs font-bold text-cyber-lightMuted group-hover:text-black">05 // ABOUT ME</span>
+                            <span class="text-xs">↗</span>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm tracking-wide group-hover:text-black uppercase">ABOUT ME</div>
+                            <div class="text-[11px] text-cyber-muted group-hover:text-black/70 mt-0.5">DOSSIER // BIO &amp; CREATIVE PRACTICE</div>
+                        </div>
+                    </a>
+
+                    <!-- 06 MY CONTACT -->
+                    <a href="file:///D:/Digital%20Portfolio%20Website/index.html#contact" onclick="audioFeedback.playPluck()" class="cyber-btn border border-cyber-border bg-cyber-card hover:border-white p-4 clip-chamfer flex flex-col justify-between space-y-4 group transition-all">
+                        <div class="flex items-center justify-between text-cyber-muted group-hover:text-black">
+                            <span class="text-xs font-bold text-cyber-lightMuted group-hover:text-black">06 // MY CONTACT</span>
+                            <span class="text-xs">↗</span>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm tracking-wide group-hover:text-black uppercase">MY CONTACT</div>
+                            <div class="text-[11px] text-cyber-muted group-hover:text-black/70 mt-0.5">COMM // EMAIL &amp; SOCIAL CHANNELS</div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             SECTION 01 // SELECTED ARCHIVE (PORTFOLIO SHOWCASE)
+             (EXACT MATCH TO REFERENCE IMAGE 1)
+             ============================================================= -->
+        <section id="work" class="space-y-8 sm:space-y-10 border-t border-cyber-border pt-16 sm:pt-20">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="font-mono text-xs text-cyber-muted tracking-widest mb-1">// SECTION 01</div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase font-heading">SELECTED ARCHIVE</h2>
+                </div>
+
+                <!-- Category Filter Bar (Matches Image 1) -->
+                <div class="flex flex-wrap gap-2 font-mono text-xs">
+                    <button onclick="filterProjects('ALL')" class="filter-btn border border-cyber-borderLight bg-cyber-card text-cyber-muted hover:text-white px-3.5 py-1.5 clip-chamfer-sm transition-all" data-category="ALL">ALL</button>
+                    <button onclick="filterProjects('FASHION')" class="filter-btn border border-cyber-borderLight bg-cyber-card text-cyber-muted hover:text-white px-3.5 py-1.5 clip-chamfer-sm transition-all" data-category="FASHION">01 // FASHION DESIGN</button>
+                    <button onclick="filterProjects('GRAPHIC')" class="filter-btn active border border-white bg-white text-black px-3.5 py-1.5 clip-chamfer-sm font-bold transition-all" data-category="GRAPHIC">02 // GRAPHIC DESIGN</button>
+                    <button onclick="filterProjects('PHOTOGRAPHY')" class="filter-btn border border-cyber-borderLight bg-cyber-card text-cyber-muted hover:text-white px-3.5 py-1.5 clip-chamfer-sm transition-all" data-category="PHOTOGRAPHY">03 // PHOTOGRAPHY</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid (4 Architectural Cards in 2-Column Grid) -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"><div class="border border-cyber-border bg-cyber-card p-6 sm:p-7 clip-chamfer flex flex-col justify-between space-y-6 group hover:border-white transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-[11px] text-cyber-muted border-b border-cyber-border pb-3">
+                            <span class="text-white font-medium">02 // GRAPHIC DESIGN // PROJECT 01</span>
+                            <span class="text-cyber-muted text-[10px] uppercase">BRAND IDENTITY &amp; VISUAL COMMUNICATION</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-black text-white group-hover:text-white uppercase font-heading tracking-tight">OLIVER BOUND</h3>
+                            <div class="font-mono text-xs text-cyber-lightMuted mt-1">CONCEPTUAL PREMIUM LEATHER-GOODS BRAND</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-cyber-muted font-sans leading-relaxed">Complete brand identity and visual system exploring craftsmanship, heritage, branding timeless design, and refined functionality—from concept, naming, logotype typography and color architecture to stationeries, canvas merchandise and packaging.</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 font-mono text-xs pt-4 border-t border-cyber-border/60">
+                        <button onclick="openModal('02')" class="border border-cyber-borderLight text-cyber-muted hover:text-white hover:border-white px-3.5 py-2 clip-chamfer-sm transition-all text-left">
+                            INSPECT DOSSIER
+                        </button>
+                        <a href="https://www.behance.net/bvgr4" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn bg-white text-black border border-white font-bold px-4 sm:px-5 py-2 clip-chamfer-sm flex items-center space-x-1.5 shadow-sm">
+                            <span>OPEN PROJECT ↗</span>
+                        </a>
+                    </div>
+                </div><div class="border border-cyber-border bg-cyber-card p-6 sm:p-7 clip-chamfer flex flex-col justify-between space-y-6 group hover:border-white transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-[11px] text-cyber-muted border-b border-cyber-border pb-3">
+                            <span class="text-white font-medium">02 // GRAPHIC DESIGN // PROJECT 02</span>
+                            <span class="text-cyber-muted text-[10px] uppercase">BRAND IDENTITY &amp; VISUAL COMMUNICATION</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-black text-white group-hover:text-white uppercase font-heading tracking-tight">HAVOK WORKS</h3>
+                            <div class="font-mono text-xs text-cyber-lightMuted mt-1">GAMING BRAND IDENTITY &amp; SOCIAL COMMERCE</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-cyber-muted font-sans leading-relaxed">Gaming clan branding and digital commerce project spanning the development of a dark-mode visual identity, and its translation into a digital shopping experience across graphic language, typography, and punchy presentation.</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 font-mono text-xs pt-4 border-t border-cyber-border/60">
+                        <button onclick="openModal('03')" class="border border-cyber-borderLight text-cyber-muted hover:text-white hover:border-white px-3.5 py-2 clip-chamfer-sm transition-all text-left">
+                            INSPECT DOSSIER
+                        </button>
+                        <a href="https://www.behance.net/bvgr4" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn bg-white text-black border border-white font-bold px-4 sm:px-5 py-2 clip-chamfer-sm flex items-center space-x-1.5 shadow-sm">
+                            <span>OPEN PROJECT ↗</span>
+                        </a>
+                    </div>
+                </div></div>
+        </section>
+
+        <!-- =============================================================
+             SECTION 02 // DISCIPLINES & CREATIVE PRACTICE
+             (EXACT MATCH TO REFERENCE IMAGE 1)
+             ============================================================= -->
+        <section id="disciplines" class="space-y-8 sm:space-y-10 border-t border-cyber-border pt-16 sm:pt-20">
+            <div>
+                <div class="font-mono text-xs text-cyber-muted tracking-widest mb-1">// SECTION 02</div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase font-heading">DISCIPLINES &amp; CREATIVE PRACTICE</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- 01 // FASHION DESIGN -->
+                <div class="border border-cyber-border bg-cyber-card p-6 sm:p-7 clip-chamfer space-y-6 hover:border-cyber-borderLight transition-all flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="font-mono text-xs text-cyber-muted">PRIMARY DISCIPLINE // 01</div>
+                        <h3 class="font-bold text-xl text-white uppercase tracking-wide">FASHION DESIGN</h3>
+                        <p class="text-xs sm:text-sm text-cyber-muted font-sans leading-relaxed pt-1">
+                            Menswear, bespoke garment assembly, couture-inspired manipulations—pleating, and tactile surface manipulation combining traditional craft with modern silhouettes.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2.5 font-mono text-xs pt-3 border-t border-cyber-border/60">
+                        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+                            <span class="text-cyber-lightMuted text-[11px]">Bespoke &amp; Contemporary Menswear / Outerwear</span>
+                            <span class="text-white font-bold text-[10px]">[CORE]</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+                            <span class="text-cyber-lightMuted text-[11px]">Tailored Silhouettes &amp; Indian Narratives</span>
+                            <span class="text-white font-bold text-[10px]">[EXPLORATIVE]</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+                            <span class="text-cyber-lightMuted text-[11px]">Historical &amp; Cultural Research</span>
+                            <span class="text-white font-bold text-[10px]">[RESEARCH]</span>
+                        </div>
+                        <div class="flex items-center justify-between pb-1">
+                            <span class="text-cyber-lightMuted text-[11px]">Construction, Textiles &amp; Functional Clothing</span>
+                            <span class="text-white font-bold text-[10px]">[CRAFT]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02 // GRAPHIC DESIGN -->
+                <div class="border border-cyber-border bg-cyber-card p-6 sm:p-7 clip-chamfer space-y-6 hover:border-cyber-borderLight transition-all flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="font-mono text-xs text-cyber-muted">SECONDARY DISCIPLINE // 02</div>
+                        <h3 class="font-bold text-xl text-white uppercase tracking-wide">GRAPHIC DESIGN</h3>
+                        <p class="text-xs sm:text-sm text-cyber-muted font-sans leading-relaxed pt-1">
+                            Brand Identity, dark-mode visual art, and digital design rooted in conscious development, typography, print systems, packaging, and interface exploration.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2.5 font-mono text-xs pt-3 border-t border-cyber-border/60">
+                        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+                            <span class="text-cyber-lightMuted text-[11px]">Brand Identity, Logo &amp; Network Design</span>
+                            <span class="text-white font-bold text-[10px]">[IDENTITY]</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+                            <span class="text-cyber-lightMuted text-[11px]">Typography, Print Systems &amp; Packaging</span>
+                            <span class="text-white font-bold text-[10px]">[EXECUTION]</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+                            <span class="text-cyber-lightMuted text-[11px]">Stationeries, Packaging &amp; Brand Collateral</span>
+                            <span class="text-white font-bold text-[10px]">[PRINT]</span>
+                        </div>
+                        <div class="flex items-center justify-between pb-1">
+                            <span class="text-cyber-lightMuted text-[11px]">Editorial, Promotional &amp; Graphic Art / Digital</span>
+                            <span class="text-white font-bold text-[10px]">[ONLINE]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03 // PHOTOGRAPHY -->
+                <div class="border border-cyber-border bg-cyber-card p-6 sm:p-7 clip-chamfer space-y-6 hover:border-cyber-borderLight transition-all flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="font-mono text-xs text-cyber-muted">PERSONAL INTEREST // 03</div>
+                        <h3 class="font-bold text-xl text-white uppercase tracking-wide">PHOTOGRAPHY</h3>
+                        <p class="text-xs sm:text-sm text-cyber-muted font-sans leading-relaxed pt-1">
+                            Personal hobby and ongoing visual exploration, focusing on composition, light, textures, and everyday visual storytelling across daily routines.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2.5 font-mono text-xs pt-3 border-t border-cyber-border/60">
+                        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+                            <span class="text-cyber-lightMuted text-[11px]">Light, Shadow &amp; Composition</span>
+                            <span class="text-white font-bold text-[10px]">[HOBBY]</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+                            <span class="text-cyber-lightMuted text-[11px]">Garment &amp; Garment Details</span>
+                            <span class="text-white font-bold text-[10px]">[STUDY]</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-cyber-border/40 pb-2">
+                            <span class="text-cyber-lightMuted text-[11px]">Architecture &amp; Textures</span>
+                            <span class="text-white font-bold text-[10px]">[OBSERVATION]</span>
+                        </div>
+                        <div class="flex items-center justify-between pb-1">
+                            <span class="text-cyber-lightMuted text-[11px]">Everyday Visual Experiences</span>
+                            <span class="text-white font-bold text-[10px]">[PLEASURE]</span>
+                        </div>
+                        <div class="pt-3">
+                            <a href="file:///D:/Digital%20Portfolio%20Website/gallery.html" onclick="audioFeedback.playPluck()" class="cyber-btn block text-center border border-cyber-borderLight hover:border-white text-white font-bold py-2 clip-chamfer-sm text-[11px]">
+                                OPEN LIVE GALLERY ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =============================================================
+             SECTION 03 // ABOUT ME (BIO & CREATIVE PRACTICE)
+             (EXACT MATCH TO REFERENCE IMAGE 1)
+             ============================================================= -->
+        <section id="about" class="space-y-8 sm:space-y-10 border-t border-cyber-border pt-16 sm:pt-20">
+            <div>
+                <div class="font-mono text-xs text-cyber-muted tracking-widest mb-1">03 - ABOUT ME // DOSSIER - BIO &amp; CREATIVE PRACTICE</div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase font-heading">ABOUT ME</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Column: Biography Narrative -->
+                <div class="lg:col-span-7 space-y-5 text-cyber-lightMuted text-sm sm:text-base leading-relaxed font-sans">
+                    <p>
+                        I am <strong class="text-white font-semibold">Bhavya Grover</strong>, a fashion designer with a complementary practice in graphic design, based in Punjab, India. My approach is research-driven and storytelling-oriented—drawing on history, culture, psychology, and design to translate conceptual inquiry into considered outcomes.
+                    </p>
+                    <p>
+                        My fashion practice explores bespoke and tailored menswear, contemporary outerwear, and womenswear, and five-firm silhouettes informed by Indian cultural narratives. Across conceptual collections, I focus on garment construction, material experimentation, textile techniques, and functional clothing.
+                    </p>
+                    <p>
+                        Alongside apparel, my graphic design work centres on brand identity development, logo and wordmark design, typography, visual systems, stationing, packaging, editorial layouts, promotional graphics, and digital/UI explorations. Outside my design disciplines, photography serves as a personal hobby dedicated to observing light, composition, garment details, and everyday visual experiences.
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="border border-cyber-borderLight bg-cyber-card px-3 py-1 clip-chamfer-sm text-cyber-muted">PUNJAB, INDIA</span>
+                        <span class="border border-cyber-borderLight bg-cyber-card px-3 py-1 clip-chamfer-sm text-cyber-muted">ENGLISH / HINDI / PUNJABI</span>
+                        <span class="border border-emerald-500/40 bg-emerald-950/20 px-3 py-1 clip-chamfer-sm text-emerald-400">AVAILABLE FOR INTERNSHIPS</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Technical Metadata Card -->
+                <div class="lg:col-span-5 border border-cyber-border bg-cyber-card p-6 sm:p-7 clip-chamfer space-y-4 font-mono text-xs">
+                    <div class="border-b border-cyber-border pb-3 flex justify-between items-center">
+                        <span class="text-white font-bold tracking-wider">// DESIGNER_DOSSIER</span>
+                        <span class="text-cyber-muted">CONFIDENTIAL</span>
+                    </div>
+
+                    <div class="space-y-3 pt-1">
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">FULL NAME</span>
+                            <span class="text-white font-bold">BHAVYA GROVER</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">DISCIPLINE</span>
+                            <span class="text-white">FASHION DESIGNER / GRAPHIC DESIGNER</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">LOCATION</span>
+                            <span class="text-white">PUNJAB, INDIA</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">PRIMARY FOCUS</span>
+                            <span class="text-white">MENSWEAR &amp; BRANDING</span>
+                        </div>
+                        <div class="flex justify-between border-b border-cyber-border/50 pb-2">
+                            <span class="text-cyber-muted">INSTAGRAM ARCHIVE</span>
+                            <a href="https://www.instagram.com/bavera.archive/" target="_blank" rel="noopener" class="text-white hover:underline">@BAVERA.archive ↗</a>
+                        </div>
+                        <div class="flex justify-between pb-2">
+                            <span class="text-cyber-muted">AVAILABILITY</span>
+                            <span class="text-emerald-400 font-bold">IMMEDIATE / 2026</span>
+                        </div>
+                    </div>
+
+                    <a id="dossier-cv-btn" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn w-full block text-center border border-white bg-white text-black font-bold py-2.5 clip-chamfer mt-4" href="https://canva.link/c3rvrtgjmzyql6q">
+                        DOWNLOAD FULL RESUME [PDF] ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =============================================================
+             SECTION 04 // MY CONTACT (COMM - EMAIL & SOCIAL CHANNELS)
+             (EXACT MATCH TO REFERENCE IMAGE 1)
+             ============================================================= -->
+        <section id="contact" class="space-y-8 sm:space-y-10 border-t border-cyber-border pt-16 sm:pt-20">
+            <div>
+                <div class="font-mono text-xs text-cyber-muted tracking-widest mb-1">04 - MY CONTACT // COMM - EMAIL &amp; SOCIAL CHANNELS</div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase font-heading">MY CONTACT</h2>
+            </div>
+
+            <!-- Contact Grid with 1-Click Copy & Direct Links -->
+            <div id="contact-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs"><div class="border border-cyber-border bg-cyber-card p-5 clip-chamfer space-y-4 flex flex-col justify-between hover:border-cyber-borderLight transition-all">
+                    <div>
+                        <div class="text-cyber-muted flex justify-between items-center pb-2 border-b border-cyber-border">
+                            <span>CHANNEL // 01</span>
+                            <span class="text-emerald-400">ACTIVE</span>
+                        </div>
+                        <div class="font-bold text-white text-sm mt-3 uppercase">WHATSAPP / PHONE</div>
+                        <div class="text-cyber-lightMuted text-xs truncate mt-1">+91 70095 03506</div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-2">
+                        <a href="https://wa.me/917009503506" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn flex-1 text-center border border-white bg-white text-black font-bold py-2 clip-chamfer-sm">
+                            CHAT ↗
+                        </a>
+                        <button onclick="copyToClipboard('+91 70095 03506')" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-3 py-2 clip-chamfer-sm transition-colors">
+                            COPY
+                        </button>
+                    </div>
+                </div><div class="border border-cyber-border bg-cyber-card p-5 clip-chamfer space-y-4 flex flex-col justify-between hover:border-cyber-borderLight transition-all">
+                    <div>
+                        <div class="text-cyber-muted flex justify-between items-center pb-2 border-b border-cyber-border">
+                            <span>CHANNEL // 02</span>
+                            <span class="text-emerald-400">ACTIVE</span>
+                        </div>
+                        <div class="font-bold text-white text-sm mt-3 uppercase">DIRECT EMAIL</div>
+                        <div class="text-cyber-lightMuted text-xs truncate mt-1">bhavyagrov4u@yahoo.com</div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-2">
+                        <a href="mailto:bhavyagrov4u@yahoo.com" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn flex-1 text-center border border-white bg-white text-black font-bold py-2 clip-chamfer-sm">
+                            MAIL ↗
+                        </a>
+                        <button onclick="copyToClipboard('bhavyagrov4u@yahoo.com')" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-3 py-2 clip-chamfer-sm transition-colors">
+                            COPY
+                        </button>
+                    </div>
+                </div><div class="border border-cyber-border bg-cyber-card p-5 clip-chamfer space-y-4 flex flex-col justify-between hover:border-cyber-borderLight transition-all">
+                    <div>
+                        <div class="text-cyber-muted flex justify-between items-center pb-2 border-b border-cyber-border">
+                            <span>CHANNEL // 03</span>
+                            <span class="text-emerald-400">ACTIVE</span>
+                        </div>
+                        <div class="font-bold text-white text-sm mt-3 uppercase">INSTAGRAM ARCHIVE</div>
+                        <div class="text-cyber-lightMuted text-xs truncate mt-1">@BAVERA.archive</div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-2">
+                        <a href="https://www.instagram.com/bavera.archive/" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn flex-1 text-center border border-white bg-white text-black font-bold py-2 clip-chamfer-sm">
+                            OPEN ↗
+                        </a>
+                        <button onclick="copyToClipboard('https://www.instagram.com/bavera.archive/')" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-3 py-2 clip-chamfer-sm transition-colors">
+                            COPY
+                        </button>
+                    </div>
+                </div><div class="border border-cyber-border bg-cyber-card p-5 clip-chamfer space-y-4 flex flex-col justify-between hover:border-cyber-borderLight transition-all">
+                    <div>
+                        <div class="text-cyber-muted flex justify-between items-center pb-2 border-b border-cyber-border">
+                            <span>CHANNEL // 04</span>
+                            <span class="text-emerald-400">ACTIVE</span>
+                        </div>
+                        <div class="font-bold text-white text-sm mt-3 uppercase">BEHANCE PROFILE</div>
+                        <div class="text-cyber-lightMuted text-xs truncate mt-1">behance.net/bvgr4</div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-2">
+                        <a href="https://www.behance.net/bvgr4" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn flex-1 text-center border border-white bg-white text-black font-bold py-2 clip-chamfer-sm">
+                            OPEN ↗
+                        </a>
+                        <button onclick="copyToClipboard('https://www.behance.net/bvgr4')" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-3 py-2 clip-chamfer-sm transition-colors">
+                            COPY
+                        </button>
+                    </div>
+                </div><div class="border border-cyber-border bg-cyber-card p-5 clip-chamfer space-y-4 flex flex-col justify-between hover:border-cyber-borderLight transition-all">
+                    <div>
+                        <div class="text-cyber-muted flex justify-between items-center pb-2 border-b border-cyber-border">
+                            <span>CHANNEL // 05</span>
+                            <span class="text-emerald-400">ACTIVE</span>
+                        </div>
+                        <div class="font-bold text-white text-sm mt-3 uppercase">LINKEDIN NETWORK</div>
+                        <div class="text-cyber-lightMuted text-xs truncate mt-1">linkedin.com/in/bgvr4</div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-2">
+                        <a href="https://www.linkedin.com/in/bgvr4" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn flex-1 text-center border border-white bg-white text-black font-bold py-2 clip-chamfer-sm">
+                            OPEN ↗
+                        </a>
+                        <button onclick="copyToClipboard('https://www.linkedin.com/in/bgvr4')" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-3 py-2 clip-chamfer-sm transition-colors">
+                            COPY
+                        </button>
+                    </div>
+                </div></div>
+        </section>
+
+    </main>
+
+    <!-- =============================================================
+         FOOTER (EXACT MATCH TO REFERENCE IMAGE 1)
+         ============================================================= -->
+    <footer class="border-t border-cyber-border bg-cyber-card py-8 mt-24 pb-32 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-cyber-muted">
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-white rounded-full"></span>
+                <span>BHAVYA GROVER © 2026 // ALL RIGHTS RESERVED</span>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <span id="footer-ist-clock">14:33:31 IST</span>
+                <a href="file:///D:/Digital%20Portfolio%20Website/index.html#" onclick="audioFeedback.playTick()" class="hover:text-white transition-colors">RETURN TO TOP ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =============================================================
+         CYBERDECK AUDIO RECORDER / PLAYER (EXACT MATCH TO IMAGE 2)
+         Draggable Floating Sci-Fi Unit with Segmented Scrubber & Vault
+         ============================================================= -->
+    <div id="audio-recorder-widget" class="fixed bottom-6 right-6 sm:right-8 z-50 recorder-container select-none" style="inset: 381px auto auto 1198px;">
+        
+        <!-- =========================================================
+             A. FULL EXPANDED CYBERDECK RECORDER (IMAGE 2 TOP UNIT)
+             ========================================================= -->
+        <div id="recorder-expanded-view" class="recorder-drag-handle relative bg-[#080808]/98 backdrop-blur-2xl text-white border border-[#2c2c2c] hover:border-[#444] rounded-[16px] clip-recorder-frame shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.08)] p-5 sm:p-6 w-[350px] sm:w-[540px] max-w-[calc(100vw-16px)] space-y-4 hidden">
+            
+            <!-- 1. Header Bar: + AUDIO_PLAYER // V1.0 • QUEUE [03] LIBRARY [//] -->
+            <div class="recorder-drag-handle flex items-center justify-between border-b border-[#1f1f1f] pb-3 font-mono text-[11px] text-[#777]">
+                <div class="flex items-center space-x-2 text-white">
+                    <span class="text-[#666] tracking-tighter select-none" title="Drag Player">⋮⋮</span>
+                    <span class="text-[#888] font-bold">+</span>
+                    <span class="font-bold tracking-widest text-[11px] text-white">AUDIO_PLAYER</span>
+                    <span class="text-[#555]">//</span>
+                    <span class="text-[#aaa] text-[10px]">V1.0</span>
+                </div>
+
+                <div class="flex items-center space-x-3 text-[10px]">
+                    <div class="flex items-center space-x-1 text-white cursor-pointer" data-no-drag="true" onclick="openOwnerVault()" title="View Queue">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        <span class="text-[#aaa]">QUEUE</span>
+                        <span id="player-queue-count" class="text-white font-bold">[03]</span>
+                    </div>
+
+                    <!-- LIBRARY [//] Button -> Direct Owner Audio Vault -->
+                    <button onclick="openOwnerVault()" class="text-[#888] hover:text-white transition-colors tracking-wider font-bold" title="Open Owner Audio Vault (Upload MP3 / Edit Art)">
+                        LIBRARY [//]
+                    </button>
+
+                    <!-- Minimize / Dock Toggle Button -->
+                    <button onclick="toggleRecorderViewMode('compact')" class="text-[#666] hover:text-white p-0.5 ml-1" title="Minimize Player">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Main Body: Framed Album Art + Title + Scrubber + Controls -->
+            <div class="flex items-start space-x-4 sm:space-x-5">
+                
+                <!-- Left: Square Album Art Box with 4 Corner Bracket Reticles (Owner Clickable to Edit Artwork) -->
+                <div id="recorder-cover-box" data-no-drag="true" onclick="openTrackArtworkEditor(currentTrackIndex)" title="Owner: Click to edit track artwork" class="group relative w-20 h-20 sm:w-24 sm:h-24 bg-black border border-[#222] hover:border-white flex-shrink-0 cursor-pointer overflow-hidden transition-colors">
+                    <img id="recorder-cover-img" src="./BHAVYA GROVER __ Fashion Designer _ Graphic Designer_files/default_cover.png" alt="Album Cover" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center font-mono text-[9px] text-white tracking-wider text-center px-1">
+                        EDIT ART
+                    </div>
+                    
+                    <!-- L-Bracket Reticle Ticks at 4 corners -->
+                    <div class="reticle-tl"></div>
+                    <div class="reticle-tr"></div>
+                    <div class="reticle-bl"></div>
+                    <div class="reticle-br"></div>
+                </div>
+
+                <!-- Right: Content Area -->
+                <div class="flex-1 min-w-0 space-y-2.5">
+                    
+                    <!-- Title & Artist Row with Right Actions -->
+                    <div class="flex items-start justify-between">
+                        <div class="min-w-0 pr-2">
+                            <div class="flex items-center space-x-1.5">
+                                <h4 id="recorder-title" class="font-heading font-black text-lg sm:text-xl text-white tracking-wider uppercase truncate">A Tear in Space (Airlock)(MP3 320K) 1</h4>
+                                <span class="text-white text-xs">↗</span>
+                            </div>
+                            <p id="recorder-artist" class="font-mono text-xs text-[#777] tracking-widest uppercase mt-0.5 truncate">Bhavya Grover</p>
+                        </div>
+
+                        <!-- Top Right Mini Actions: Heart, Queue, More/Vault -->
+                        <div class="flex items-center space-x-2.5 text-[#777]">
+                            <button onclick="toggleFavorite()" id="favorite-btn" class="hover:text-white transition-colors" title="Add to favorites">
+                                <span id="fav-icon" class="">♡</span>
+                            </button>
+                            <button onclick="openOwnerVault()" class="hover:text-white transition-colors" title="Playlist &amp; Uploads">
+                                <span>≡♫</span>
+                            </button>
+                            <button onclick="openOwnerVault()" class="hover:text-white transition-colors text-xs tracking-tighter" title="Owner Vault Settings">
+                                <span>•••</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Segmented Scrubber Row: // [||||||||||||||||||||||||||||] 00:00 / 04:10 -->
+                    <div class="space-y-1">
+                        <div class="flex items-center space-x-2 font-mono text-xs">
+                            <span class="text-[#555]">//</span>
+                            <div class="flex-1 segmented-track" id="segmented-scrubber" onclick="seekSegmentedAudio(event)"><div class="segment-tick is-active" data-index="0"></div><div class="segment-tick is-active" data-index="1"></div><div class="segment-tick is-active" data-index="2"></div><div class="segment-tick is-active" data-index="3"></div><div class="segment-tick is-active" data-index="4"></div><div class="segment-tick is-active" data-index="5"></div><div class="segment-tick is-active" data-index="6"></div><div class="segment-tick is-active" data-index="7"></div><div class="segment-tick is-active" data-index="8"></div><div class="segment-tick is-active" data-index="9"></div><div class="segment-tick is-active" data-index="10"></div><div class="segment-tick is-active" data-index="11"></div><div class="segment-tick is-active" data-index="12"></div><div class="segment-tick is-active" data-index="13"></div><div class="segment-tick is-active" data-index="14"></div><div class="segment-tick is-active" data-index="15"></div><div class="segment-tick is-active" data-index="16"></div><div class="segment-tick is-active" data-index="17"></div><div class="segment-tick is-active" data-index="18"></div><div class="segment-tick is-active" data-index="19"></div><div class="segment-tick is-active" data-index="20"></div><div class="segment-tick is-active" data-index="21"></div><div class="segment-tick is-active" data-index="22"></div><div class="segment-tick is-active" data-index="23"></div><div class="segment-tick is-active" data-index="24"></div><div class="segment-tick is-active" data-index="25"></div><div class="segment-tick is-active" data-index="26"></div><div class="segment-tick is-active" data-index="27"></div><div class="segment-tick is-active" data-index="28"></div><div class="segment-tick is-active" data-index="29"></div><div class="segment-tick is-active" data-index="30"></div><div class="segment-tick is-active" data-index="31"></div><div class="segment-tick is-active" data-index="32"></div><div class="segment-tick is-active" data-index="33"></div><div class="segment-tick is-active" data-index="34"></div><div class="segment-tick is-active" data-index="35"></div><div class="segment-tick is-active" data-index="36"></div><div class="segment-tick is-active" data-index="37"></div><div class="segment-tick is-active" data-index="38"></div><div class="segment-tick is-active" data-index="39"></div><div class="segment-tick is-active" data-index="40"></div><div class="segment-tick is-active" data-index="41"></div><div class="segment-tick is-active" data-index="42"></div><div class="segment-tick is-active" data-index="43"></div><div class="segment-tick is-active" data-index="44"></div><div class="segment-tick is-active" data-index="45"></div><div class="segment-tick is-active" data-index="46"></div><div class="segment-tick is-active" data-index="47"></div></div>
+                            <span id="recorder-time-display" class="text-[11px] text-[#888] font-mono flex-shrink-0">00:00 / 03:24</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Controls Row: Shuffle, Prev, Prominent Rectangular Play, Next, Repeat, Volume -->
+                    <div class="flex items-center justify-between pt-1">
+                        
+                        <!-- Main Transport Buttons Group -->
+                        <div class="flex items-center space-x-2">
+                            <!-- Shuffle Button -->
+                            <button onclick="toggleShuffle()" id="shuffle-btn" class="w-7 h-7 sm:w-8 sm:h-8 border border-[#222] bg-[#111] hover:border-white text-[#777] hover:text-white flex items-center justify-center transition-colors text-xs" title="Shuffle">
+                                🔀
+                            </button>
+
+                            <!-- Prev Track Button -->
+                            <button onclick="prevTrack()" class="w-7 h-7 sm:w-8 sm:h-8 border border-[#222] bg-[#111] hover:border-white text-white flex items-center justify-center transition-colors" title="Previous Track">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M11 19V5l-9 7 9 7zm1-14v14l9-7-9-7z"></path></svg>
+                            </button>
+
+                            <!-- Prominent Off-White Rectangular Play/Pause Button (Matches Image 2) -->
+                            <button onclick="togglePlayPause()" id="recorder-main-play-btn" class="w-14 sm:w-16 h-7 sm:h-8 bg-[#eaeaea] hover:bg-white text-black font-bold flex items-center justify-center transition-all shadow-md" title="Play / Pause">
+                                <svg id="rec-icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                                <svg id="rec-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                            </button>
+
+                            <!-- Next Track Button -->
+                            <button onclick="nextTrack()" class="w-7 h-7 sm:w-8 sm:h-8 border border-[#222] bg-[#111] hover:border-white text-white flex items-center justify-center transition-colors" title="Next Track">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M13 5v14l9-7-9-7zM2 5v14l9-7-9-7z"></path></svg>
+                            </button>
+
+                            <!-- Repeat / Loop Button -->
+                            <button onclick="toggleLoop()" id="loop-btn" class="w-7 h-7 sm:w-8 sm:h-8 border border-[#222] bg-[#111] hover:border-white text-[#777] hover:text-white flex items-center justify-center transition-colors text-xs" title="Repeat">
+                                🔁
+                            </button>
+                        </div>
+
+                        <!-- Right: Volume Section with Segmented Meter (Matches Image 2) -->
+                        <div class="flex items-center space-x-2 pl-2">
+                            <button onclick="toggleMute()" class="text-[#777] hover:text-white transition-colors" title="Mute/Unmute">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"></path>
+                                </svg>
+                            </button>
+                            <div class="vol-track hidden sm:flex" id="vol-segmented-track" onclick="setVolumeFromSegment(event)" title="Volume Level"><div class="vol-tick is-active" data-vol-index="0"></div><div class="vol-tick is-active" data-vol-index="1"></div><div class="vol-tick is-active" data-vol-index="2"></div><div class="vol-tick is-active" data-vol-index="3"></div><div class="vol-tick is-active" data-vol-index="4"></div><div class="vol-tick is-active" data-vol-index="5"></div><div class="vol-tick is-active" data-vol-index="6"></div><div class="vol-tick is-active" data-vol-index="7"></div><div class="vol-tick is-active" data-vol-index="8"></div><div class="vol-tick is-active" data-vol-index="9"></div><div class="vol-tick is-active" data-vol-index="10"></div><div class="vol-tick is-active" data-vol-index="11"></div><div class="vol-tick" data-vol-index="12"></div><div class="vol-tick" data-vol-index="13"></div></div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             B. COMPACT FLOATING BAR VIEW (IMAGE 2 BOTTOM-LEFT UNIT)
+             ========================================================= -->
+        <div id="recorder-compact-view" class="recorder-drag-handle relative bg-[#080808]/95 backdrop-blur-xl text-white border border-[#2c2c2c] hover:border-white rounded-[14px] clip-chamfer-sm shadow-[0_16px_40px_rgba(0,0,0,0.9)] p-2.5 sm:p-3 w-[290px] sm:w-[330px] flex items-center justify-between" onclick="handleCompactExpandClick()">
+            
+            <div class="flex items-center space-x-3 truncate pr-2">
+                <!-- Mini Album Art with Corner Reticles -->
+                <div class="relative w-10 h-10 bg-black flex-shrink-0 border border-[#222]">
+                    <img id="compact-cover-img" src="./BHAVYA GROVER __ Fashion Designer _ Graphic Designer_files/default_cover.png" alt="Cover" class="w-full h-full object-cover">
+                    <div class="reticle-tl"></div>
+                    <div class="reticle-tr"></div>
+                    <div class="reticle-bl"></div>
+                    <div class="reticle-br"></div>
+                </div>
+
+                <div class="truncate">
+                    <div id="compact-title" class="font-heading font-black text-xs text-white uppercase truncate tracking-wide">A Tear in Space (Airlock)(MP3 320K) 1</div>
+                    <div id="compact-artist" class="font-mono text-[10px] text-[#777] uppercase truncate">Bhavya Grover</div>
+                    <!-- Mini segmented bar -->
+                    <div class="flex items-center gap-[1.5px] mt-1" id="compact-segmented-bar"><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="0"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="1"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="2"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="3"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="4"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="5"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="6"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="7"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="8"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="9"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="10"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="11"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="12"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="13"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="14"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="15"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="16"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="17"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="18"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="19"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="20"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="21"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="22"></div><div class="w-[3px] h-[5px] bg-white transition-colors" data-compact-index="23"></div></div>
+                </div>
+            </div>
+
+            <!-- Mini Transport Controls -->
+            <div class="flex items-center space-x-1.5 flex-shrink-0" onclick="event.stopPropagation()">
+                <button onclick="prevTrack()" class="text-[#777] hover:text-white p-1">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M11 19V5l-9 7 9 7zm1-14v14l9-7-9-7z"></path></svg>
+                </button>
+                <button onclick="togglePlayPause()" class="w-7 h-6 bg-[#eaeaea] hover:bg-white text-black font-bold flex items-center justify-center rounded-sm">
+                    <svg id="compact-icon-play" class="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                    <svg id="compact-icon-pause" class="w-3 h-3 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                </button>
+                <button onclick="nextTrack()" class="text-[#777] hover:text-white p-1">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M13 5v14l9-7-9-7zM2 5v14l9-7-9-7z"></path></svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- =============================================================
+         OWNER AUTHENTICATION & PIN CHALLENGE MODAL
+         ============================================================= -->
+    <div id="owner-pin-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 transition-all hidden">
+        <div class="border border-white bg-cyber-card w-full max-w-md clip-chamfer p-6 sm:p-7 space-y-5 shadow-2xl relative">
+            <button onclick="closeOwnerPinModal()" class="absolute top-4 right-4 text-cyber-muted hover:text-white border border-cyber-borderLight p-1 clip-chamfer-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div>
+                <div class="font-mono text-xs text-cyber-muted tracking-widest">// SECURITY ACCESS GATE</div>
+                <h3 class="text-xl font-black text-white uppercase mt-1">OWNER AUDIO VAULT</h3>
+                <p class="text-xs text-cyber-muted mt-1 leading-relaxed">Enter your Owner Security PIN to upload MP3 files and manage the soundtrack.</p>
+            </div>
+
+            <form onsubmit="verifyOwnerPin(event)" class="space-y-4">
+                <div>
+                    <label class="block font-mono text-xs text-cyber-lightMuted mb-2">SECURITY PIN</label>
+                    <input type="password" id="owner-pin-input" placeholder="••••" maxlength="16" class="w-full bg-cyber-bg border border-cyber-borderLight focus:border-white px-4 py-2.5 font-mono text-center tracking-widest text-lg text-white outline-none clip-chamfer-sm">
+                    <div id="pin-error-msg" class="text-red-400 font-mono text-[11px] mt-1.5 hidden">INVALID PIN — ACCESS DENIED</div>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <span class="font-mono text-[10px] text-cyber-muted">Default PIN: 2026</span>
+                    <button type="submit" class="cyber-btn bg-white text-black font-bold font-mono text-xs px-5 py-2 clip-chamfer">
+                        VERIFY &amp; UNLOCK ↗
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =============================================================
+         OWNER AUDIO VAULT & MP3 UPLOAD MANAGER MODAL
+         ============================================================= -->
+    <div id="owner-vault-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4 transition-all">
+        <div class="border border-white bg-cyber-card w-full max-w-2xl clip-chamfer-lg p-6 sm:p-8 space-y-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            
+            <button onclick="closeOwnerVaultModal()" class="absolute top-4 right-4 text-cyber-muted hover:text-white border border-cyber-borderLight p-1.5 clip-chamfer-sm transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Vault Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-cyber-border pb-4">
+                <div>
+                    <div class="font-mono text-xs text-cyber-muted tracking-widest">// OWNER AUDIO VAULT</div>
+                    <h3 class="text-2xl font-black text-white uppercase mt-0.5">MANAGE &amp; UPLOAD MP3s</h3>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="border border-emerald-500/40 text-emerald-400 bg-emerald-950/20 font-mono text-[11px] px-2.5 py-1 clip-chamfer-sm">
+                        OWNER VERIFIED
+                    </span>
+                </div>
+            </div>
+
+            <!-- Upload Area Section -->
+            <div class="space-y-4">
+                <h4 class="font-mono text-xs text-white font-bold tracking-wider">// UPLOAD NEW AUDIO TRACK</h4>
+                
+                <div class="border-2 border-dashed border-cyber-borderLight hover:border-white p-6 clip-chamfer text-center space-y-3 transition-colors bg-cyber-bg/50">
+                    <input type="file" id="mp3-file-input" accept="audio/mp3,audio/mpeg,audio/wav,audio/m4a,audio/ogg" class="hidden" onchange="handleAudioFileSelect(event)">
+                    
+                    <div class="w-10 h-10 border border-cyber-borderLight rounded-full flex items-center justify-center mx-auto text-cyber-muted">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="font-sans text-sm text-white font-medium">Select your MP3 audio file</p>
+                        <p class="font-mono text-xs text-cyber-muted">Saved directly in your browser's persistent IndexedDB storage</p>
+                    </div>
+
+                    <button type="button" onclick="document.getElementById('mp3-file-input').click()" class="cyber-btn border border-white bg-white text-black font-bold font-mono text-xs px-5 py-2 clip-chamfer-sm">
+                        BROWSE FILE ↗
+                    </button>
+                    
+                    <div id="selected-file-label" class="font-mono text-xs text-emerald-400 font-bold pt-1 hidden"></div>
+                </div>
+
+                <!-- Track Metadata Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs pt-1">
+                    <div>
+                        <label class="block text-cyber-muted mb-1.5">TRACK TITLE</label>
+                        <input type="text" id="track-title-input" placeholder="e.g. Supercut" class="w-full bg-cyber-bg border border-cyber-borderLight focus:border-white px-3.5 py-2.5 text-white outline-none clip-chamfer-sm">
+                    </div>
+                    <div>
+                        <label class="block text-cyber-muted mb-1.5">ARTIST NAME</label>
+                        <input type="text" id="track-artist-input" placeholder="e.g. Lorde / Bhavya Grover" class="w-full bg-cyber-bg border border-cyber-borderLight focus:border-white px-3.5 py-2.5 text-white outline-none clip-chamfer-sm">
+                    </div>
+                </div>
+
+                <!-- Custom Album Art Cover Input -->
+                <div class="font-mono text-xs space-y-2">
+                    <label class="block text-cyber-muted">CUSTOM ALBUM ARTWORK (OPTIONAL)</label>
+                    <div class="flex items-center space-x-4">
+                        <div id="cover-preview-box" class="w-12 h-12 border border-cyber-border bg-slate-900 flex-shrink-0 relative">
+                            <img id="cover-preview-img" src="./BHAVYA GROVER __ Fashion Designer _ Graphic Designer_files/default_cover.png" alt="Preview" class="w-full h-full object-cover">
+                            <div class="reticle-tl"></div>
+                            <div class="reticle-tr"></div>
+                            <div class="reticle-bl"></div>
+                            <div class="reticle-br"></div>
+                        </div>
+                        <input type="file" id="cover-image-input" accept="image/*" class="hidden" onchange="handleCoverImageSelect(event)">
+                        <button type="button" onclick="document.getElementById('cover-image-input').click()" class="border border-cyber-borderLight text-cyber-lightMuted hover:text-white px-3 py-1.5 clip-chamfer-sm">
+                            UPLOAD COVER IMAGE
+                        </button>
+                        <button type="button" onclick="resetCoverToDefault()" class="text-cyber-muted hover:text-white text-[11px]">
+                            Use Default Art
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="commitTrackUpload()" class="cyber-btn w-full bg-white text-black font-bold font-mono text-xs py-3 clip-chamfer mt-2 shadow-lg">
+                    SAVE TO AUDIO VAULT &amp; PLAY NOW ↑
+                </button>
+            </div>
+
+            <!-- Existing Playlist in Vault -->
+            <div class="border-t border-cyber-border pt-6 space-y-3">
+                <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="text-white font-bold">// ACTIVE VAULT PLAYLIST</span>
+                    <span id="vault-tracks-count" class="text-cyber-muted">1 TRACK</span>
+                </div>
+
+                <div id="vault-playlist-list" class="space-y-2 font-mono text-xs">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Edit Existing Track Artwork & Metadata Panel (Shown when owner clicks EDIT ART) -->
+            <div id="track-edit-section" class="hidden border border-white bg-[#0d0d0d] p-4 sm:p-5 clip-chamfer space-y-4">
+                <div class="flex items-center justify-between border-b border-cyber-border pb-2.5 font-mono text-xs">
+                    <span class="text-emerald-400 font-bold">// EDIT TRACK ARTWORK &amp; METADATA</span>
+                    <button type="button" onclick="closeTrackEditSection()" class="text-cyber-muted hover:text-white">CLOSE ✕</button>
+                </div>
+
+                <input type="hidden" id="edit-track-index">
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 font-mono text-xs">
+                    <div class="w-20 h-20 border border-white bg-black flex-shrink-0 relative">
+                        <img id="edit-cover-preview-img" src="./BHAVYA GROVER __ Fashion Designer _ Graphic Designer_files/default_cover.png" alt="Edit Artwork" class="w-full h-full object-cover">
+                        <div class="reticle-tl"></div>
+                        <div class="reticle-tr"></div>
+                        <div class="reticle-bl"></div>
+                        <div class="reticle-br"></div>
+                    </div>
+
+                    <div class="space-y-2 flex-1">
+                        <input type="file" id="edit-cover-image-input" accept="image/*" class="hidden" onchange="handleEditCoverImageSelect(event)">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="document.getElementById('edit-cover-image-input').click()" class="cyber-btn border border-white bg-white text-black font-bold px-3.5 py-1.5 clip-chamfer-sm">
+                                CHANGE ARTWORK IMAGE ↑
+                            </button>
+                            <button type="button" onclick="resetEditCoverToDefault()" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-3 py-1.5 clip-chamfer-sm">
+                                RESET DEFAULT
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-cyber-muted">Updates cover artwork for this track persistently in your browser vault.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                    <div>
+                        <label class="block text-cyber-muted mb-1">TRACK TITLE</label>
+                        <input type="text" id="edit-track-title-input" class="w-full bg-cyber-bg border border-cyber-borderLight focus:border-white px-3 py-2 text-white outline-none clip-chamfer-sm">
+                    </div>
+                    <div>
+                        <label class="block text-cyber-muted mb-1">ARTIST NAME</label>
+                        <input type="text" id="edit-track-artist-input" class="w-full bg-cyber-bg border border-cyber-borderLight focus:border-white px-3 py-2 text-white outline-none clip-chamfer-sm">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 font-mono text-xs">
+                    <button type="button" onclick="closeTrackEditSection()" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-4 py-2 clip-chamfer-sm">CANCEL</button>
+                    <button type="button" onclick="saveTrackEdits()" class="cyber-btn bg-white text-black font-bold px-5 py-2 clip-chamfer-sm">SAVE ARTWORK &amp; INFO</button>
+                </div>
+            </div>
+
+            <!-- Vault Settings & Security -->
+            <div class="border-t border-cyber-border pt-5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-cyber-muted">
+                <button onclick="changeOwnerPinPrompt()" class="hover:text-white underline">
+                    Change Security PIN
+                </button>
+                <button onclick="lockOwnerVault()" class="border border-red-500/40 text-red-400 bg-red-950/20 px-3 py-1 clip-chamfer-sm hover:bg-red-900/40">
+                    Lock Vault &amp; Logout
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =============================================================
+         PROJECT DOSSIER INSPECTION MODAL
+         ============================================================= -->
+    <div id="modal-backdrop" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4 transition-all duration-200" onclick="if(event.target === this) closeModal()">
+        <div class="border border-white bg-cyber-card w-full max-w-2xl clip-chamfer-lg p-6 sm:p-8 space-y-6 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            
+            <button onclick="closeModal()" aria-label="Close dossier modal" class="absolute top-4 right-4 text-cyber-muted hover:text-white border border-cyber-borderLight p-1.5 clip-chamfer-sm transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="space-y-1">
+                <div id="modal-index" class="font-mono text-xs text-cyber-muted tracking-widest">// DOSSIER INSPECTION</div>
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-black text-white uppercase font-heading">PROJECT TITLE</h3>
+                <div id="modal-meta" class="font-mono text-xs text-cyber-lightMuted flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <div class="space-y-4 text-cyber-lightMuted font-sans text-sm sm:text-base leading-relaxed border-t border-b border-cyber-border py-4">
+                <p id="modal-description"></p>
+                <div class="space-y-2">
+                    <h4 class="font-mono text-xs text-white font-bold">// KEY DELIVERABLES &amp; TECHNIQUES</h4>
+                    <div id="modal-deliverables" class="font-mono text-xs text-cyber-muted space-y-1.5"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-xs pt-2">
+                <button onclick="closeModal()" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-5 py-2.5 clip-chamfer transition-colors">
+                    CLOSE DOSSIER
+                </button>
+                <a id="modal-link" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn bg-white text-black border border-white font-bold px-6 py-2.5 clip-chamfer flex items-center space-x-2">
+                    <span>LAUNCH FULL PROJECT</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================================
+         CENTRAL CONFIG, INDEXEDDB AUDIO VAULT & INTERACTIVE CONTROLLERS
+         ============================================================= -->
+    <script>
+        /* 
+           ===================================================================
+           SITE_CONFIG: Central Data Object (Matches Image 1 Exact Content)
+           ===================================================================
+        */
+        const SITE_CONFIG = {
+            designerName: "BHAVYA GROVER",
+            location: "Punjab, India",
+            defaultPlaylist: [
+                {
+                    id: "DEF_01",
+                    title: "Supercut",
+                    artist: "Lorde",
+                    src: "track.mp3",
+                    cover: "default_cover.png",
+                    isBuiltIn: true
+                }
+            ],
+            links: {
+                fashionBehance: "https://www.behance.net/gallery/258646985/Fashion-Portfolio",
+                graphicBehance: "https://www.behance.net/bvgr4",
+                photographyGallery: "gallery.html",
+                cvCanva: "https://canva.link/c3rvrtgjmzyql6q",
+                whatsapp: "https://wa.me/917009503506",
+                instagram: "https://www.instagram.com/bavera.archive/",
+                behanceProfile: "https://www.behance.net/bvgr4",
+                linkedin: "https://www.linkedin.com/in/bgvr4",
+                email: "bhavyagrov4u@yahoo.com",
+                phoneDisplay: "+91 70095 03506"
+            },
+            projects: [
+                {
+                    id: "01",
+                    headerTag: "01 // FASHION DESIGN",
+                    screeningBadge: "PRIMARY SCREENING",
+                    category: "FASHION",
+                    year: "2026",
+                    title: "FASHION PORTFOLIO",
+                    subtitle: "SELECTED WORK // FASHION DESIGN",
+                    shortDesc: "Selected multidisciplinary fashion portfolio, exploring bespoke and tailored menswear, contemporary street and casual silhouettes, and editorial lookbook directions informed by Indian cultural narratives, garment construction, and material experimentation.",
+                    fullDesc: "A couture exploration of protection, discipline, and impermanence through bespoke menswear structure and tactile fabric manipulation. Translates structural defense into garments through multi-layered pleating, Zardozi embellishment, and heavy cotton-wool blending.",
+                    deliverables: ["• Bespoke Menswear Pattern Drafting", "• Fabric Surface Manipulation & Zardozi", "• 2D Technical Flats & Tech Packs", "• Editorial Lookbook & Styling"],
+                    actionText: "OPEN PORTFOLIO ↗",
+                    externalUrl: "https://www.behance.net/gallery/258646985/Fashion-Portfolio"
+                },
+                {
+                    id: "02",
+                    headerTag: "02 // GRAPHIC DESIGN // PROJECT 01",
+                    screeningBadge: "BRAND IDENTITY & VISUAL COMMUNICATION",
+                    category: "GRAPHIC",
+                    year: "2026",
+                    title: "OLIVER BOUND",
+                    subtitle: "CONCEPTUAL PREMIUM LEATHER-GOODS BRAND",
+                    shortDesc: "Complete brand identity and visual system exploring craftsmanship, heritage, branding timeless design, and refined functionality—from concept, naming, logotype typography and color architecture to stationeries, canvas merchandise and packaging.",
+                    fullDesc: "Oliver Bound establishes a luxury leather-goods brand system balancing historical English saddle-making heritage with sharp contemporary typographic hierarchy. Features bespoke monogram marks, foil-stamped dielines, and e-commerce packaging.",
+                    deliverables: ["• Monogram Logotype & Brand Marks", "• Custom Box Dielines & Hangtag System", "• Stationery Print System (Emboss & Foil)", "• Lookbook Creative Art Direction"],
+                    actionText: "OPEN PROJECT ↗",
+                    externalUrl: "https://www.behance.net/bvgr4"
+                },
+                {
+                    id: "03",
+                    headerTag: "02 // GRAPHIC DESIGN // PROJECT 02",
+                    screeningBadge: "BRAND IDENTITY & VISUAL COMMUNICATION",
+                    category: "GRAPHIC",
+                    year: "2025",
+                    title: "HAVOK WORKS",
+                    subtitle: "GAMING BRAND IDENTITY & SOCIAL COMMERCE",
+                    shortDesc: "Gaming clan branding and digital commerce project spanning the development of a dark-mode visual identity, and its translation into a digital shopping experience across graphic language, typography, and punchy presentation.",
+                    fullDesc: "Built for a competitive esports organization and streetwear apparel line. Implements dark-mode high-contrast graphics, modular emblem geometry, motion identity guidelines, and an interactive merchandise showcase.",
+                    deliverables: ["• Clan Emblem & Modular Wordmark", "• Dark-Mode UI/UX Merchandise Wireframes", "• Social Launch Visual Assets", "• Apparel Heat-Transfer Dielines"],
+                    actionText: "OPEN PROJECT ↗",
+                    externalUrl: "https://www.behance.net/bvgr4"
+                },
+                {
+                    id: "04",
+                    headerTag: "03 // PHOTOGRAPHY",
+                    screeningBadge: "PERSONAL PRACTICE",
+                    category: "PHOTOGRAPHY",
+                    year: "2025",
+                    title: "PHOTOGRAPHY",
+                    subtitle: "PERSONAL PRACTICE // LIGHT, COMPOSITION & VISUAL EXPLORATION",
+                    shortDesc: "An ongoing personal repository of photography, focusing on reactive natural light, tactile forms, and visual storytelling. Driven by an interest in documenting textures, garment details, architecture, and everyday visual experiences.",
+                    fullDesc: "Shot primarily on DSLR and 35mm formats exploring harsh midday sun, shadow silhouettes, brutalist concrete forms, and candid garment drape documentation across northern Indian cities.",
+                    deliverables: ["• 35mm & DSLR High-Contrast Photography", "• Natural Light Exposure Studies", "• Architectural Form Studies", "• Lookbook Editorial Color Grading"],
+                    actionText: "OPEN GALLERY ↗",
+                    externalUrl: "gallery.html"
+                }
+            ]
+        };
+
+        /* 
+           ===================================================================
+           INDEXEDDB AUDIO VAULT: PERSISTENT LOCAL MP3 & ARTWORK STORAGE
+           ===================================================================
+        */
+        const DB_NAME = 'BhavyaCyberdeckAudioDB_v3';
+        const DB_VERSION = 2;
+        const STORE_NAME = 'custom_tracks';
+        const OVERRIDES_STORE = 'track_overrides';
+
+        function openAudioVaultDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, DB_VERSION);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                    }
+                    if (!db.objectStoreNames.contains(OVERRIDES_STORE)) {
+                        db.createObjectStore(OVERRIDES_STORE, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveTrackToVault(trackObj) {
+            const db = await openAudioVaultDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                store.put(trackObj);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getAllVaultTracks() {
+            try {
+                const db = await openAudioVaultDB();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(STORE_NAME, 'readonly');
+                    const store = tx.objectStore(STORE_NAME);
+                    const req = store.getAll();
+                    req.onsuccess = () => resolve(req.result || []);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (err) {
+                return [];
+            }
+        }
+
+        async function saveTrackOverride(overrideObj) {
+            const db = await openAudioVaultDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(OVERRIDES_STORE, 'readwrite');
+                const store = tx.objectStore(OVERRIDES_STORE);
+                store.put(overrideObj);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getAllTrackOverrides() {
+            try {
+                const db = await openAudioVaultDB();
+                if (!db.objectStoreNames.contains(OVERRIDES_STORE)) return [];
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(OVERRIDES_STORE, 'readonly');
+                    const store = tx.objectStore(OVERRIDES_STORE);
+                    const req = store.getAll();
+                    req.onsuccess = () => resolve(req.result || []);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (err) {
+                return [];
+            }
+        }
+
+        async function deleteTrackFromVault(id) {
+            const db = await openAudioVaultDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                store.delete(id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        /* 
+           ===================================================================
+           CYBERDECK AUDIO RECORDER & PLAYER ENGINE (IMAGE 2)
+           ===================================================================
+        */
+        const audio = document.getElementById('audio-engine');
+        let playlist = [...SITE_CONFIG.defaultPlaylist];
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let isMuted = false;
+        let isLooping = false;
+        let isShuffle = false;
+        let isFavorited = false;
+        let viewMode = 'expanded'; // 'expanded' | 'compact'
+        const TOTAL_SEGMENTS = 48;
+        const TOTAL_VOL_SEGMENTS = 14;
+        let currentVolume = 0.85;
+
+        // Build Segmented UI Bars
+        function buildSegmentedBars() {
+            const track = document.getElementById('segmented-scrubber');
+            track.innerHTML = '';
+            for (let i = 0; i < TOTAL_SEGMENTS; i++) {
+                const tick = document.createElement('div');
+                tick.className = 'segment-tick';
+                tick.dataset.index = i;
+                track.appendChild(tick);
+            }
+
+            const compactBar = document.getElementById('compact-segmented-bar');
+            compactBar.innerHTML = '';
+            for (let i = 0; i < 24; i++) {
+                const tick = document.createElement('div');
+                tick.className = 'w-[3px] h-[5px] bg-[#222] transition-colors';
+                tick.dataset.compactIndex = i;
+                compactBar.appendChild(tick);
+            }
+
+            const volTrack = document.getElementById('vol-segmented-track');
+            volTrack.innerHTML = '';
+            for (let i = 0; i < TOTAL_VOL_SEGMENTS; i++) {
+                const tick = document.createElement('div');
+                tick.className = 'vol-tick';
+                tick.dataset.volIndex = i;
+                volTrack.appendChild(tick);
+            }
+            updateVolumeUI();
+        }
+
+        async function initAudioEngine() {
+            buildSegmentedBars();
+
+            // Load stored tracks & built-in metadata/artwork overrides from IndexedDB
+            const [stored, overrides] = await Promise.all([
+                getAllVaultTracks(),
+                getAllTrackOverrides()
+            ]);
+
+            const overrideMap = new Map((overrides || []).map(o => [o.id, o]));
+            const defaultsWithOverrides = SITE_CONFIG.defaultPlaylist.map(t => {
+                const ov = overrideMap.get(t.id);
+                return ov ? { ...t, title: ov.title || t.title, artist: ov.artist || t.artist, cover: ov.cover || t.cover } : { ...t };
+            });
+
+            if (stored && stored.length > 0) {
+                stored.forEach(t => {
+                    if (t.audioBlob) t.src = URL.createObjectURL(t.audioBlob);
+                });
+                playlist = [...stored, ...defaultsWithOverrides];
+            } else {
+                playlist = [...defaultsWithOverrides];
+            }
+
+            document.getElementById('player-queue-count').textContent = `[${playlist.length < 10 ? '0' : ''}${playlist.length}]`;
+            loadTrack(0);
+
+            audio.volume = currentVolume;
+            audio.addEventListener('timeupdate', updatePlaybackProgress);
+            audio.addEventListener('ended', onTrackEnded);
+            audio.addEventListener('loadedmetadata', updateTimeDisplay);
+            audio.addEventListener('play', () => setPlayingUI(true));
+            audio.addEventListener('pause', () => setPlayingUI(false));
+        }
+
+        function loadTrack(index) {
+            if (index < 0 || index >= playlist.length) return;
+            currentTrackIndex = index;
+            const track = playlist[currentTrackIndex];
+
+            audio.src = track.src;
+
+            // Update Expanded View
+            document.getElementById('recorder-title').textContent = track.title || "SUPERCUT";
+            document.getElementById('recorder-artist').textContent = track.artist || "LORDE";
+            document.getElementById('recorder-cover-img').src = track.cover || "default_cover.png";
+
+            // Update Compact View
+            document.getElementById('compact-title').textContent = track.title || "SUPERCUT";
+            document.getElementById('compact-artist').textContent = track.artist || "LORDE";
+            document.getElementById('compact-cover-img').src = track.cover || "default_cover.png";
+        }
+
+        function togglePlayPause() {
+            audioFeedback.init();
+            if (audio.paused) {
+                const promise = audio.play();
+                if (promise !== undefined) {
+                    promise.then(() => {
+                        setPlayingUI(true);
+                    }).catch(err => {
+                        console.warn("Audio play prevented:", err);
+                    });
+                }
+            } else {
+                audio.pause();
+                setPlayingUI(false);
+            }
+        }
+
+        function setPlayingUI(playing) {
+            isPlaying = playing;
+            const recPlay = document.getElementById('rec-icon-play');
+            const recPause = document.getElementById('rec-icon-pause');
+            const compPlay = document.getElementById('compact-icon-play');
+            const compPause = document.getElementById('compact-icon-pause');
+            const navInd = document.getElementById('nav-audio-indicator');
+            const navText = document.getElementById('nav-audio-text');
+
+            if (playing) {
+                recPlay.classList.add('hidden');
+                recPause.classList.remove('hidden');
+                compPlay.classList.add('hidden');
+                compPause.classList.remove('hidden');
+                navInd.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+                navText.textContent = 'AUDIO: ON';
+            } else {
+                recPlay.classList.remove('hidden');
+                recPause.classList.add('hidden');
+                compPlay.classList.remove('hidden');
+                compPause.classList.add('hidden');
+                navInd.className = 'w-1.5 h-1.5 rounded-full bg-cyber-muted';
+                navText.textContent = 'AUDIO: OFF';
+            }
+        }
+
+        function prevTrack() {
+            audioFeedback.playTick();
+            if (audio.currentTime > 3) {
+                audio.currentTime = 0;
+            } else {
+                currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+                loadTrack(currentTrackIndex);
+                if (isPlaying) audio.play();
+            }
+        }
+
+        function nextTrack() {
+            audioFeedback.playTick();
+            if (isShuffle) {
+                currentTrackIndex = Math.floor(Math.random() * playlist.length);
+            } else {
+                currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+            }
+            loadTrack(currentTrackIndex);
+            if (isPlaying) audio.play();
+        }
+
+        function onTrackEnded() {
+            if (isLooping) {
+                audio.currentTime = 0;
+                audio.play();
+            } else {
+                nextTrack();
+            }
+        }
+
+        function toggleShuffle() {
+            isShuffle = !isShuffle;
+            const btn = document.getElementById('shuffle-btn');
+            if (isShuffle) {
+                btn.className = 'w-7 h-7 sm:w-8 sm:h-8 border border-white bg-white text-black flex items-center justify-center transition-colors text-xs font-bold';
+            } else {
+                btn.className = 'w-7 h-7 sm:w-8 sm:h-8 border border-[#222] bg-[#111] hover:border-white text-[#777] hover:text-white flex items-center justify-center transition-colors text-xs';
+            }
+        }
+
+        function toggleLoop() {
+            isLooping = !isLooping;
+            const btn = document.getElementById('loop-btn');
+            if (isLooping) {
+                btn.className = 'w-7 h-7 sm:w-8 sm:h-8 border border-white bg-white text-black flex items-center justify-center transition-colors text-xs font-bold';
+            } else {
+                btn.className = 'w-7 h-7 sm:w-8 sm:h-8 border border-[#222] bg-[#111] hover:border-white text-[#777] hover:text-white flex items-center justify-center transition-colors text-xs';
+            }
+        }
+
+        function toggleFavorite() {
+            isFavorited = !isFavorited;
+            const icon = document.getElementById('fav-icon');
+            if (isFavorited) {
+                icon.textContent = '♥';
+                icon.className = 'text-red-500';
+                showToast("SAVED TO FAVORITES");
+            } else {
+                icon.textContent = '♡';
+                icon.className = '';
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            audio.muted = isMuted;
+            updateVolumeUI();
+        }
+
+        function setVolumeFromSegment(e) {
+            const track = document.getElementById('vol-segmented-track');
+            const rect = track.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const fraction = Math.max(0, Math.min(1, clickX / rect.width));
+            currentVolume = fraction;
+            audio.volume = currentVolume;
+            isMuted = false;
+            audio.muted = false;
+            updateVolumeUI();
+        }
+
+        function updateVolumeUI() {
+            const ticks = document.querySelectorAll('.vol-tick');
+            const activeCount = isMuted ? 0 : Math.round(currentVolume * TOTAL_VOL_SEGMENTS);
+            ticks.forEach((tick, i) => {
+                if (i < activeCount) {
+                    tick.classList.add('is-active');
+                } else {
+                    tick.classList.remove('is-active');
+                }
+            });
+        }
+
+        function updatePlaybackProgress() {
+            if (!audio.duration) return;
+            const fraction = audio.currentTime / audio.duration;
+            const activeSegments = Math.round(fraction * TOTAL_SEGMENTS);
+
+            // Update Expanded Scrubber
+            const ticks = document.querySelectorAll('.segment-tick');
+            ticks.forEach((tick, i) => {
+                if (i < activeSegments) {
+                    tick.classList.add('is-active');
+                } else {
+                    tick.classList.remove('is-active');
+                }
+            });
+
+            // Update Compact Scrubber
+            const compTicks = document.querySelectorAll('#compact-segmented-bar div');
+            const activeComp = Math.round(fraction * 24);
+            compTicks.forEach((tick, i) => {
+                if (i < activeComp) {
+                    tick.className = 'w-[3px] h-[5px] bg-white transition-colors';
+                } else {
+                    tick.className = 'w-[3px] h-[5px] bg-[#222] transition-colors';
+                }
+            });
+
+            updateTimeDisplay();
+        }
+
+        function seekSegmentedAudio(e) {
+            const track = document.getElementById('segmented-scrubber');
+            const rect = track.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const fraction = Math.max(0, Math.min(1, clickX / rect.width));
+            if (audio.duration) {
+                audio.currentTime = fraction * audio.duration;
+            }
+        }
+
+        function formatClock(seconds) {
+            if (isNaN(seconds) || !isFinite(seconds)) return "00:00";
+            const m = Math.floor(seconds / 60);
+            const s = Math.floor(seconds % 60);
+            return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function updateTimeDisplay() {
+            const cur = formatClock(audio.currentTime);
+            const dur = formatClock(audio.duration);
+            document.getElementById('recorder-time-display').textContent = `${cur} / ${dur}`;
+        }
+
+        // View Mode Switcher: 'expanded' | 'compact'
+        let recorderSuppressExpandClick = false;
+
+        function handleCompactExpandClick() {
+            if (recorderSuppressExpandClick) {
+                recorderSuppressExpandClick = false;
+                return;
+            }
+            toggleRecorderViewMode('expanded');
+        }
+
+        function toggleRecorderViewMode(mode) {
+            viewMode = mode;
+            const exp = document.getElementById('recorder-expanded-view');
+            const comp = document.getElementById('recorder-compact-view');
+
+            if (mode === 'compact') {
+                exp.classList.add('hidden');
+                comp.classList.remove('hidden');
+            } else {
+                comp.classList.add('hidden');
+                exp.classList.remove('hidden');
+            }
+            requestAnimationFrame(clampRecorderPosition);
+        }
+
+        /* 
+           ===================================================================
+           DRAGGABLE RECORDER ENGINE (MOUSE & TOUCH POINTER EVENTS)
+           ===================================================================
+        */
+        const RECORDER_POS_KEY = 'cyber_player_pos_v1';
+
+        function applyRecorderPosition(left, top) {
+            const widget = document.getElementById('audio-recorder-widget');
+            if (!widget) return;
+            const rect = widget.getBoundingClientRect();
+            const margin = 8;
+            const maxLeft = Math.max(margin, window.innerWidth - rect.width - margin);
+            const maxTop = Math.max(margin, window.innerHeight - rect.height - margin);
+            const clampedLeft = Math.min(Math.max(margin, left), maxLeft);
+            const clampedTop = Math.min(Math.max(margin, top), maxTop);
+
+            widget.style.bottom = 'auto';
+            widget.style.right = 'auto';
+            widget.style.left = `${Math.round(clampedLeft)}px`;
+            widget.style.top = `${Math.round(clampedTop)}px`;
+            return { left: Math.round(clampedLeft), top: Math.round(clampedTop) };
+        }
+
+        function clampRecorderPosition() {
+            const widget = document.getElementById('audio-recorder-widget');
+            if (!widget || !widget.style.left) return;
+            const rect = widget.getBoundingClientRect();
+            const pos = applyRecorderPosition(rect.left, rect.top);
+            if (pos) localStorage.setItem(RECORDER_POS_KEY, JSON.stringify(pos));
+        }
+
+        function initDraggableRecorder() {
+            const widget = document.getElementById('audio-recorder-widget');
+            if (!widget) return;
+
+            try {
+                const saved = JSON.parse(localStorage.getItem(RECORDER_POS_KEY) || 'null');
+                if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+                    applyRecorderPosition(saved.left, saved.top);
+                }
+            } catch (e) {}
+
+            let dragging = false;
+            let moved = false;
+            let startX = 0;
+            let startY = 0;
+            let originLeft = 0;
+            let originTop = 0;
+
+            widget.addEventListener('pointerdown', (e) => {
+                if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+                if (e.target.closest('button, a, input, select, textarea, #segmented-scrubber, #vol-segmented-track, [data-no-drag="true"]')) {
+                    return;
+                }
+
+                const rect = widget.getBoundingClientRect();
+                dragging = true;
+                moved = false;
+                startX = e.clientX;
+                startY = e.clientY;
+                originLeft = rect.left;
+                originTop = rect.top;
+                widget.classList.add('recorder-dragging');
+                if (widget.setPointerCapture && e.pointerId !== undefined) {
+                    try { widget.setPointerCapture(e.pointerId); } catch (err) {}
+                }
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (!moved && Math.hypot(dx, dy) > 5) {
+                    moved = true;
+                }
+                if (moved) {
+                    applyRecorderPosition(originLeft + dx, originTop + dy);
+                }
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (!dragging) return;
+                dragging = false;
+                widget.classList.remove('recorder-dragging');
+                if (moved) {
+                    recorderSuppressExpandClick = true;
+                    setTimeout(() => { recorderSuppressExpandClick = false; }, 60);
+                    clampRecorderPosition();
+                }
+            });
+
+            window.addEventListener('resize', clampRecorderPosition);
+        }
+
+        /* 
+           ===================================================================
+           OWNER AUTHENTICATION, VAULT UPLOAD & ARTWORK EDITOR
+           ===================================================================
+        */
+        const DEFAULT_OWNER_PIN = "2026";
+        let uploadedAudioBlob = null;
+        let uploadedCoverDataUrl = "default_cover.png";
+        let editCoverDataUrl = "default_cover.png";
+        let pendingTrackEditIndex = null;
+
+        function getOwnerPIN() {
+            return localStorage.getItem('portfolio_owner_pin') || DEFAULT_OWNER_PIN;
+        }
+
+        function isOwnerAuthenticated() {
+            return sessionStorage.getItem('owner_auth_session') === 'true';
+        }
+
+        function openOwnerVault() {
+            audioFeedback.playPluck();
+            pendingTrackEditIndex = null;
+            if (isOwnerAuthenticated()) {
+                showOwnerVaultModal();
+            } else {
+                showOwnerPinModal();
+            }
+        }
+
+        function openTrackArtworkEditor(index) {
+            audioFeedback.playPluck();
+            pendingTrackEditIndex = index;
+            if (isOwnerAuthenticated()) {
+                showOwnerVaultModal();
+            } else {
+                showOwnerPinModal();
+            }
+        }
+
+        function showOwnerPinModal() {
+            const modal = document.getElementById('owner-pin-modal');
+            document.getElementById('owner-pin-input').value = '';
+            document.getElementById('pin-error-msg').classList.add('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => document.getElementById('owner-pin-input').focus(), 100);
+        }
+
+        function closeOwnerPinModal() {
+            document.getElementById('owner-pin-modal').classList.add('hidden');
+        }
+
+        function verifyOwnerPin(e) {
+            e.preventDefault();
+            const input = document.getElementById('owner-pin-input').value.trim();
+            const correctPin = getOwnerPIN();
+
+            if (input === correctPin) {
+                sessionStorage.setItem('owner_auth_session', 'true');
+                closeOwnerPinModal();
+                showOwnerVaultModal();
+                showToast("OWNER ACCESS GRANTED");
+            } else {
+                document.getElementById('pin-error-msg').classList.remove('hidden');
+                audioFeedback.playTick();
+            }
+        }
+
+        function showOwnerVaultModal() {
+            renderVaultPlaylist();
+            closeTrackEditSection();
+            document.getElementById('owner-vault-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            if (pendingTrackEditIndex !== null && playlist[pendingTrackEditIndex]) {
+                startEditingTrack(pendingTrackEditIndex);
+                pendingTrackEditIndex = null;
+            }
+        }
+
+        function closeOwnerVaultModal() {
+            document.getElementById('owner-vault-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function lockOwnerVault() {
+            sessionStorage.removeItem('owner_auth_session');
+            closeOwnerVaultModal();
+            showToast("VAULT LOCKED: LOGGED OUT");
+        }
+
+        function changeOwnerPinPrompt() {
+            const newPin = prompt("Enter new Owner Security PIN (minimum 4 characters):");
+            if (newPin && newPin.length >= 4) {
+                localStorage.setItem('portfolio_owner_pin', newPin);
+                showToast("SECURITY PIN UPDATED");
+            } else if (newPin !== null) {
+                alert("PIN must be at least 4 characters.");
+            }
+        }
+
+        function handleAudioFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            uploadedAudioBlob = file;
+            const label = document.getElementById('selected-file-label');
+            label.textContent = `SELECTED: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+            label.classList.remove('hidden');
+
+            const titleInput = document.getElementById('track-title-input');
+            if (!titleInput.value.trim()) {
+                const cleanName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " ");
+                titleInput.value = cleanName;
+            }
+
+            const artistInput = document.getElementById('track-artist-input');
+            if (!artistInput.value.trim()) {
+                artistInput.value = "Bhavya Grover";
+            }
+        }
+
+        function handleCoverImageSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                uploadedCoverDataUrl = event.target.result;
+                document.getElementById('cover-preview-img').src = uploadedCoverDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetCoverToDefault() {
+            uploadedCoverDataUrl = "default_cover.png";
+            document.getElementById('cover-preview-img').src = "default_cover.png";
+        }
+
+        async function commitTrackUpload() {
+            if (!uploadedAudioBlob) {
+                alert("Please select an MP3 file first.");
+                return;
+            }
+
+            const title = document.getElementById('track-title-input').value.trim() || "Custom Track";
+            const artist = document.getElementById('track-artist-input').value.trim() || "Bhavya Grover";
+
+            const newTrack = {
+                id: "USR_" + Date.now(),
+                title: title,
+                artist: artist,
+                audioBlob: uploadedAudioBlob,
+                cover: uploadedCoverDataUrl,
+                uploadedAt: new Date().toISOString(),
+                isBuiltIn: false
+            };
+
+            await saveTrackToVault(newTrack);
+
+            newTrack.src = URL.createObjectURL(uploadedAudioBlob);
+            playlist.unshift(newTrack);
+
+            uploadedAudioBlob = null;
+            document.getElementById('mp3-file-input').value = '';
+            document.getElementById('track-title-input').value = '';
+            document.getElementById('selected-file-label').classList.add('hidden');
+            resetCoverToDefault();
+
+            renderVaultPlaylist();
+            document.getElementById('player-queue-count').textContent = `[${playlist.length < 10 ? '0' : ''}${playlist.length}]`;
+            loadTrack(0);
+            audio.play();
+
+            showToast(`ADDED: ${title.toUpperCase()}`);
+            closeOwnerVaultModal();
+        }
+
+        async function renderVaultPlaylist() {
+            const container = document.getElementById('vault-playlist-list');
+            container.innerHTML = '';
+
+            const countEl = document.getElementById('vault-tracks-count');
+            countEl.textContent = `${playlist.length} TRACK${playlist.length === 1 ? '' : 'S'}`;
+
+            playlist.forEach((track, idx) => {
+                const item = document.createElement('div');
+                item.className = `flex items-center justify-between p-3 border clip-chamfer-sm ${idx === currentTrackIndex ? 'border-white bg-[#141414]' : 'border-cyber-border bg-[#0d0d0d]'}`;
+                
+                item.innerHTML = `
+                    <div class="flex items-center space-x-3 truncate pr-2">
+                        <img src="${track.cover || 'default_cover.png'}" class="w-8 h-8 object-cover border border-cyber-border">
+                        <div class="truncate">
+                            <div class="font-bold text-white truncate ${idx === currentTrackIndex ? 'text-emerald-400' : ''}">${track.title}</div>
+                            <div class="text-[10px] text-cyber-muted truncate">${track.artist} ${track.isBuiltIn ? '• [DEFAULT]' : '• [OWNER UPLOADED]'}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 flex-shrink-0">
+                        <button onclick="startEditingTrack(${idx})" class="border border-cyber-borderLight hover:border-white px-2.5 py-1 text-[11px] text-cyber-lightMuted hover:text-white clip-chamfer-sm">
+                            EDIT ART
+                        </button>
+                        <button onclick="playTrackFromVault(${idx})" class="border border-cyber-borderLight hover:border-white px-2.5 py-1 text-[11px] text-white clip-chamfer-sm">
+                            ${idx === currentTrackIndex && isPlaying ? 'PLAYING' : 'PLAY'}
+                        </button>
+                        ${!track.isBuiltIn ? `
+                            <button onclick="removeTrackFromVault('${track.id}')" class="text-red-400 hover:text-red-300 p-1" title="Delete Track">
+                                ✕
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function startEditingTrack(index) {
+            const track = playlist[index];
+            if (!track) return;
+
+            document.getElementById('edit-track-index').value = index;
+            document.getElementById('edit-track-title-input').value = track.title || '';
+            document.getElementById('edit-track-artist-input').value = track.artist || '';
+            editCoverDataUrl = track.cover || 'default_cover.png';
+            document.getElementById('edit-cover-preview-img').src = editCoverDataUrl;
+            document.getElementById('edit-cover-image-input').value = '';
+
+            const panel = document.getElementById('track-edit-section');
+            panel.classList.remove('hidden');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeTrackEditSection() {
+            const panel = document.getElementById('track-edit-section');
+            if (panel) panel.classList.add('hidden');
+        }
+
+        function handleEditCoverImageSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                editCoverDataUrl = event.target.result;
+                document.getElementById('edit-cover-preview-img').src = editCoverDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetEditCoverToDefault() {
+            editCoverDataUrl = 'default_cover.png';
+            document.getElementById('edit-cover-preview-img').src = 'default_cover.png';
+        }
+
+        async function saveTrackEdits() {
+            const index = parseInt(document.getElementById('edit-track-index').value, 10);
+            const track = playlist[index];
+            if (!track) return;
+
+            const newTitle = document.getElementById('edit-track-title-input').value.trim() || track.title;
+            const newArtist = document.getElementById('edit-track-artist-input').value.trim() || track.artist;
+
+            track.title = newTitle;
+            track.artist = newArtist;
+            track.cover = editCoverDataUrl;
+
+            if (track.isBuiltIn) {
+                await saveTrackOverride({
+                    id: track.id,
+                    title: newTitle,
+                    artist: newArtist,
+                    cover: editCoverDataUrl
+                });
+            } else {
+                const { src, ...persistObj } = track;
+                await saveTrackToVault(persistObj);
+            }
+
+            if (index === currentTrackIndex) {
+                document.getElementById('recorder-title').textContent = track.title;
+                document.getElementById('recorder-artist').textContent = track.artist;
+                document.getElementById('recorder-cover-img').src = track.cover;
+                document.getElementById('compact-title').textContent = track.title;
+                document.getElementById('compact-artist').textContent = track.artist;
+                document.getElementById('compact-cover-img').src = track.cover;
+            }
+
+            renderVaultPlaylist();
+            closeTrackEditSection();
+            showToast('TRACK ARTWORK & INFO UPDATED');
+        }
+
+        function playTrackFromVault(index) {
+            loadTrack(index);
+            audio.play();
+            renderVaultPlaylist();
+            closeOwnerVaultModal();
+        }
+
+        async function removeTrackFromVault(trackId) {
+            if (confirm("Delete this audio track from your vault?")) {
+                await deleteTrackFromVault(trackId);
+                playlist = playlist.filter(t => t.id !== trackId);
+                if (playlist.length === 0) {
+                    playlist = [...SITE_CONFIG.defaultPlaylist];
+                }
+                document.getElementById('player-queue-count').textContent = `[${playlist.length < 10 ? '0' : ''}${playlist.length}]`;
+                loadTrack(0);
+                renderVaultPlaylist();
+                showToast("TRACK REMOVED FROM VAULT");
+            }
+        }
+
+        /* 
+           ===================================================================
+           UI & PORTFOLIO ENGINE (RENDERING IMAGE 1 ARCHITECTURE)
+           ===================================================================
+        */
+        function initLinks() {
+            document.getElementById('nav-cv-btn').href = SITE_CONFIG.links.cvCanva;
+            document.getElementById('mobile-cv-btn').href = SITE_CONFIG.links.cvCanva;
+            document.getElementById('hero-cv-btn').href = SITE_CONFIG.links.cvCanva;
+            document.getElementById('dossier-cv-btn').href = SITE_CONFIG.links.cvCanva;
+
+            document.getElementById('quick-01').href = SITE_CONFIG.links.fashionBehance;
+            document.getElementById('quick-02').href = SITE_CONFIG.links.graphicBehance;
+            document.getElementById('quick-03').href = SITE_CONFIG.links.photographyGallery;
+            document.getElementById('quick-04').href = SITE_CONFIG.links.cvCanva;
+        }
+
+        function renderProjects(filter = 'ALL') {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'ALL' 
+                ? SITE_CONFIG.projects 
+                : SITE_CONFIG.projects.filter(p => p.category === filter);
+
+            filtered.forEach(p => {
+                const isLocalPage = p.externalUrl && !p.externalUrl.startsWith('http');
+                const targetAttrs = isLocalPage ? '' : 'target="_blank" rel="noopener"';
+                const card = document.createElement('div');
+                card.className = "border border-cyber-border bg-cyber-card p-6 sm:p-7 clip-chamfer flex flex-col justify-between space-y-6 group hover:border-white transition-all";
+                
+                card.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-[11px] text-cyber-muted border-b border-cyber-border pb-3">
+                            <span class="text-white font-medium">${p.headerTag}</span>
+                            <span class="text-cyber-muted text-[10px] uppercase">${p.screeningBadge}</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-black text-white group-hover:text-white uppercase font-heading tracking-tight">${p.title}</h3>
+                            <div class="font-mono text-xs text-cyber-lightMuted mt-1">${p.subtitle}</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-cyber-muted font-sans leading-relaxed">${p.shortDesc}</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 font-mono text-xs pt-4 border-t border-cyber-border/60">
+                        <button onclick="openModal('${p.id}')" class="border border-cyber-borderLight text-cyber-muted hover:text-white hover:border-white px-3.5 py-2 clip-chamfer-sm transition-all text-left">
+                            INSPECT DOSSIER
+                        </button>
+                        <a href="${p.externalUrl}" ${targetAttrs} onclick="audioFeedback.playPluck()" class="cyber-btn bg-white text-black border border-white font-bold px-4 sm:px-5 py-2 clip-chamfer-sm flex items-center space-x-1.5 shadow-sm">
+                            <span>${p.actionText}</span>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProjects(cat) {
+            audioFeedback.playPluck();
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === cat) {
+                    btn.className = "filter-btn active border border-white bg-white text-black px-3.5 py-1.5 clip-chamfer-sm font-bold transition-all";
+                } else {
+                    btn.className = "filter-btn border border-cyber-borderLight bg-cyber-card text-cyber-muted hover:text-white px-3.5 py-1.5 clip-chamfer-sm transition-all";
+                }
+            });
+            renderProjects(cat);
+        }
+
+        function renderContactCards() {
+            const container = document.getElementById('contact-grid');
+            const contacts = [
+                {
+                    num: "01",
+                    title: "WHATSAPP / PHONE",
+                    val: SITE_CONFIG.links.phoneDisplay,
+                    actionText: "CHAT ↗",
+                    actionUrl: SITE_CONFIG.links.whatsapp,
+                    copyVal: SITE_CONFIG.links.phoneDisplay
+                },
+                {
+                    num: "02",
+                    title: "DIRECT EMAIL",
+                    val: SITE_CONFIG.links.email,
+                    actionText: "MAIL ↗",
+                    actionUrl: `mailto:${SITE_CONFIG.links.email}`,
+                    copyVal: SITE_CONFIG.links.email
+                },
+                {
+                    num: "03",
+                    title: "INSTAGRAM ARCHIVE",
+                    val: "@BAVERA.archive",
+                    actionText: "OPEN ↗",
+                    actionUrl: SITE_CONFIG.links.instagram,
+                    copyVal: SITE_CONFIG.links.instagram
+                },
+                {
+                    num: "04",
+                    title: "BEHANCE PROFILE",
+                    val: "behance.net/bvgr4",
+                    actionText: "OPEN ↗",
+                    actionUrl: SITE_CONFIG.links.behanceProfile,
+                    copyVal: SITE_CONFIG.links.behanceProfile
+                },
+                {
+                    num: "05",
+                    title: "LINKEDIN NETWORK",
+                    val: "linkedin.com/in/bgvr4",
+                    actionText: "OPEN ↗",
+                    actionUrl: SITE_CONFIG.links.linkedin,
+                    copyVal: SITE_CONFIG.links.linkedin
+                }
+            ];
+
+            container.innerHTML = '';
+            contacts.forEach(c => {
+                const card = document.createElement('div');
+                card.className = "border border-cyber-border bg-cyber-card p-5 clip-chamfer space-y-4 flex flex-col justify-between hover:border-cyber-borderLight transition-all";
+                card.innerHTML = `
+                    <div>
+                        <div class="text-cyber-muted flex justify-between items-center pb-2 border-b border-cyber-border">
+                            <span>CHANNEL // ${c.num}</span>
+                            <span class="text-emerald-400">ACTIVE</span>
+                        </div>
+                        <div class="font-bold text-white text-sm mt-3 uppercase">${c.title}</div>
+                        <div class="text-cyber-lightMuted text-xs truncate mt-1">${c.val}</div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-2">
+                        <a href="${c.actionUrl}" target="_blank" rel="noopener" onclick="audioFeedback.playPluck()" class="cyber-btn flex-1 text-center border border-white bg-white text-black font-bold py-2 clip-chamfer-sm">
+                            ${c.actionText}
+                        </a>
+                        <button onclick="copyToClipboard('${c.copyVal}')" class="border border-cyber-borderLight text-cyber-muted hover:text-white px-3 py-2 clip-chamfer-sm transition-colors">
+                            COPY
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function copyToClipboard(text) {
+            audioFeedback.playChime();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text);
+            } else {
+                const el = document.createElement('textarea');
+                el.value = text;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+            }
+            showToast(`COPIED: ${text}`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function openModal(projectId) {
+            audioFeedback.playPluck();
+            const p = SITE_CONFIG.projects.find(item => item.id === projectId);
+            if (!p) return;
+
+            document.getElementById('modal-index').textContent = `// DOSSIER INSPECTION — ${p.id}`;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-meta').innerHTML = `
+                <span class="border border-cyber-borderLight px-2 py-0.5 clip-chamfer-sm">${p.category}</span>
+                <span class="border border-cyber-borderLight px-2 py-0.5 clip-chamfer-sm">YEAR: ${p.year}</span>
+            `;
+            document.getElementById('modal-description').textContent = p.fullDesc;
+            
+            const delivBox = document.getElementById('modal-deliverables');
+            delivBox.innerHTML = '';
+            p.deliverables.forEach(d => {
+                const item = document.createElement('div');
+                item.textContent = d;
+                delivBox.appendChild(item);
+            });
+
+            const modalLink = document.getElementById('modal-link');
+            modalLink.href = p.externalUrl;
+            if (p.externalUrl && !p.externalUrl.startsWith('http')) {
+                modalLink.removeAttribute('target');
+                modalLink.removeAttribute('rel');
+            } else {
+                modalLink.setAttribute('target', '_blank');
+                modalLink.setAttribute('rel', 'noopener');
+            }
+
+            const modal = document.getElementById('modal-backdrop');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            audioFeedback.playTick();
+            const modal = document.getElementById('modal-backdrop');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        /* 
+           ===================================================================
+           SUBTLE WEB AUDIO HAPTIC FEEDBACK
+           ===================================================================
+        */
+        class CyberAudioFeedback {
+            constructor() {
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTick() {
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(200, this.ctx.currentTime + 0.025);
+                    gain.gain.setValueAtTime(0.025, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.025);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.025);
+                } catch(e) {}
+            }
+
+            playPluck() {
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(261.63, now);
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } catch(e) {}
+            }
+
+            playChime() {
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    [523.25, 659.25, 783.99].forEach((f, i) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(f, now + i * 0.04);
+                        gain.gain.setValueAtTime(0.05, now + i * 0.04);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now + i * 0.04);
+                        osc.stop(now + i * 0.04 + 0.35);
+                    });
+                } catch(e) {}
+            }
+        }
+
+        const audioFeedback = new CyberAudioFeedback();
+
+        // Real-Time IST Clock
+        function updateISTClock() {
+            const options = { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            const timeStr = new Date().toLocaleTimeString('en-US', options) + ' IST';
+            const clock1 = document.getElementById('ist-clock');
+            const clock2 = document.getElementById('footer-ist-clock');
+            if (clock1) clock1.textContent = timeStr;
+            if (clock2) clock2.textContent = timeStr;
+        }
+
+        // Close on Escape Key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeOwnerVaultModal();
+                closeOwnerPinModal();
+            }
+        });
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash === '#photography') {
+                window.location.replace('gallery.html');
+                return;
+            }
+            initLinks();
+            initAudioEngine();
+            initDraggableRecorder();
+            renderProjects('ALL');
+            renderContactCards();
+            updateISTClock();
+            setInterval(updateISTClock, 1000);
+
+            document.body.addEventListener('click', () => {
+                audioFeedback.init();
+            }, { once: true });
+        });
+    </script>
+
+</body></html>
