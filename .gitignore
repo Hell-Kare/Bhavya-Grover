@@ -1,0 +1,12 @@
+# Exceeds GitHub's 100 MB single-file limit (keep local only)
+Pdf/Graphic Portfolio..1.pdf
+
+# Owner Mode JSON backups & local browser-saved snapshot clutter
+bhavya-archive-*.json
+New folder/
+
+# OS / editor / Windows shortcut noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk

@@ -58,7 +58,7 @@
 
   function createDefaultState() {
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       updatedAt: new Date().toISOString(),
       hero: {
         headingLine1: 'BHAVYA',
@@ -68,11 +68,11 @@
         primaryCtaText: 'EXPLORE SELECTED WORK',
         primaryCtaHref: '#work',
         secondaryCtaText: 'DOWNLOAD CV',
-        secondaryCtaHref: 'https://canva.link/c3rvrtgjmzyql6q',
-        heroImageSrc: makePlaceholderSvg('HERO_01', 'FASHION EDITORIAL PLACEHOLDER', 'REPLACE IN OWNER MODE // HERO MEDIA', 'portrait'),
-        heroImageAlt: 'Bhavya Grover Fashion Design Editorial Study (Placeholder)',
-        heroImageCrop: 'center center',
-        heroImageIsPlaceholder: true,
+        secondaryCtaHref: 'Pdf/Bhavya_Grover_Resume_A4.pdf',
+        heroImageSrc: 'Images/CWhite 1.png',
+        heroImageAlt: 'Bhavya Grover — Portrait & Creative Archive',
+        heroImageCrop: 'center top',
+        heroImageIsPlaceholder: false,
         location: 'BASED IN PUNJAB, INDIA',
         availability: 'AVAILABLE FOR INTERNSHIPS',
         infoLabels: [
@@ -90,75 +90,135 @@
       ],
       projects: [
         {
-          id: 'PRJ_01',
+          id: 'PRJ_1796199816616',
           code: '01',
+          title: 'FASHION PORTFOLIO',
+          category: 'Fashion Design',
+          projectType: 'Portfolio',
+          year: '2026',
+          featured: false,
+          status: 'published',
+          order: 1,
+          shortDesc: 'A collection of fashion design projects exploring conceptual storytelling, material experimentation, garment construction, and contemporary menswear and womenswear.',
+          description: 'This portfolio brings together selected projects developed throughout my journey as a fashion design student. It documents my approach to translating research, observations, and conceptual ideas into tangible design outcomes.\n\nThe projects explore different aspects of fashion design, from conceptual collection development and silhouette experimentation to functional clothing, material exploration, and garment construction.\n\nThrough projects such as Inner Bastion, Ex Fonte ad Speculum, Glass Men, and Re:Work, the portfolio reflects an evolving design practice that combines research-driven thinking, experimentation, craftsmanship, and visual storytelling.\n\nRather than focusing solely on finished garments, the portfolio presents the process behind them — from initial inspiration and research to design development, technical exploration, prototyping, and final presentation.',
+          research: 'Research across philosophy, cultural and historical references, contemporary fashion, human behaviour, functional clothing, material studies, and visual storytelling.\n\nKey explorations include Shaolin philosophy and warrior traditions, conceptual interpretations of identity and duality, and the relationship between clothing, movement, and functionality.',
+          development: 'Concept development, visual research, moodboarding, colour exploration, silhouette development, fashion illustration, draping, pattern development, fabric manipulation, surface experimentation, prototyping, and garment construction.',
+          technicalDetails: 'Fashion illustrations, design development sheets, technical flats, pattern development, garment prototypes, fabric and material swatches, construction techniques, and final garment documentation.',
+          outcomes: 'A curated body of fashion design work featuring conceptual collections, experimental garment explorations, functional clothing, material experimentation, and completed garments.\n\nThe portfolio documents both the creative process and the physical outcomes of each project.',
+          credits: 'Bhavya Grover',
+          externalUrl: 'https://www.behance.net/gallery/258646985/Fashion-Portfolio',
+          coverSrc: 'Images/WhatsApp Image 2026-11-22 at 12.41.53 AM.jpeg',
+          coverCrop: 'center center',
+          isPlaceholder: false,
+          images: [
+            {
+              src: 'Images/WhatsApp Image 2026-11-22 at 12.41.53 AM.jpeg',
+              caption: 'Fashion Portfolio — Conceptual Visual Study.'
+            },
+            {
+              src: 'Images/WhatsApp Image 2026-12-02 at 1.32.58 PM.jpeg',
+              caption: 'Material Exploration & Textile Printing Study.'
+            }
+          ]
+        },
+        {
+          id: 'PRJ_06',
+          code: '02',
+          title: 'Graphic Design Portfolio',
+          category: 'Graphic Design',
+          projectType: 'Portfolio',
+          year: '2025',
+          featured: true,
+          status: 'published',
+          order: 2,
+          shortDesc: 'A curated collection of graphic design projects exploring visual identity, typography, digital interfaces, editorial communication, pattern design, and advertising.',
+          description: 'A collection of graphic design explorations and projects developed during my design education, showcasing my approach to visual communication, brand building, and digital design.\n\nThe portfolio brings together a diverse range of disciplines, including brand identity development, expressive typography, poster design, font exploration, brochure design, pattern creation, website design, and advertising campaigns.\n\nProjects such as Oliver Bound explore visual identity systems and brand applications, while Havock demonstrates the translation of a brand concept into a digital commerce interface. Other explorations investigate expressive typography, experimental patterns, promotional communication, and campaign-based storytelling.\n\nThe work reflects an interest in combining conceptual thinking, visual experimentation, and functional design to create distinctive and coherent visual experiences.',
+          research: 'Contemporary visual communication, typography, brand identity systems, digital design, advertising, editorial layouts, experimental graphic compositions, and visual storytelling.\n\nExplorations draw from contemporary branding, gaming culture, fashion communication, geometric forms, typography, and the relationship between visual identity and its real-world applications.',
+          development: 'Visual research, concept development, moodboarding, typography exploration, logo construction, colour system development, layout experimentation, graphic composition, pattern creation, digital interface design, and advertising campaign development.',
+          technicalDetails: 'Brand identity systems, modular logo construction, typography and font exploration, vector illustration, poster layouts, brochure design, repeat pattern development, digital website interfaces, advertising creatives, and visual mockups.\n\nSoftware and tools include Adobe Illustrator, Adobe Photoshop, Figma, and AI-assisted visual ideation.',
+          outcomes: 'A 2026 graphic design portfolio featuring brand identity projects, typographic experiments, poster and brochure designs, original pattern explorations, a gaming hardware website concept, and advertising campaign visuals.\n\nSelected projects include Oliver Bound, Havock, and Adhunik, alongside independent graphic and typographic explorations.',
+          credits: 'Graphic Design: Bhavya Grover',
+          externalUrl: 'https://www.behance.net/bvgr4',
+          coverSrc: 'Images/Screenshot 2026-12-02 141704.png',
+          coverCrop: 'center center',
+          isPlaceholder: false,
+          images: [
+            {
+              src: 'Images/Screenshot 2026-12-02 141704.png',
+              caption: 'Graphic Design Portfolio — 2026 Index Cover.'
+            },
+            {
+              src: 'Images/5.png',
+              caption: 'Havock Works — Custom Wordmark & Grid Identity.'
+            }
+          ]
+        },
+        {
+          id: 'PRJ_04',
+          code: '03',
+          title: 'HAVOCK WORKS',
+          category: 'Graphic Design',
+          projectType: 'Visual Identity',
+          year: '2025',
+          featured: false,
+          status: 'published',
+          order: 3,
+          shortDesc: 'Gaming hardware brand identity and e-commerce website design featuring bold visual branding, futuristic product presentation, and an immersive digital storefront.',
+          description: 'Havock Works is a conceptual gaming hardware brand developed around performance, precision, and individuality. The project explores the intersection of gaming culture, technology, and digital commerce through a cohesive visual identity and e-commerce website experience.\n\nThe design combines a bold red wordmark, high-contrast typography, geometric graphics, and an immersive dark interface to create a distinctive brand presence. The website showcases gaming peripherals, PC components, product categories, and promotional campaigns through a structured, visually engaging shopping experience.',
+          research: 'Gaming and esports culture, contemporary gaming hardware, futuristic industrial aesthetics, technology-focused e-commerce platforms, and high-energy digital brand identities.',
+          development: 'Development of the Havock Works wordmark and visual identity, exploration of geometric graphic elements, dark interface layouts, product display systems, promotional banners, category-based navigation, and modular e-commerce page sections.',
+          technicalDetails: 'Custom wordmark and brand identity, dark-mode website interface, modular navigation system, product category grids, promotional hero banners, component showcase sections, interactive-style customization interface, editorial content cards, and responsive-oriented page composition.',
+          outcomes: 'A cohesive gaming hardware brand identity and a complete e-commerce website homepage concept, showcasing product categories, gaming peripherals, PC components, promotional campaigns, and brand communication.',
+          credits: 'Visual Identity & Digital UI: Bhavya Grover',
+          externalUrl: 'https://www.behance.net/bvgr4',
+          coverSrc: 'Images/5.png',
+          coverCrop: 'center center',
+          isPlaceholder: false,
+          images: [
+            {
+              src: 'Images/5.png',
+              caption: 'Havock Works — Wordmark & Modular Grid Concept.'
+            }
+          ]
+        },
+        {
+          id: 'PRJ_01',
+          code: '04',
           title: 'INNER BASTION',
           category: 'Fashion Design',
           projectType: 'Contemporary Couture',
           year: '2026',
-          featured: true,
-          status: 'published',
-          order: 1,
+          featured: false,
+          status: 'draft',
+          order: 4,
           shortDesc: 'A couture exploration of protection, discipline, and impermanence through bespoke menswear structure and tactile fabric manipulation.',
           description: 'INNER BASTION is a conceptual fashion collection rooted in menswear tailoring, armor-inspired silhouettes, and personal philosophy. Structural defense is translated into wearable forms through controlled layering and tactile fabrication.',
           research: 'Grounded in historical armor construction, cultural narratives of resilience, and psychological notions of shielding vs. vulnerability.',
           development: 'Iterative pattern drafting exploring articulated shoulder geometry, box pleating volume control, and collar tension.',
           technicalDetails: 'Bespoke menswear pattern drafting, multi-layered pleating, Zardozi embellishment, heavy cotton-wool blends, 2D technical flats and production spec sheets.',
-          outcomes: 'Completed capsule collection, technical flats, and editorial lookbook documentation. (Replace placeholder notes/images with final lookbook visuals in Owner Mode.)',
+          outcomes: 'Completed capsule collection, technical flats, and editorial lookbook documentation.',
           credits: 'Design, Pattern Drafting & Styling: Bhavya Grover',
           externalUrl: 'https://www.behance.net/gallery/258646985/Fashion-Portfolio',
-          coverSrc: makePlaceholderSvg('PRJ_01', 'INNER BASTION', 'FASHION / CONTEMPORARY COUTURE // PLACEHOLDER', 'landscape'),
+          coverSrc: 'Images/WhatsApp Image 2026-11-22 at 12.41.53 AM.jpeg',
           coverCrop: 'center center',
-          isPlaceholder: true,
+          isPlaceholder: false,
           images: [
             {
-              src: makePlaceholderSvg('PRJ_01 // 01', 'INNER BASTION — SILHOUETTE I', 'REPLACE WITH LOOKBOOK PHOTOGRAPH', 'landscape'),
-              caption: 'Primary silhouette study — multi-layered pleating and structured shoulder armor (Placeholder).'
-            },
-            {
-              src: makePlaceholderSvg('PRJ_01 // 02', 'INNER BASTION — SURFACE WORK', 'REPLACE WITH DETAIL PHOTOGRAPH', 'portrait'),
-              caption: 'Tactile fabric manipulation & Zardozi surface work study (Placeholder).'
-            }
-          ]
-        },
-        {
-          id: 'PRJ_02',
-          code: '02',
-          title: 'BESPOKE MENSWEAR',
-          category: 'Fashion Design',
-          projectType: 'Tailoring',
-          year: '2026',
-          featured: false,
-          status: 'published',
-          order: 2,
-          shortDesc: 'Tailored menswear and contemporary silhouettes informed by Indian cultural narratives, garment construction, and balanced proportion.',
-          description: 'Selected tailoring and bespoke menswear study focusing on crisp structural lines, balanced canvas construction, and contemporary proportion.',
-          research: 'Comparative study of classic bespoke menswear tailoring methods alongside regional Indian textile heritage.',
-          development: 'Muslin toiles, lapel roll calibration, and garment assembly sequencing.',
-          technicalDetails: 'Structured wool suiting, crisp interlining, hand-finished seams, and tailored trouser blocks.',
-          outcomes: 'Featured inside the 2026 Fashion Portfolio showcase on Behance.',
-          credits: 'Design & Construction: Bhavya Grover',
-          externalUrl: 'https://www.behance.net/gallery/258646985/Fashion-Portfolio',
-          coverSrc: makePlaceholderSvg('PRJ_02', 'BESPOKE MENSWEAR', 'FASHION / TAILORING // PLACEHOLDER', 'portrait'),
-          coverCrop: 'center center',
-          isPlaceholder: true,
-          images: [
-            {
-              src: makePlaceholderSvg('PRJ_02 // 01', 'BESPOKE MENSWEAR — TAILORING', 'REPLACE WITH GARMENT PHOTOGRAPH', 'portrait'),
-              caption: 'Tailored menswear proportion study (Placeholder).'
+              src: 'Images/WhatsApp Image 2026-11-22 at 12.41.53 AM.jpeg',
+              caption: 'Inner Bastion conceptual silhouette study.'
             }
           ]
         },
         {
           id: 'PRJ_03',
-          code: '03',
+          code: '05',
           title: 'OLIVER BOUND',
           category: 'Graphic Design',
           projectType: 'Brand Identity',
           year: '2026',
           featured: false,
-          status: 'published',
-          order: 3,
+          status: 'draft',
+          order: 5,
           shortDesc: 'Complete brand identity and visual communication system for a conceptual premium leather-goods label.',
           description: 'Oliver Bound balances heritage saddle-making craftsmanship with sharp typographic discipline across monogram marks, packaging, and print stationery.',
           research: 'Historical stationery, blind debossing traditions, archival monograph typography, and tactile paper stocks.',
@@ -167,97 +227,41 @@
           outcomes: 'Full identity suite documented in graphic portfolio.',
           credits: 'Brand Identity & Packaging: Bhavya Grover',
           externalUrl: 'https://www.behance.net/bvgr4',
-          coverSrc: makePlaceholderSvg('PRJ_03', 'OLIVER BOUND', 'GRAPHIC DESIGN / BRAND IDENTITY // PLACEHOLDER', 'landscape'),
+          coverSrc: 'Images/Screenshot 2026-12-02 141704.png',
           coverCrop: 'center center',
-          isPlaceholder: true,
+          isPlaceholder: false,
           images: [
             {
-              src: makePlaceholderSvg('PRJ_03 // 01', 'OLIVER BOUND — IDENTITY SYSTEM', 'REPLACE WITH BRANDING MOCKUP', 'landscape'),
-              caption: 'Logotype, stationery and tactile box packaging system (Placeholder).'
-            }
-          ]
-        },
-        {
-          id: 'PRJ_04',
-          code: '04',
-          title: 'HAVOK WORKS',
-          category: 'Graphic Design',
-          projectType: 'Visual Identity',
-          year: '2025',
-          featured: false,
-          status: 'published',
-          order: 4,
-          shortDesc: 'Dark-mode brand identity, modular emblem geometry, and digital commerce presentation.',
-          description: 'Visual identity and social commerce interface built around sharp contrast, modular insignia geometry, and direct digital presentation.',
-          research: 'Contemporary streetwear apparel lookbooks and high-contrast esports / digital design systems.',
-          development: 'Emblem construction, dark UI commerce wireframe grids, and apparel transfer graphic specifications.',
-          technicalDetails: 'Modular wordmark, merchandise grid UI, heat-transfer apparel dielines, and campaign visuals.',
-          outcomes: 'Published visual identity showcase.',
-          credits: 'Visual Identity & Digital UI: Bhavya Grover',
-          externalUrl: 'https://www.behance.net/bvgr4',
-          coverSrc: makePlaceholderSvg('PRJ_04', 'HAVOK WORKS', 'GRAPHIC DESIGN / VISUAL IDENTITY // PLACEHOLDER', 'landscape'),
-          coverCrop: 'center center',
-          isPlaceholder: true,
-          images: [
-            {
-              src: makePlaceholderSvg('PRJ_04 // 01', 'HAVOK WORKS — DARK UI & MARK', 'REPLACE WITH PROJECT ARTWORK', 'landscape'),
-              caption: 'Modular emblem and dark-mode digital storefront presentation (Placeholder).'
+              src: 'Images/Screenshot 2026-12-02 141704.png',
+              caption: 'Included inside the Graphic Design Portfolio archive.'
             }
           ]
         },
         {
           id: 'PRJ_05',
-          code: '05',
+          code: '06',
           title: 'WORKWEAR EXPLORATION',
           category: 'Fashion Design',
           projectType: 'Functional Garments',
           year: '2025',
           featured: false,
-          status: 'published',
-          order: 5,
+          status: 'draft',
+          order: 6,
           shortDesc: 'Utility outerwear and functional pocket architecture combining durable canvas textiles with modern everyday ergonomics.',
           description: 'Research-led exploration of functional clothing, utilitarian seam reinforcement, and modular storage geometry.',
           research: 'Archival industrial garments, movement ergonomics, and heavy-duty stitch construction.',
           development: 'Pocket placement prototyping, durable cotton-canvas testing, and functional hardware trials.',
           technicalDetails: 'Triple-stitched seams, gusseted utility pockets, matte metal hardware, technical flat schematics.',
-          outcomes: 'Portfolio garment exploration series. (Update outcomes & photography in Owner Mode.)',
+          outcomes: 'Portfolio garment exploration series.',
           credits: 'Concept & Garment Development: Bhavya Grover',
           externalUrl: 'https://www.behance.net/gallery/258646985/Fashion-Portfolio',
-          coverSrc: makePlaceholderSvg('PRJ_05', 'WORKWEAR EXPLORATION', 'FASHION / FUNCTIONAL GARMENTS // PLACEHOLDER', 'portrait'),
+          coverSrc: 'Images/WhatsApp Image 2026-12-02 at 1.32.58 PM.jpeg',
           coverCrop: 'center center',
-          isPlaceholder: true,
+          isPlaceholder: false,
           images: [
             {
-              src: makePlaceholderSvg('PRJ_05 // 01', 'WORKWEAR EXPLORATION', 'REPLACE WITH GARMENT STUDY', 'portrait'),
-              caption: 'Functional pocket geometry & heavy canvas texture study (Placeholder).'
-            }
-          ]
-        },
-        {
-          id: 'PRJ_06',
-          code: '06',
-          title: 'SELECTED GRAPHIC WORK',
-          category: 'Graphic Design',
-          projectType: 'Typography & Editorial',
-          year: '2025',
-          featured: false,
-          status: 'published',
-          order: 6,
-          shortDesc: 'Editorial layouts, typography experiments, promotional graphics, and brand visual collateral.',
-          description: 'An ongoing index of editorial posters, typography studies, print layouts, and visual communication experiments.',
-          research: 'Swiss grid architecture, contemporary technical editorial layouts, and stark typographic contrast.',
-          development: 'Grid subdivision exercises, variable type rhythm tests, and print production specs.',
-          technicalDetails: 'Typography systems, editorial spreads, promotional posters, and vector mark sheets.',
-          outcomes: 'Compiled graphic portfolio index.',
-          credits: 'Graphic Design: Bhavya Grover',
-          externalUrl: 'https://www.behance.net/bvgr4',
-          coverSrc: makePlaceholderSvg('PRJ_06', 'SELECTED GRAPHIC WORK', 'GRAPHIC DESIGN / ARCHIVE // PLACEHOLDER', 'square'),
-          coverCrop: 'center center',
-          isPlaceholder: true,
-          images: [
-            {
-              src: makePlaceholderSvg('PRJ_06 // 01', 'SELECTED GRAPHIC WORK', 'REPLACE WITH GRAPHIC SPREADS', 'square'),
-              caption: 'Editorial poster & grid typography archive (Placeholder).'
+              src: 'Images/WhatsApp Image 2026-12-02 at 1.32.58 PM.jpeg',
+              caption: 'Studio workwear & textile surface experimentation.'
             }
           ]
         }
@@ -274,114 +278,240 @@
         {
           id: 'PHO_01',
           order: 1,
-          category: 'Architecture',
-          title: 'BRUTALIST CONCRETE ATRIUM',
-          caption: 'Hard midday geometry and raw shadow lines across exposed concrete.',
-          location: 'Chandigarh, India',
-          date: '2025',
-          aspectRatio: 'landscape',
-          featured: true,
+          category: 'Landscapes',
+          title: '01',
+          caption: '',
+          location: 'Punjab, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
           visible: true,
-          isPlaceholder: true,
-          src: makePlaceholderSvg('PHO_01', 'CONCRETE ATRIUM', 'ARCHITECTURE // LANDSCAPE PLACEHOLDER', 'landscape')
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (17).jpeg'
         },
         {
           id: 'PHO_02',
           order: 2,
-          category: 'Details',
-          title: 'RAW SEAM & WEAVE STUDY',
-          caption: 'Close observation of heavy cotton-wool grain and structural tension.',
-          location: 'Punjab Studio',
+          category: 'Experiments',
+          title: '02',
+          caption: '',
+          location: 'Punjab, India',
           date: '2026',
-          aspectRatio: 'portrait',
+          aspectRatio: 'auto',
           featured: false,
           visible: true,
-          isPlaceholder: true,
-          src: makePlaceholderSvg('PHO_02', 'SEAM & WEAVE STUDY', 'DETAILS // PORTRAIT PLACEHOLDER', 'portrait')
+          isPlaceholder: false,
+          src: 'Images/vlcsnap-2026-12-02-15h07m46s204.png'
         },
         {
           id: 'PHO_03',
           order: 3,
-          category: 'Street',
-          title: 'EVENING TRANSIT SHADOWS',
-          caption: 'Contrasting tungsten street light against quiet alley textures.',
+          category: 'Experiments',
+          title: '03',
+          caption: '',
           location: 'Punjab, India',
-          date: '2025',
-          aspectRatio: 'portrait',
-          featured: true,
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
           visible: true,
-          isPlaceholder: true,
-          src: makePlaceholderSvg('PHO_03', 'TRANSIT SHADOWS', 'STREET // PORTRAIT PLACEHOLDER', 'portrait')
+          isPlaceholder: false,
+          src: 'Images/vlcsnap-2026-12-02-15h08m02s915.png'
         },
         {
           id: 'PHO_04',
           order: 4,
-          category: 'Experiments',
-          title: 'DRAPE & MOTION TEST II',
-          caption: 'Slow shutter movement experiment observing pleated fabric fall.',
-          location: 'Studio',
+          category: 'Landscapes',
+          title: '04',
+          caption: '',
+          location: 'Himalayas, India',
           date: '2026',
-          aspectRatio: 'square',
+          aspectRatio: 'auto',
           featured: false,
           visible: true,
-          isPlaceholder: true,
-          src: makePlaceholderSvg('PHO_04', 'DRAPE & MOTION II', 'EXPERIMENTS // SQUARE PLACEHOLDER', 'square')
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (7).jpeg'
         },
         {
           id: 'PHO_05',
           order: 5,
-          category: 'Landscapes',
-          title: 'NORTHERN HORIZON HAZE',
-          caption: 'Early morning minimalist horizon line and atmospheric stillness.',
-          location: 'Punjab, India',
-          date: '2025',
-          aspectRatio: 'panoramic',
-          featured: true,
+          category: 'Architecture',
+          title: '05',
+          caption: '',
+          location: 'India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
           visible: true,
-          isPlaceholder: true,
-          src: makePlaceholderSvg('PHO_05', 'HORIZON HAZE', 'LANDSCAPES // PANORAMIC PLACEHOLDER', 'panoramic')
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (3).jpeg'
         },
         {
           id: 'PHO_06',
           order: 6,
-          category: 'Details',
-          title: 'OXIDIZED BRASS CLOSURE',
-          caption: 'Hardware weathering study and surface patina contrast.',
-          location: 'Workshop',
-          date: '2025',
-          aspectRatio: 'landscape',
+          category: 'Architecture',
+          title: '06',
+          caption: '',
+          location: 'India',
+          date: '2026',
+          aspectRatio: 'auto',
           featured: false,
           visible: true,
-          isPlaceholder: true,
-          src: makePlaceholderSvg('PHO_06', 'BRASS CLOSURE', 'DETAILS // LANDSCAPE PLACEHOLDER', 'landscape')
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM.jpeg'
         },
         {
           id: 'PHO_07',
           order: 7,
-          category: 'Architecture',
-          title: 'STAIRWELL GEOMETRY',
-          caption: 'Angular concrete steps catching diffused skylight.',
-          location: 'Chandigarh, India',
-          date: '2025',
-          aspectRatio: 'portrait',
+          category: 'Street',
+          title: '07',
+          caption: '',
+          location: 'India',
+          date: '2026',
+          aspectRatio: 'auto',
           featured: false,
           visible: true,
-          isPlaceholder: true,
-          src: makePlaceholderSvg('PHO_07', 'STAIRWELL GEOMETRY', 'ARCHITECTURE // PORTRAIT PLACEHOLDER', 'portrait')
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (4).jpeg'
         },
         {
           id: 'PHO_08',
           order: 8,
-          category: 'Miscellaneous',
-          title: 'STUDIO WORKBENCH NOTES',
-          caption: 'Fabric swatches, chalk markings, and cutting shears at rest.',
-          location: 'Punjab Studio',
+          category: 'Street',
+          title: '08',
+          caption: '',
+          location: 'Punjab, India',
           date: '2026',
-          aspectRatio: 'square',
+          aspectRatio: 'auto',
           featured: false,
           visible: true,
-          isPlaceholder: true,
-          src: makePlaceholderSvg('PHO_08', 'WORKBENCH NOTES', 'MISC // SQUARE PLACEHOLDER', 'square')
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (5).jpeg'
+        },
+        {
+          id: 'PHO_09',
+          order: 9,
+          category: 'Street',
+          title: '09',
+          caption: '',
+          location: 'Punjab, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
+          visible: true,
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (16).jpeg'
+        },
+        {
+          id: 'PHO_10',
+          order: 10,
+          category: 'Architecture',
+          title: '10',
+          caption: '',
+          location: 'Rishikesh, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
+          visible: true,
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (6).jpeg'
+        },
+        {
+          id: 'PHO_11',
+          order: 11,
+          category: 'Landscapes',
+          title: '11',
+          caption: '',
+          location: 'Coast, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
+          visible: true,
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (8).jpeg'
+        },
+        {
+          id: 'PHO_12',
+          order: 12,
+          category: 'Landscapes',
+          title: '12',
+          caption: '',
+          location: 'Rishikesh, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
+          visible: true,
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (2).jpeg'
+        },
+        {
+          id: 'PHO_13',
+          order: 13,
+          category: 'Landscapes',
+          title: '13',
+          caption: '',
+          location: 'Himalayas, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
+          visible: true,
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (11).jpeg'
+        },
+        {
+          id: 'PHO_14',
+          order: 14,
+          category: 'Landscapes',
+          title: '14',
+          caption: '',
+          location: 'Himalayas, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
+          visible: true,
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (15).jpeg'
+        },
+        {
+          id: 'PHO_15',
+          order: 15,
+          category: 'Landscapes',
+          title: '15',
+          caption: '',
+          location: 'Himalayas, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
+          visible: true,
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (1).jpeg'
+        },
+        {
+          id: 'PHO_16',
+          order: 16,
+          category: 'Landscapes',
+          title: '16',
+          caption: '',
+          location: 'Himalayas, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
+          visible: true,
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (12).jpeg'
+        },
+        {
+          id: 'PHO_17',
+          order: 17,
+          category: 'Street',
+          title: '17',
+          caption: '',
+          location: 'Punjab, India',
+          date: '2026',
+          aspectRatio: 'auto',
+          featured: false,
+          visible: true,
+          isPlaceholder: false,
+          src: 'Images/WhatsApp Image 2026-11-22 at 1.29.31 AM.jpeg'
         }
       ],
       disciplines: [
@@ -391,7 +521,7 @@
           title: 'FASHION DESIGN',
           tags: ['Menswear', 'Tailoring', 'Garment Construction', 'Material Exploration'],
           summary: 'Primary discipline exploring bespoke tailoring, menswear construction, tactile surface manipulation, and research-led conceptual garments.',
-          previewSrc: makePlaceholderSvg('DISC_01', 'FASHION DESIGN', 'MENSWEAR // TAILORING // CONSTRUCTION', 'portrait'),
+          previewSrc: 'Images/WhatsApp Image 2026-11-22 at 12.41.53 AM.jpeg',
           targetType: 'work-filter',
           targetValue: 'Fashion Design',
           ctaText: 'VIEW FASHION WORK ↓'
@@ -402,7 +532,7 @@
           title: 'GRAPHIC DESIGN',
           tags: ['Brand Identity', 'Typography', 'Editorial', 'Digital Design'],
           summary: 'Secondary practice centered on brand identity development, packaging dielines, typographic systems, and structured digital interfaces.',
-          previewSrc: makePlaceholderSvg('DISC_02', 'GRAPHIC DESIGN', 'IDENTITY // TYPOGRAPHY // DIGITAL', 'portrait'),
+          previewSrc: 'Images/Screenshot 2026-12-02 141704.png',
           targetType: 'work-filter',
           targetValue: 'Graphic Design',
           ctaText: 'VIEW GRAPHIC WORK ↓'
@@ -413,34 +543,44 @@
           title: 'PHOTOGRAPHY',
           tags: ['Architecture', 'Light', 'Composition', 'Visual Storytelling'],
           summary: 'Ongoing personal archive dedicated to observing natural light, architectural structure, garment details, and everyday textures.',
-          previewSrc: makePlaceholderSvg('DISC_03', 'PHOTOGRAPHY', 'ARCHITECTURE // LIGHT // COMPOSITION', 'portrait'),
+          previewSrc: 'Images/WhatsApp Image 2026-11-22 at 1.18.22 AM (17).jpeg',
           targetType: 'page',
           targetValue: 'gallery.html',
           ctaText: 'ENTER PHOTOGRAPHY ARCHIVE ↗'
         }
       ],
       about: {
-        portraitSrc: makePlaceholderSvg('PORTRAIT', 'BHAVYA GROVER', 'UPLOAD PERSONAL PORTRAIT IN OWNER MODE', 'portrait'),
-        portraitIsPlaceholder: true,
+        portraitSrc: 'Images/WhatsApp Image 2026-12-02 at 1.32.58 PM.jpeg',
+        portraitIsPlaceholder: false,
         intro: 'I am Bhavya Grover, an emerging designer based in Punjab, India, working primarily in fashion design alongside graphic design and personal photography.',
         philosophy: 'My practice is driven by research, material experimentation, garment construction, and visual storytelling—studying how history, culture, and structure translate into tactile clothing and disciplined graphic systems.',
         education: 'Design Education — Add your institution, degree, and timeline in Owner Mode (kept blank rather than assuming unverified credentials).',
         interests: 'Menswear Tailoring, Functional Outerwear, Tactile Textile Manipulation, Brand Systems, Architectural & Street Photography.',
         direction: 'Seeking design internships and collaborative studio opportunities across menswear, apparel design, and multidisciplinary visual direction.',
         skills: [
-          'Bespoke & Tailored Menswear',
-          'Pattern Drafting & Draping',
-          'Surface Manipulation & Zardozi',
           'Brand Identity & Logotypes',
           'Editorial Typography & Packaging',
-          'DSLR & 35mm Visual Documentation'
+          'APPAREL DESIGN & DEVELOPMENT',
+          'PHOTOGRAPHY',
+          'VISUAL COMMUNICATION',
+          'ADOBE CREATIVE SUITE',
+          'FASHION ILLUSTRATION',
+          'TECH PACK DEVELOPMENT',
+          '3D GARMENT VISUALIZATION',
+          'IDEATION'
         ],
         experience: [
           {
-            role: 'Add Experience / Internship Entry',
-            place: 'Update or remove in Owner Mode',
-            period: '2025 — 2026',
-            notes: 'Placeholder slot — add real studio internships, freelance projects, or exhibitions here.'
+            role: 'Volunteer — City Needs',
+            place: 'Ludhiana, Punjab',
+            period: 'June 2025 – July 2025',
+            notes: 'Designed and facilitated wellness-focused engagement activities, conducted health and hygiene awareness sessions, and contributed to a fundraising initiative for essential infrastructure and equipment.'
+          },
+          {
+            role: 'Joint Secretary — Design Inclusivity Society',
+            place: 'Chandigarh University',
+            period: '2024-2026',
+            notes: 'Student leadership, coordination, and participation in design-related activities and initiatives.'
           }
         ],
         customBlocks: []
@@ -456,7 +596,7 @@
         linkedinHandle: 'linkedin.com/in/bgvr4',
         linkedinUrl: 'https://www.linkedin.com/in/bgvr4',
         cvLabel: 'DOWNLOAD CV [PDF]',
-        cvUrl: 'https://canva.link/c3rvrtgjmzyql6q',
+        cvUrl: 'Pdf/Bhavya_Grover_Resume_A4.pdf',
         availabilityText: 'AVAILABLE FOR INTERNSHIPS // 2026',
         availabilityActive: true
       },
@@ -479,8 +619,8 @@
         seoDescription: 'Portfolio and visual archive of Bhavya Grover — Fashion Design, Graphic Design, and Photography.',
         socialImage: '',
         accentColor: '#ffffff',
-        layoutVariation: 'asymmetric',
-        sectionOrder: ['hero', 'work', 'disciplines', 'about', 'contact'],
+        layoutVariation: 'editorial-wide',
+        sectionOrder: ['hero', 'about', 'work', 'disciplines', 'contact'],
         enabledSections: {
           hero: true,
           work: true,
@@ -548,14 +688,38 @@
   async function ensureSeeded() {
     const pub = await idbGet(STATE_STORE, 'published');
     const draft = await idbGet(STATE_STORE, 'draft');
-    if (pub && draft) return { published: pub.data, draft: draft.data };
+
+    // Upgrade legacy placeholder-seeded v1 IndexedDB caches (e.g. from earlier GitHub Pages visits)
+    const isStalePlaceholderSeed = pub && (pub.data.schemaVersion || 1) < 2 && (
+      (pub.data.hero && pub.data.hero.heroImageIsPlaceholder) ||
+      (pub.data.projects || []).some((p) => p.status === 'published' && p.isPlaceholder)
+    );
+
+    if (pub && draft && !isStalePlaceholderSeed) {
+      return { published: pub.data, draft: draft.data };
+    }
 
     const seed = createDefaultState();
-    const publishedData = pub ? pub.data : clone(seed);
-    const draftData = draft ? draft.data : clone(publishedData);
+    let publishedData = (pub && !isStalePlaceholderSeed) ? pub.data : clone(seed);
+    let draftData = (draft && !isStalePlaceholderSeed) ? draft.data : clone(publishedData);
 
-    if (!pub) await idbPut(STATE_STORE, { key: 'published', data: publishedData });
-    if (!draft) await idbPut(STATE_STORE, { key: 'draft', data: draftData });
+    // Preserve any valid custom local music tracks when upgrading a stale placeholder seed
+    if (isStalePlaceholderSeed && pub.data.music && Array.isArray(pub.data.music.tracks)) {
+      const preserved = [];
+      for (const t of pub.data.music.tracks) {
+        if (t && t.audioSrc && t.audioSrc.startsWith('idb://')) {
+          const rec = await idbGet(MEDIA_STORE, t.audioSrc.slice(6));
+          if (rec && rec.blob) preserved.push(t);
+        }
+      }
+      if (preserved.length) {
+        publishedData.music.tracks = [...publishedData.music.tracks, ...preserved];
+        draftData.music.tracks = clone(publishedData.music.tracks);
+      }
+    }
+
+    if (!pub || isStalePlaceholderSeed) await idbPut(STATE_STORE, { key: 'published', data: publishedData });
+    if (!draft || isStalePlaceholderSeed) await idbPut(STATE_STORE, { key: 'draft', data: draftData });
 
     return { published: publishedData, draft: draftData };
   }
