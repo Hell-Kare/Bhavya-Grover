@@ -1,2 +1,2 @@
-# Personal-Website
-My website with my works and portfolios.
+# Bhavya Grover
+Portfolio, creative archive, and design work by Bhavya Grover.
